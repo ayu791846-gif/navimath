@@ -4,7 +4,7 @@
 window.NAVIMATH_CONFIG = {
   // URL Web App Google Apps Script untuk mengumpulkan nilai mahasiswa.
   // Kosongkan ("") bila belum dipakai; nilai tetap tersimpan di HP masing-masing.
-  SHEET_URL: "",
+  SHEET_URL: "https://script.google.com/macros/s/AKfycbzSyiQx5wdWxbSQBhhCCmHj5BtHMIQJSy5xJlcRva_m5QB-445rn7TQ6i2ycHBtC62L-A/exec",
 
   // Nama lembaga: tampil di halaman Tentang dan di sertifikat.
   ORG: "",
