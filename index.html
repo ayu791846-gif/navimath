@@ -292,6 +292,14 @@ body.ar-lock{overflow:hidden}
 .ar-prog .bar{background:rgba(255,255,255,.15);height:6px}
 .ar-prog .bar i{background:var(--route)}
 .ar-live{font-family:var(--mono);font-size:11.5px;margin-top:5px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl2d-note{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:2;pointer-events:none;background:rgba(6,19,41,.7);color:#cfe0ff;border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:600;white-space:nowrap}
+.globe-wrap .gl2d-note{left:auto;right:12px;top:58px;transform:none}
+.gl-off{position:absolute;inset:0;z-index:3;overflow:auto;padding:24px 20px;background:rgba(6,19,41,.94);color:#fff;font-size:14px;line-height:1.55}
+.gl-off b{color:#fbbf24}
+.gl-off ol{padding-left:20px;margin:10px 0 0}
+.gl-off li{margin:6px 0}
+.gl-off.light{position:relative;height:100%;background:#fff;color:#0d1b2e}
+.gl-off.light b{color:#a24a06}
 .ar-tap{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:4;display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;border:0;border-radius:14px;padding:14px 20px;font-size:15px;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.35);cursor:pointer}
 .ar-start{position:absolute;inset:0;display:grid;place-items:center;overflow-y:auto;text-align:center;color:#fff;padding:20px;background:radial-gradient(circle at 50% 40%,#173f7a,#061329);z-index:5}
 .ar-start p{max-width:380px;opacity:.85;font-size:14px}
@@ -1334,7 +1342,254 @@ function earthTexture() {
 }
 function ll2v(lat, lon, r) { var f = lat * D2R, l = lon * D2R; r = r || 1; return new THREE.Vector3(r * Math.cos(f) * Math.cos(l), r * Math.sin(f), -r * Math.cos(f) * Math.sin(l)); }
 
+/* ---------- pemeriksaan WebGL (grafik 3D) ---------- */
+var _gl = null;
+function webglOK() {
+  if (_gl !== null) return _gl;
+  try { var c = document.createElement("canvas"); _gl = !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl") || c.getContext("experimental-webgl"))); }
+  catch (e) { _gl = false; }
+  return _gl;
+}
+function webglHelp() {
+  var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var steps = ios
+    ? "<li><b>Mode Penguncian (Lockdown Mode)</b> mematikan WebGL. Matikan untuk situs ini: di Safari ketuk <b>aA</b> → Pengaturan Situs Web → matikan <b>Mode Penguncian</b>. Atau Pengaturan → Privasi &amp; Keamanan → Mode Penguncian → Matikan.</li>" +
+      "<li>Pengaturan → (Aplikasi →) <b>Safari</b> → <b>Lanjutan</b> → <b>Feature Flags</b> → ketuk <b>Reset All to Defaults</b> (WebGL aktif kembali).</li>" +
+      "<li>Buka di <b>Safari</b>, bukan dari dalam WhatsApp/Instagram.</li>" +
+      "<li>Tutup tab Safari lain yang berat (game, peta), lalu muat ulang halaman.</li>"
+    : "<li>Buka di <b>Chrome</b> versi terbaru, bukan dari dalam WhatsApp/Instagram.</li>" +
+      "<li>Chrome → ⋮ → Setelan → Sistem → aktifkan <b>Gunakan akselerasi grafis</b>, lalu tutup dan buka lagi Chrome.</li>" +
+      "<li>Ketik <b>chrome://flags</b> di alamat, cari <b>WebGL</b>, pilih <b>Default</b> atau <b>Enabled</b>, lalu Relaunch.</li>" +
+      "<li>Tutup tab lain yang berat, lalu muat ulang halaman.</li>";
+  return "<b>Grafik 3D (WebGL) tidak aktif di browser ini.</b> Globe 3D, Mode AR, dan GeoGebra 3D memerlukannya. Materi, Kalkulator, Latihan, dan Evaluasi tetap bisa dipakai.<ol>" + steps + "</ol>";
+}
+/* ================== Globe cadangan tanpa WebGL (kanvas 2D) ==================
+   Dipakai otomatis bila WebGL mati (mis. iPhone dengan Mode Penguncian).
+   Proyeksi ortografis: bumi digambar piksel demi piksel dari tekstur yang sama. */
+var _tex2d = null, _tex2dWait = [];
+function earthPixels(cb) {
+  if (_tex2d) return cb(_tex2d);
+  _tex2dWait.push(cb); if (_tex2dWait.length > 1) return;
+  var img = new Image();
+  img.onload = function () {
+    var w = 1024, h = 512, c = document.createElement("canvas"); c.width = w; c.height = h;
+    var x = c.getContext("2d"); x.drawImage(img, 0, 0, w, h);
+    try { _tex2d = { w: w, h: h, d: x.getImageData(0, 0, w, h).data }; } catch (e) { _tex2d = { w: 0 }; }
+    _tex2dWait.forEach(function (f) { f(_tex2d); }); _tex2dWait = [];
+  };
+  img.onerror = function () { _tex2d = { w: 0 }; _tex2dWait.forEach(function (f) { f(_tex2d); }); _tex2dWait = []; };
+  img.src = EARTH_TEX;
+}
+
+function createGlobe2D(container, opt) {
+  opt = opt || {};
+  var cv = document.createElement("canvas"); cv.style.width = "100%"; cv.style.height = "100%"; cv.style.display = "block"; cv.style.touchAction = "none"; cv.style.cursor = "grab";
+  container.insertBefore(cv, container.firstChild);
+  var ctx = cv.getContext("2d"), DPR = Math.min(window.devicePixelRatio || 1, 2), W = 10, H = 10;
+  var off = document.createElement("canvas"), octx = off.getContext("2d"), buf = null, bufN = 0;
+  var tex = null; earthPixels(function (t) { tex = t; dirty = true; });
+
+  var DEF = opt.dist || 3.7, dist = DEF, distShow = DEF;
+  var c0 = { lat: 15, lon: 20 }, target = null, spin = false, skema = false;
+  var showGrid = true, showTri = opt.tri !== false, showClose = false, shipOn = true, paused = false, follow = false, speed = 1;
+  var pts = [], path = [], legEnds = [], shipT = 0, hold = 1, lastLeg = 0, shipLL = null, popT = 1;
+  var dirty = true, lastKey = "";
+
+  function radius() { return Math.min(W, H) * 0.40 * (DEF / distShow) * (0.05 + 0.95 * (1 - Math.pow(1 - popT, 3))); }
+  function proj(lat, lon) { // ortografis -> layar
+    var f = lat * D2R, l = (lon - c0.lon) * D2R, f0 = c0.lat * D2R;
+    var cosc = Math.sin(f0) * Math.sin(f) + Math.cos(f0) * Math.cos(f) * Math.cos(l), R = radius();
+    return { x: W / 2 + R * Math.cos(f) * Math.sin(l), y: H / 2 - R * (Math.cos(f0) * Math.sin(f) - Math.sin(f0) * Math.cos(f) * Math.cos(l)), v: cosc };
+  }
+
+  // ---- gambar bola (raster) ----
+  function rasterGlobe(moving) {
+    var R = radius(), S = Math.max(64, Math.min(Math.round(2 * R * DPR), moving ? 300 : 520));
+    if (!buf || off.width !== S) { off.width = S; off.height = S; buf = octx.createImageData(S, S); bufN = S; }
+    var d = buf.data, f0 = c0.lat * D2R, sf0 = Math.sin(f0), cf0 = Math.cos(f0), l0 = c0.lon, r = S / 2;
+    var tw = tex && tex.w, th = tex && tex.h, td = tex && tex.d, i = 0;
+    for (var py = 0; py < S; py++) {
+      var y = (r - py - 0.5) / r;
+      for (var px = 0; px < S; px++, i += 4) {
+        var x = (px + 0.5 - r) / r, rho2 = x * x + y * y;
+        if (rho2 > 1) { d[i + 3] = 0; continue; }
+        var rho = Math.sqrt(rho2), cc = Math.sqrt(1 - rho2), sc = rho, lat, lon;
+        if (rho < 1e-9) { lat = c0.lat; lon = l0; }
+        else {
+          lat = Math.asin(cc * sf0 + y * sc * cf0 / rho) * R2D;
+          lon = l0 + Math.atan2(x * sc, rho * cc * cf0 - y * sc * sf0) * R2D;
+        }
+        var shade = 0.55 + 0.45 * cc, R8, G8, B8;
+        if (tw && !skema) {
+          var u = ((lon + 180) / 360) % 1; if (u < 0) u += 1;
+          var tx = Math.min(tw - 1, (u * tw) | 0), ty = Math.min(th - 1, Math.max(0, ((90 - lat) / 180 * th) | 0)), k = (ty * tw + tx) * 4;
+          R8 = td[k]; G8 = td[k + 1]; B8 = td[k + 2];
+        } else { R8 = 42; G8 = 91; B8 = 156; }
+        d[i] = R8 * shade; d[i + 1] = G8 * shade; d[i + 2] = B8 * shade; d[i + 3] = 255;
+      }
+    }
+    octx.putImageData(buf, 0, 0);
+  }
+
+  // ---- garis & titik ----
+  function polyline(list, style, width, dash) {
+    ctx.save(); ctx.strokeStyle = style; ctx.lineWidth = width * DPR; ctx.lineJoin = "round"; ctx.lineCap = "round";
+    if (dash) ctx.setLineDash(dash.map(function (v) { return v * DPR; }));
+    ctx.beginPath(); var pen = false;
+    for (var i = 0; i < list.length; i++) {
+      var p = proj(list[i].lat, list[i].lon);
+      if (p.v < 0) { pen = false; continue; }
+      if (!pen) { ctx.moveTo(p.x * DPR, p.y * DPR); pen = true; } else ctx.lineTo(p.x * DPR, p.y * DPR);
+    }
+    ctx.stroke(); ctx.restore();
+  }
+  function dot(ll, color, r, ring) {
+    var p = proj(ll.lat, ll.lon); if (p.v < 0) return;
+    if (ring) { ctx.beginPath(); ctx.arc(p.x * DPR, p.y * DPR, (r + 5 + 2 * Math.sin(Date.now() / 300)) * DPR, 0, 7); ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 2 * DPR; ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(p.x * DPR, p.y * DPR, r * DPR, 0, 7); ctx.fillStyle = color; ctx.fill();
+  }
+  function meridianToPole(p) { var a = []; for (var i = 0; i <= 40; i++) a.push({ lat: p.lat + (90 - p.lat) * i / 40, lon: p.lon }); return a; }
+  var grid = (function () {
+    var g = [];
+    for (var la = -60; la <= 60; la += 30) { var a = []; for (var lo = -180; lo <= 180; lo += 4) a.push({ lat: la, lon: lo }); g.push({ p: a, eq: la === 0 }); }
+    for (var lo2 = -180; lo2 < 180; lo2 += 30) { var b = []; for (var la2 = -90; la2 <= 90; la2 += 4) b.push({ lat: la2, lon: lo2 }); g.push({ p: b, eq: lo2 === 0 }); }
+    return g;
+  })();
+  function drawShip(ll, hdgLL) {
+    var p = proj(ll.lat, ll.lon); if (p.v < 0) return;
+    var q = proj(hdgLL.lat, hdgLL.lon), ang = Math.atan2(q.y - p.y, q.x - p.x), s = 9 * (opt.shipScale || 1.15) * DPR * Math.max(0.8, DEF / distShow);
+    ctx.save(); ctx.translate(p.x * DPR, p.y * DPR); ctx.rotate(ang);
+    ctx.beginPath(); ctx.moveTo(1.6 * s, 0); ctx.lineTo(0.6 * s, -0.55 * s); ctx.lineTo(-1.2 * s, -0.55 * s); ctx.lineTo(-1.2 * s, 0.55 * s); ctx.lineTo(0.6 * s, 0.55 * s); ctx.closePath();
+    ctx.fillStyle = "#c8302e"; ctx.fill(); ctx.lineWidth = 1.5 * DPR; ctx.strokeStyle = "#fff"; ctx.stroke();
+    ctx.fillStyle = "#f4f6fa"; ctx.fillRect(-1.0 * s, -0.3 * s, 0.6 * s, 0.6 * s);
+    ctx.restore();
+  }
+
+  // ---- label HTML ----
+  function placeTag(tag, ll, visible) {
+    if (!tag) return; if (!ll || visible === false) { tag.classList.add("hide"); return; }
+    var p = proj(ll.lat, ll.lon); tag.classList.toggle("hide", p.v < 0.08);
+    var tw = tag.offsetWidth / 2 + 4; tag.style.left = Math.max(tw, Math.min(W - tw, p.x)) + "px"; tag.style.top = p.y + "px";
+  }
+
+  function draw(t, dt) {
+    var moving = !!target || spin || follow || popT < 1 || Math.abs(distShow - dist) > 0.002;
+    distShow += (dist - distShow) * 0.2;
+    var key = c0.lat.toFixed(2) + "," + c0.lon.toFixed(2) + "," + radius().toFixed(1) + "," + skema + "," + (tex ? 1 : 0);
+    if (dirty || key !== lastKey) { rasterGlobe(moving); lastKey = key; dirty = false; }
+    else if (!moving && off.width < Math.min(520, Math.round(2 * radius() * DPR)) - 2) rasterGlobe(false);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    var R = radius();
+    // atmosfer
+    var g = ctx.createRadialGradient(W / 2 * DPR, H / 2 * DPR, R * DPR * 0.98, W / 2 * DPR, H / 2 * DPR, R * DPR * 1.12);
+    g.addColorStop(0, "rgba(90,160,255,.45)"); g.addColorStop(1, "rgba(90,160,255,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W / 2 * DPR, H / 2 * DPR, R * 1.12 * DPR, 0, 7); ctx.fill();
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(off, (W / 2 - R) * DPR, (H / 2 - R) * DPR, 2 * R * DPR, 2 * R * DPR);
+    if (showGrid) grid.forEach(function (gl) { polyline(gl.p, gl.eq ? "rgba(255,255,255,.45)" : "rgba(255,255,255,.16)", 1); });
+    if (path.length) {
+      if (showTri) { pts.forEach(function (p) { polyline(meridianToPole(p), "#5b9bff", 2, [6, 5]); }); dot({ lat: 90, lon: 0 }, "#fff", 3.5, false); }
+      if (showClose && pts.length > 2) polyline(Nav.path(pts[2], pts[0], 90), "#ffffff", 2, [7, 6]);
+      polyline(path, "rgba(244,180,0,.65)", 4);
+      if (shipOn && shipLL) polyline(path.slice(0, Math.max(2, Math.round(shipT * (path.length - 1)) + 1)), "#ffd54a", 5);
+      dot(pts[0], "#e3343b", 5.5, true); dot(pts[1], "#18a24a", 5.5, true); if (pts[2]) dot(pts[2], "#9b6bff", 5.5, true);
+    }
+    // kapal
+    shipLL = null;
+    if (path.length > 1 && shipOn) {
+      if (!paused) {
+        if (hold > 0) hold -= dt;
+        else { shipT += dt / 12 * speed; if (shipT >= 1) { shipT = 1; hold = 1.8; } }
+        if (shipT >= 1 && hold <= 0) { shipT = 0; hold = 1; }
+      }
+      var f = shipT * (path.length - 1), i = Math.min(path.length - 2, Math.floor(f)), u = f - i;
+      var A = path[i], B = path[i + 1], dl = Nav.dLon(A.lon, B.lon);
+      var here = { lat: A.lat + (B.lat - A.lat) * u, lon: normLon(A.lon + dl * u) };
+      var leg = 0; while (leg < legEnds.length - 1 && i >= legEnds[leg]) leg++;
+      if (leg !== lastLeg) { if (leg > lastLeg && !paused) hold = 1.4; lastLeg = leg; }
+      shipLL = { lat: here.lat, lon: here.lon, t: shipT, leg: leg };
+      drawShip(here, B);
+      if (follow && !dragging) focusLL(here.lat, here.lon);
+    }
+    if (opt.tags) {
+      placeTag(opt.tags.A, pts[0]); placeTag(opt.tags.B, pts[1]); placeTag(opt.tags.C, pts[2], pts.length > 2);
+      placeTag(opt.tags.P, { lat: 90, lon: 0 }, showTri && path.length > 0); placeTag(opt.tags.S, shipLL);
+    }
+    if (opt.compass) opt.compass.setAttribute("transform", "rotate(0)");
+  }
+
+  function focusLL(lat, lon) { var dl = Nav.dLon(c0.lon, lon); target = { lat: Math.max(-75, Math.min(75, lat * 0.85)), lon: c0.lon + dl }; }
+  function focusRoute() {
+    if (!path.length) return; var m = path[Math.floor(path.length / 2)];
+    var span = 0; path.forEach(function (p) { span = Math.max(span, Nav.solve(m, p).d); });
+    dist = DEF * Math.max(0.55, Math.min(1, span / 50)); focusLL(m.lat, m.lon);
+  }
+
+  // ---- interaksi ----
+  var ptrs = {}, last = null, pinch0 = 0, dist0 = dist, dragging = false;
+  cv.addEventListener("pointerdown", function (e) { cv.setPointerCapture(e.pointerId); ptrs[e.pointerId] = { x: e.clientX, y: e.clientY }; target = null; dragging = true; cv.style.cursor = "grabbing"; if (Object.keys(ptrs).length === 2) { pinch0 = pd(); dist0 = dist; } last = { x: e.clientX, y: e.clientY }; });
+  cv.addEventListener("pointermove", function (e) {
+    if (!ptrs[e.pointerId]) return; ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (Object.keys(ptrs).length === 2) { if (pinch0) setDist(dist0 * pinch0 / pd()); return; }
+    var k = 0.32 * (distShow / DEF);
+    c0.lon = normLon(c0.lon - (e.clientX - last.x) * k); c0.lat = Math.max(-80, Math.min(80, c0.lat + (e.clientY - last.y) * k)); last = { x: e.clientX, y: e.clientY };
+  });
+  function up(e) { delete ptrs[e.pointerId]; dragging = Object.keys(ptrs).length > 0; cv.style.cursor = "grab"; var k = Object.keys(ptrs); if (k.length === 1) last = ptrs[k[0]]; pinch0 = 0; }
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  cv.addEventListener("wheel", function (e) { e.preventDefault(); setDist(dist * (e.deltaY > 0 ? 1.08 : 0.926)); }, { passive: false });
+  function pd() { var v = Object.keys(ptrs).map(function (k) { return ptrs[k]; }); return Math.hypot(v[0].x - v[1].x, v[0].y - v[1].y) || 1; }
+  function setDist(d) { dist = Math.max(1.6, Math.min(8, d)); }
+
+  // ---- loop ----
+  var running = false, raf = 0, lastT = 0;
+  function frame(t) {
+    if (!running) return; raf = requestAnimationFrame(frame);
+    var dt = Math.min(0.05, (t - (lastT || t)) / 1000); lastT = t;
+    if (popT < 1) popT = Math.min(1, popT + dt * 1.6);
+    if (target) {
+      c0.lat += (target.lat - c0.lat) * 0.1; c0.lon += (target.lon - c0.lon) * 0.1;
+      if (Math.abs(target.lat - c0.lat) + Math.abs(target.lon - c0.lon) < 0.05) { c0.lon = normLon(c0.lon); target = null; }
+    } else if (spin) c0.lon = normLon(c0.lon - dt * 20);
+    draw(t, dt);
+  }
+  function resize() {
+    W = container.clientWidth || 10; H = container.clientHeight || 10;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); dirty = true;
+  }
+  var ro = window.ResizeObserver ? new ResizeObserver(resize) : null; if (ro) ro.observe(container); else window.addEventListener("resize", resize);
+  resize();
+  var note = document.createElement("div"); note.className = "gl2d-note"; note.textContent = "Mode ringan (tanpa WebGL)"; container.appendChild(note);
+
+  function setLegs(list) {
+    pts = list.slice(); path = []; legEnds = [];
+    for (var k = 0; k < pts.length - 1; k++) {
+      var d = Nav.solve(pts[k], pts[k + 1]).d, n = Math.max(30, Math.round(d * 4)), ll = Nav.path(pts[k], pts[k + 1], n);
+      if (k > 0) ll = ll.slice(1);
+      ll.forEach(function (p) { path.push(p); }); legEnds.push(path.length - 1);
+    }
+    shipT = 0; hold = 1; lastLeg = 0;
+    if (opt.tags) {
+      opt.tags.A && (opt.tags.A.querySelector("span").textContent = "(" + shortPos(pts[0]) + ")");
+      opt.tags.B && (opt.tags.B.querySelector("span").textContent = "(" + shortPos(pts[1]) + ")");
+      if (opt.tags.C) { opt.tags.C.classList.toggle("hide", pts.length < 3); if (pts[2]) opt.tags.C.querySelector("span").textContent = "(" + shortPos(pts[2]) + ")"; }
+    }
+  }
+  return {
+    setRoute: function (A, B) { setLegs([A, B]); }, setLegs: setLegs,
+    start: function () { if (running) return; running = true; lastT = 0; resize(); raf = requestAnimationFrame(frame); },
+    stop: function () { running = false; cancelAnimationFrame(raf); },
+    setSpin: function (v) { spin = v; target = null; }, zoom: function (f) { setDist(dist * f); },
+    reset: function () { dist = DEF; target = { lat: 15, lon: c0.lon }; }, focus: focusRoute,
+    showTri: function (v) { showTri = v; }, showClose: function (v) { showClose = v; }, showGrid: function (v) { showGrid = v; },
+    setShip: function (v) { shipOn = v; }, skema: function (v) { skema = v; dirty = true; }, resize: resize,
+    setPaused: function (v) { paused = v; }, setFollow: function (v) { follow = v; if (!v) target = null; }, setSpeed: function (v) { speed = v; },
+    restartShip: function () { shipT = 0; hold = 1; }, getShip: function () { return shipLL; },
+    pop: function () { popT = 0; }
+  };
+}
+
 function createGlobe(container, opt) {
+  if (!webglOK() || /[?&]ringan\b/.test(location.search)) return createGlobe2D(container, opt);
   opt = opt || {};
   var W = 10, H = 10;
   var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !!opt.preserve });
@@ -1644,6 +1899,7 @@ var GGB = (function () {
   function boxSize(n) { var b = $("box" + n); return { w: Math.max(280, b.clientWidth), h: Math.max(320, b.clientHeight) }; }
   function loadApplet(n) {
     if (loaded[n] || typeof GGBApplet === "undefined") return; loaded[n] = true;
+    if (!webglOK()) { $("box" + n).innerHTML = '<div class="gl-off light"><b>Simulasi GeoGebra 3D tidak bisa tampil di browser ini</b> karena grafik 3D (WebGL) mati. Sebagai gantinya, pakai <a href="#visual">Visualisasi 3D</a> dan <a href="#ar">Mode AR</a>: keduanya otomatis berjalan dalam mode ringan.<details style="margin-top:10px"><summary>Cara menyalakan WebGL (opsional)</summary>' + webglHelp() + "</details></div>"; return; }
     var s = boxSize(n);
     var params = {
       appName: "classic", id: "ggb" + n, width: s.w, height: s.h, ggbBase64: FILES[n],
