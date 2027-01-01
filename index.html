@@ -26,6 +26,7 @@
   --r:14px; --r-sm:10px; --shadow:0 1px 2px rgba(13,27,46,.05),0 6px 20px rgba(13,27,46,.06);
   --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --math:"Cambria Math","STIX Two Math","STIX Two Text","Latin Modern Math","Times New Roman",Cambria,serif;
   color-scheme:light;
 }
 :root[data-theme="dark"]{
@@ -113,7 +114,7 @@ textarea{width:100%;min-height:76px;border:1px solid var(--line);border-radius:1
 .fb.ok{background:var(--ok-soft);color:var(--ok)}
 .fb.no{background:var(--bad-soft);color:var(--bad)}
 .fb.near{background:var(--warn-soft);color:var(--warn)}
-.formula{font-family:var(--mono);font-size:14px;font-weight:600;background:var(--surface-2);border-left:3px solid var(--accent);padding:9px 12px;border-radius:8px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.formula{font-family:var(--math);font-size:18px;font-weight:400;line-height:2.3;background:var(--surface-2);border-left:3px solid var(--accent);padding:9px 12px;border-radius:8px;margin:8px 0;overflow-x:auto;white-space:normal}
 .tabs{display:flex;gap:4px;background:var(--surface-2);border:1px solid var(--line);padding:4px;border-radius:12px;width:max-content;max-width:100%;overflow-x:auto}
 .tabs button{border:0;background:transparent;padding:8px 16px;border-radius:9px;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;white-space:nowrap}
 .tabs button[aria-selected="true"]{background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
@@ -217,7 +218,7 @@ label.switch input{width:18px;height:18px;accent-color:var(--accent)}
 .steps li{counter-increment:s;position:relative;padding:8px 0 8px 36px;border-bottom:1px dashed var(--line);font-size:14px}
 .steps li:last-child{border-bottom:0}
 .steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:12px;display:grid;place-items:center}
-.steps .m{font-family:var(--mono);font-size:13px;display:block;margin-top:2px;overflow-x:auto;white-space:nowrap}
+.steps .m{font-family:var(--math);font-size:16.5px;line-height:2.2;display:block;margin-top:2px;overflow-x:auto;white-space:normal}
 
 /* ---------- quiz ---------- */
 .qhead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
@@ -270,7 +271,7 @@ body.ar-lock{overflow:hidden}
 .ar-side .gbtn b{font-weight:600}
 .ar-msg{position:absolute;left:50%;top:62px;transform:translateX(-50%);background:rgba(6,19,41,.82);color:#fff;border-radius:10px;padding:8px 13px;font-size:12.5px;text-align:center;max-width:min(78%,420px);transition:opacity .4s}
 .ar-msg:empty{opacity:0}
-.tag3d.ship{background:rgba(244,180,0,.92);color:#1a1300;border-color:#fff;font-size:11px;font-weight:700}
+.tag3d.ship{transform:translate(-50%,14px);background:rgba(244,180,0,.92);color:#1a1300;border-color:#fff;font-size:11px;font-weight:700}
 .ar-sheet{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(6,19,41,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:4px 12px 12px;pointer-events:auto;margin-bottom:env(safe-area-inset-bottom);transition:transform .3s}
 .ar-sheet.min .ar-res,.ar-sheet.min .ar-ports{display:none}
 .ar-grip{display:block;margin:0 auto 4px;background:none;border:0;padding:6px 30px;cursor:pointer}
@@ -355,7 +356,7 @@ body.ar-lock{overflow:hidden}
 }
 @media (max-width:860px){
   .app{grid-template-columns:1fr;background:none}
-  .side{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;z-index:50;flex-direction:row;padding:6px;border-top:1px solid rgba(255,255,255,.1)}
+  .side{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;z-index:50;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.1)}
   .side .logo,.side .me{display:none}
   .nav{flex-direction:row;overflow-x:auto;gap:2px;scrollbar-width:none}
   .nav::-webkit-scrollbar{display:none}
@@ -377,6 +378,19 @@ body.ar-lock{overflow:hidden}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .coord{grid-template-columns:52px repeat(3,minmax(0,1fr)) 58px}
 }
+
+.install-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.install-card ol li{margin:5px 0}
+.top{padding-top:max(12px, env(safe-area-inset-top))}
+
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .2em;line-height:1.25}
+.frac>span{padding:0 .25em;white-space:nowrap}
+.frac>span:first-child{border-bottom:1.2px solid currentColor;padding-bottom:.12em}
+.frac>span+span{padding-top:.12em}
+.formula i,.steps .m i,.stat .k i{font-family:var(--math);font-style:italic}
+.stat .k .frac{font-family:var(--math);font-size:14px;color:var(--ink)}
+.steps .m sub,.steps li sub{font-size:.7em;vertical-align:-.25em;line-height:0}
+.abs{display:inline-flex;align-items:center;border-left:1.2px solid currentColor;border-right:1.2px solid currentColor;padding:0 .1em;margin:0 .15em;vertical-align:middle}
 </style>
 <script>try{var t=localStorage.getItem("nm_theme");if(t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark";}catch(e){}</script>
 </head>
@@ -463,6 +477,12 @@ body.ar-lock{overflow:hidden}
           </div>
           <div class="row"><a class="btn sm" id="homeNext" href="#materi">Lanjutkan belajar</a></div>
         </div>
+      </div>
+      <div class="card install-card hidden" id="installCard" style="margin-top:18px">
+        <div class="install-row"><img src="apple-touch-icon.png" alt="" width="52" height="52" style="border-radius:12px;flex:none">
+          <div style="flex:1;min-width:0"><b style="font-size:15px">Pasang NaviMath seperti aplikasi</b><div class="small muted" id="installText">Ikon di layar utama, terbuka tanpa browser, tetap bisa dibuka saat sinyal lemah.</div></div>
+          <button class="btn" id="installBtn">Pasang</button></div>
+        <ol class="small hidden" id="installSteps" style="margin:12px 0 0;padding-left:20px"></ol>
       </div>
       <div class="motto" style="margin-top:18px"><span data-icon="compass"></span>“Matematika adalah kompas yang menuntun kapal menuju tujuan.”</div>
     </section>
@@ -608,31 +628,31 @@ body.ar-lock{overflow:hidden}
             <h2>Aturan sinus: cari yang tetap</h2>
             <p>Seret titik ke berbagai posisi dan amati tiga rasio berikut.</p>
             <div class="stats">
-              <div class="stat"><div class="k">sin a / sin A</div><div class="v" id="r2-ra">–</div></div>
-              <div class="stat"><div class="k">sin b / sin B</div><div class="v" id="r2-rb">–</div></div>
-              <div class="stat"><div class="k">sin c / sin C</div><div class="v" id="r2-rc">–</div></div>
+              <div class="stat"><div class="k"><span class="frac"><span>sin <i>a</i></span><span>sin <i>A</i></span></span></div><div class="v" id="r2-ra">–</div></div>
+              <div class="stat"><div class="k"><span class="frac"><span>sin <i>b</i></span><span>sin <i>B</i></span></span></div><div class="v" id="r2-rb">–</div></div>
+              <div class="stat"><div class="k"><span class="frac"><span>sin <i>c</i></span><span>sin <i>C</i></span></span></div><div class="v" id="r2-rc">–</div></div>
             </div>
             <div class="row"><button class="btn ghost sm" data-reveal="rule-sin">Tampilkan aturannya</button></div>
-            <div class="formula hidden" id="rule-sin">sin a / sin A = sin b / sin B = sin c / sin C</div>
+            <div class="formula hidden" id="rule-sin"><span class="frac"><span>sin <i>a</i></span><span>sin <i>A</i></span></span> = <span class="frac"><span>sin <i>b</i></span><span>sin <i>B</i></span></span> = <span class="frac"><span>sin <i>c</i></span><span>sin <i>C</i></span></span></div>
           </div>
           <div class="card">
             <div class="kicker">Aktivitas 2b</div>
             <h2>Aturan kosinus: rakit sendiri</h2>
             <p><b>Langkah 1.</b> Tebakan pertama: apakah cos a sama dengan cos b × cos c?</p>
             <div class="stats">
-              <div class="stat"><div class="k">cos a</div><div class="v" id="r2-kiri">–</div></div>
-              <div class="stat"><div class="k">cos b · cos c</div><div class="v" id="r2-teb">–</div></div>
-              <div class="stat"><div class="k">sudut A</div><div class="v" id="r2-A">–</div></div>
+              <div class="stat"><div class="k">cos <i>a</i></div><div class="v" id="r2-kiri">–</div></div>
+              <div class="stat"><div class="k">cos <i>b</i> · cos <i>c</i></div><div class="v" id="r2-teb">–</div></div>
+              <div class="stat"><div class="k">sudut <i>A</i></div><div class="v" id="r2-A">–</div></div>
             </div>
             <p class="small muted">Coba buat sudut A mendekati 90°. Apa yang terjadi pada kedua nilai di atas?</p>
             <p><b>Langkah 2.</b> Ada yang hilang. Selisihnya dibagi sin b · sin c:</p>
             <div class="stats">
               <div class="stat"><div class="k">selisih</div><div class="v" id="r2-sisa">–</div></div>
-              <div class="stat"><div class="k">selisih / (sin b sin c)</div><div class="v" id="r2-rs">–</div></div>
+              <div class="stat"><div class="k"><span class="frac"><span>selisih</span><span>sin <i>b</i> sin <i>c</i></span></span></div><div class="v" id="r2-rs">–</div></div>
               <div class="stat" id="r2-pb-box"><div class="k">cos A</div><div class="v" id="r2-pb">?</div></div>
             </div>
             <div class="row"><button class="btn ghost sm" id="btn-pemb">Tampilkan cos A</button><button class="btn ghost sm" data-reveal="rule-cos">Tampilkan aturannya</button></div>
-            <div class="formula hidden" id="rule-cos">cos a = cos b cos c + sin b sin c cos A</div>
+            <div class="formula hidden" id="rule-cos">cos <i>a</i> = cos <i>b</i> cos <i>c</i> + sin <i>b</i> sin <i>c</i> cos <i>A</i></div>
           </div>
           <div class="card" data-qset="2">
             <div class="kicker">Numerasi</div>
@@ -1037,7 +1057,7 @@ function fx(x, n) { if (!isFinite(x)) return "–"; return x.toFixed(n == null ?
 function fid(x, n) { // format angka gaya Indonesia: 12.092,1
   if (!isFinite(x)) return "–";
   var s = x.toFixed(n == null ? 1 : n).split("."), i = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  return s[1] ? i + "," + s[1] : i;
+  return (s[1] ? i + "," + s[1] : i).replace(/^-/, "−");
 }
 function pad3(x) { if (!isFinite(x)) return "–"; var s = x.toFixed(1); while (s.indexOf(".") < 3) s = "0" + s; return s.replace(".", ",") + "°"; }
 function dms(x, kind) {
@@ -1217,7 +1237,7 @@ var MATERI = [
     '<li><b>Sebuah sisi lebih besar daripada selisih dua sisi yang lain.</b></li>' +
     '<li><b>Jumlah ketiga sisi lebih kecil dari 360°.</b></li>' +
     '<li><b>Jumlah ketiga sudut lebih besar dari 180° tetapi lebih kecil dari 540°.</b></li></ol>' +
-    '<div class="formula">a, b, c &lt; 180°</div><div class="formula">a + b + c &lt; 360°</div><div class="formula">180° &lt; A + B + C &lt; 540°</div>' +
+    '<div class="formula"><i>a</i>, <i>b</i>, <i>c</i> &lt; 180°</div><div class="formula"><i>a</i> + <i>b</i> + <i>c</i> &lt; 360°</div><div class="formula">180° &lt; <i>A</i> + <i>B</i> + <i>C</i> &lt; 540°</div>' +
     '<h3>Contoh penerapan sifat</h3>' +
     '<p>Apakah sisi 100°, 50°, dan 40° dapat membentuk segitiga bola? Periksa sifat 2: 50° + 40° = 90°, lebih kecil dari 100°. Sifat 2 dilanggar, jadi <b>tidak dapat</b>.</p>' +
     '<p>Apakah sisi 60°, 70°, dan 80° dapat? Setiap sisi &lt; 180°; jumlah dua sisi mana pun lebih besar dari sisi ketiga; setiap sisi lebih besar dari selisih dua sisi lain; jumlahnya 210° &lt; 360°. Semua sifat terpenuhi, jadi <b>dapat</b>.</p>' +
@@ -1231,19 +1251,19 @@ var MATERI = [
     FIG_RUMUS +
     '<p>Berdasarkan gambar: OA ⊥ AD dan OA ⊥ AE. Sudut DAE adalah sudut bola, A = ∠DAE. Sisi-sisinya: a = ∠BOC = ∠DOE, b = ∠AOC = ∠AOE, c = ∠AOB = ∠AOD.</p>' +
     '<ol class="steps">' +
-    '<li>Segitiga bidang OAD (siku-siku di A):<span class="m">AD = OA tan c, &nbsp; OD = OA sec c ............ (1)</span></li>' +
-    '<li>Segitiga bidang OAE (siku-siku di A):<span class="m">AE = OA tan b, &nbsp; OE = OA sec b ............ (2)</span></li>' +
+    '<li>Segitiga bidang OAD (siku-siku di A):<span class="m">AD = OA tan <i>c</i>, &nbsp; OD = OA sec <i>c</i> ............ (1)</span></li>' +
+    '<li>Segitiga bidang OAE (siku-siku di A):<span class="m">AE = OA tan <i>b</i>, &nbsp; OE = OA sec <i>b</i> ............ (2)</span></li>' +
     '<li>Segitiga bidang ADE (aturan kosinus bidang datar):<span class="m">DE² = AD² + AE² − 2·AD·AE·cos ∠DAE ............ (3)</span></li>' +
-    '<li>Substitusi (1) dan (2) ke (3):<span class="m">DE² = OA² (tan² b + tan² c − 2·tan b·tan c·cos A) ............ (4)</span></li>' +
+    '<li>Substitusi (1) dan (2) ke (3):<span class="m">DE² = OA² (tan² <i>b</i> + tan² <i>c</i> − 2·tan <i>b</i>·tan <i>c</i>·cos <i>A</i>) ............ (4)</span></li>' +
     '<li>Segitiga bidang ODE:<span class="m">DE² = OD² + OE² − 2·OD·OE·cos ∠DOE ............ (5)</span></li>' +
-    '<li>Substitusi (1) dan (2) ke (5):<span class="m">DE² = OA² (sec² b + sec² c − 2·sec b·sec c·cos a) ............ (6)</span></li>' +
-    '<li>Dari (4) dan (6), dengan sec² − tan² = 1:<span class="m">tan b·tan c·cos A = −1 + sec b·sec c·cos a</span><span class="m">1 + tan b·tan c·cos A = sec b·sec c·cos a</span></li>' +
-    '<li>Kalikan kedua ruas dengan cos b·cos c:<span class="m">cos a = cos b·cos c + sin b·sin c·cos A</span></li></ol>' +
+    '<li>Substitusi (1) dan (2) ke (5):<span class="m">DE² = OA² (sec² <i>b</i> + sec² <i>c</i> − 2·sec <i>b</i>·sec <i>c</i>·cos <i>a</i>) ............ (6)</span></li>' +
+    '<li>Dari (4) dan (6), dengan sec² − tan² = 1:<span class="m">tan <i>b</i>·tan <i>c</i>·cos <i>A</i> = −1 + sec <i>b</i>·sec <i>c</i>·cos <i>a</i></span><span class="m">1 + tan <i>b</i>·tan <i>c</i>·cos <i>A</i> = sec <i>b</i>·sec <i>c</i>·cos <i>a</i></span></li>' +
+    '<li>Kalikan kedua ruas dengan cos b·cos c:<span class="m">cos <i>a</i> = cos <i>b</i>·cos <i>c</i> + sin <i>b</i>·sin <i>c</i>·cos <i>A</i></span></li></ol>' +
     '<h3>Aturan kosinus segitiga bola</h3>' +
     '<p>Jika diketahui dua sisi dan sudut apitnya:</p>' +
-    '<div class="formula">cos a = cos b cos c + sin b sin c cos A</div><div class="formula">cos b = cos a cos c + sin a sin c cos B</div><div class="formula">cos c = cos a cos b + sin a sin b cos C</div>' +
+    '<div class="formula">cos <i>a</i> = cos <i>b</i> cos <i>c</i> + sin <i>b</i> sin <i>c</i> cos <i>A</i></div><div class="formula">cos <i>b</i> = cos <i>a</i> cos <i>c</i> + sin <i>a</i> sin <i>c</i> cos <i>B</i></div><div class="formula">cos <i>c</i> = cos <i>a</i> cos <i>b</i> + sin <i>a</i> sin <i>b</i> cos <i>C</i></div>' +
     '<p>Untuk <b>mencari sudut</b> bila ketiga sisi sudah diketahui, rumus yang sama diubah urutannya:</p>' +
-    '<div class="formula">cos A = (cos a − cos b cos c) / (sin b sin c)</div>' +
+    '<div class="formula">cos <i>A</i> = <span class="frac"><span>cos <i>a</i> − cos <i>b</i> cos <i>c</i></span><span>sin <i>b</i> sin <i>c</i></span></span></div>' +
     '<p>Perhatikan urutan pengurangannya: <b>cos a dikurangi cos b cos c</b>. Bila terbalik, tanda cos A ikut terbalik dan sudut yang didapat menjadi 180° − A.</p>' +
     '<p class="small muted">Catatan: pada buku ajar, langkah (i) tertulis "segitiga bidang DAD"; yang dimaksud adalah segitiga OAD.</p>' +
     '<div class="box"><b>Coba sendiri.</b> Tab Penemuan Aturan di Simulasi GeoGebra memandu kamu menemukan aturan kosinus ini secara eksperimen.</div>',
@@ -1254,21 +1274,21 @@ var MATERI = [
     '<h3>Contoh 1 – Menentukan unsur segitiga bola</h3>' +
     '<p>Pada segitiga bola ABC diketahui sisi a = 57°22′11″, sisi b = 72°12′19″, dan sudut C = 94°01′49″. Tentukan unsur-unsur yang lain.</p>' +
     '<p><b>a. Sisi c</b></p><ol class="steps">' +
-    '<li><span class="m">cos c = cos a cos b + sin a sin b cos C</span></li>' +
+    '<li><span class="m">cos <i>c</i> = cos <i>a</i> cos <i>b</i> + sin <i>a</i> sin <i>b</i> cos <i>C</i></span></li>' +
     '<li><span class="m">= 0,53922 × 0,30561 + 0,84217 × 0,95216 × (−0,07028)</span></li>' +
     '<li><span class="m">= 0,16479 − 0,05636 = 0,10843</span></li>' +
     '<li>Sisi <b>c = 83°46′31″</b></li></ol>' +
     '<p><b>b. Sudut A</b></p><ol class="steps">' +
-    '<li><span class="m">cos a = cos b cos c + sin b sin c cos A</span></li>' +
-    '<li><span class="m">0,53922 = 0,30561 × 0,10843 + 0,95216 × 0,99410 × cos A</span></li>' +
-    '<li><span class="m">0,53922 = 0,03314 + 0,94655 cos A</span></li>' +
-    '<li><span class="m">cos A = (0,53922 − 0,03314) / 0,94655 = 0,53466</span></li>' +
+    '<li><span class="m">cos <i>a</i> = cos <i>b</i> cos <i>c</i> + sin <i>b</i> sin <i>c</i> cos <i>A</i></span></li>' +
+    '<li><span class="m">0,53922 = 0,30561 × 0,10843 + 0,95216 × 0,99410 × cos <i>A</i></span></li>' +
+    '<li><span class="m">0,53922 = 0,03314 + 0,94655 cos <i>A</i></span></li>' +
+    '<li><span class="m">cos <i>A</i> = <span class="frac"><span>0,53922 − 0,03314</span><span>0,94655</span></span> = 0,53466</span></li>' +
     '<li>Sudut <b>A = 57°40′45″</b></li></ol>' +
     '<p><b>c. Sudut B</b></p><ol class="steps">' +
-    '<li><span class="m">cos b = cos a cos c + sin a sin c cos B</span></li>' +
-    '<li><span class="m">0,30561 = 0,53922 × 0,10843 + 0,84217 × 0,99410 × cos B</span></li>' +
-    '<li><span class="m">0,30561 = 0,05847 + 0,83720 cos B</span></li>' +
-    '<li><span class="m">cos B = (0,30561 − 0,05847) / 0,83720 = 0,29520</span></li>' +
+    '<li><span class="m">cos <i>b</i> = cos <i>a</i> cos <i>c</i> + sin <i>a</i> sin <i>c</i> cos <i>B</i></span></li>' +
+    '<li><span class="m">0,30561 = 0,53922 × 0,10843 + 0,84217 × 0,99410 × cos <i>B</i></span></li>' +
+    '<li><span class="m">0,30561 = 0,05847 + 0,83720 cos <i>B</i></span></li>' +
+    '<li><span class="m">cos <i>B</i> = <span class="frac"><span>0,30561 − 0,05847</span><span>0,83720</span></span> = 0,29520</span></li>' +
     '<li>Sudut <b>B = 72°49′50″</b></li></ol>' +
     '<div class="box"><b>Catatan koreksi terhadap buku ajar.</b> Di buku tertulis cos A = (0,03314 − 0,53922)/0,94655 = −0,53466 sehingga A = 122°19′15″, dan cos B = (0,05847 − 0,30561)/0,83720 = −0,29519 sehingga B = 107°10′8″. Urutan pengurangannya terbalik. Dari 0,53922 = 0,03314 + 0,94655 cos A, ruas kanan dipindah menjadi cos A = (0,53922 − 0,03314)/0,94655, hasilnya <b>positif</b>. Jawaban yang benar: <b>A = 57°40′45″</b> dan <b>B = 72°49′50″</b>. Pemeriksaan: A + B + C = 224°32′24″, memenuhi 180° &lt; A + B + C &lt; 540°.</div>' +
     '<h3>Contoh 2 – Jarak terdekat dua kota</h3>' +
@@ -1276,9 +1296,9 @@ var MATERI = [
     '<p>Bentuk segitiga bola dengan titik ketiga C di kutub utara.</p><ol class="steps">' +
     '<li>Sudut C = selisih bujur = 105° − 30° = <b>75°</b></li>' +
     '<li>Sisi b (C ke A) = 90° − 50° = <b>40°</b>; sisi a (C ke B) = 90° + 30° = <b>120°</b> (B di lintang selatan)</li>' +
-    '<li><span class="m">cos c = cos b cos a + sin b sin a cos C = cos 40° cos 120° + sin 40° sin 120° cos 75°</span></li>' +
+    '<li><span class="m">cos <i>c</i> = cos <i>b</i> cos <i>a</i> + sin <i>b</i> sin <i>a</i> cos <i>C</i> = cos 40° cos 120° + sin 40° sin 120° cos 75°</span></li>' +
     '<li><span class="m">= 0,76604 × (−0,5) + 0,64279 × 0,86603 × 0,25882 = −0,38302 + 0,14408 = −0,23895</span></li>' +
-    '<li><span class="m">c = cos⁻¹(−0,23895) = 103,824° = 103°49′27″</span></li>' +
+    '<li><span class="m"><i>c</i> = cos⁻¹(−0,23895) = 103,824° = 103°49′27″</span></li>' +
     '<li>Ingat 1° = 60 mil laut: jarak = 103,824 × 60 = <b>6.229,5 mil laut</b></li></ol>' +
     '<p class="small muted">Buku ajar memakai pembulatan dua angka (0,77; 0,64; 0,87; 0,26) sehingga mendapat 103,89° dan 6.233,40 mil. Dengan nilai lima desimal hasilnya 6.229,5 mil; selisih 4 mil itu murni akibat pembulatan.</p>' +
     '<h3>Soal latihan</h3>' +
@@ -1873,7 +1893,7 @@ var GGB = (function () {
   var FILES = GGB_FILES, GGB_CODEBASE = null;
   var apps = {}, loaded = {}, scriptState = 0, curTab = 1, wired = false; // 0 belum, 1 memuat, 2 siap, 3 gagal
   var deg = function (rad) { return rad * 180 / Math.PI; };
-  var fmt = function (x, n) { return (isFinite(x) ? x.toFixed(n == null ? 2 : n) : "–"); };
+  var fmt = function (x, n) { return (isFinite(x) ? x.toFixed(n == null ? 2 : n).replace(".", ",").replace("-", "−") : "–"); };
   var sb = {
     get: function (k) { try { return localStorage.getItem("sb_" + k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem("sb_" + k, v); } catch (e) {} }
@@ -1948,7 +1968,7 @@ var GGB = (function () {
         : "Vertex berada di luar ruas A–B: lintang ekstrem rute tercapai di salah satu pelabuhan.";
     }
   }
-  function p3(x) { if (!isFinite(x)) return "–"; var s = x.toFixed(1); while (s.indexOf(".") < 3) s = "0" + s; return s + "°"; }
+  function p3(x) { if (!isFinite(x)) return "–"; var s = x.toFixed(1); while (s.indexOf(".") < 3) s = "0" + s; return s.replace(".", ",") + "°"; }
   function ls(x) { return isFinite(x) ? fmt(Math.abs(x), 1) + "° " + (x >= 0 ? "LU" : "LS") : "–"; }
 
   /* ---------- tab ---------- */
@@ -2142,7 +2162,9 @@ var Kalk = (function () {
     $("kBwrap").classList.toggle("hidden", m === "koord"); $("kDirWrap").classList.toggle("hidden", m !== "koord");
     calc();
   }
-  function li(t, m) { return "<li>" + t + (m ? '<span class="m">' + m + "</span>" : "") + "</li>"; }
+  function frac(a, b) { return '<span class="frac"><span>' + a + "</span><span>" + b + "</span></span>"; }
+  function sub(x) { return String(x).replace(/([φλ])([ABV])(?![A-Za-z])/g, "$1<sub>$2</sub>"); }
+  function li(t, m) { return "<li>" + sub(t) + (m ? '<span class="m">' + sub(m) + "</span>" : "") + "</li>"; }
   function stat(k, v, cls) { return '<div class="stat ' + (cls || "") + '"><div class="k">' + k + '</div><div class="v">' + v + "</div></div>"; }
   function calc() {
     $("kMsg").textContent = "";
@@ -2158,10 +2180,10 @@ var Kalk = (function () {
       var X = Math.sin(Cr) * Math.sin(dr) * Math.cos(f1), Y = Math.cos(dr) - Math.sin(f1) * sinf2;
       out = '<div class="kicker" style="margin-top:8px">Posisi tiba B</div><div class="big-out" style="font-size:24px">' + dms(B.lat, "lat") + "<br>" + dms(B.lon, "lon") + "</div>" +
         '<div class="stats">' + stat("Lintang desimal", fid(B.lat, 4) + "°") + stat("Bujur desimal", fid(B.lon, 4) + "°") + stat("Δλ", fid(Math.abs(res.dl), 3) + "° " + (res.dl >= 0 ? "T" : "B")) + "</div>";
-      steps = li("Ubah jarak ke derajat busur: d = s / 60", n2(s) + " / 60 = " + n5(d) + "°") +
+      steps = li("Ubah jarak ke derajat busur:", "d = " + frac("s", "60") + " = " + frac(n2(s), "60") + " = " + n5(d) + "°") +
         li("Lintang tiba (aturan kosinus pada sisi PB):", "sin φB = sin φA · cos d + cos φA · sin d · cos C = " + n5(Math.sin(f1)) + " · " + p5(Math.cos(dr)) + " + " + n5(Math.cos(f1)) + " · " + p5(Math.sin(dr)) + " · " + p5(Math.cos(Cr)) + " = " + n5(sinf2)) +
         li("φB = arcsin(" + n5(sinf2) + ")", "φB = " + fid(B.lat, 4) + "° → " + dms(B.lat, "lat")) +
-        li("Selisih bujur (rumus empat bagian):", "tan Δλ = (sin C · sin d · cos φA) / (cos d − sin φA · sin φB) = " + n5(X) + " / " + p5(Y)) +
+        li("Selisih bujur (rumus empat bagian):", "tan Δλ = " + frac("sin C · sin d · cos φA", "cos d − sin φA · sin φB") + " = " + frac(n5(X), n5(Y))) +
         li("Δλ = " + fid(res.dl, 4) + "° (" + (res.dl >= 0 ? "ke timur" : "ke barat") + ")", "λB = λA + Δλ = " + fid(A.lon, 4) + "° + (" + fid(res.dl, 4) + "°) = " + fid(B.lon, 4) + "° → " + dms(B.lon, "lon"));
     } else {
       B = inB.get(); if (B.error) { $("kMsg").textContent = B.error; return; }
@@ -2185,10 +2207,10 @@ var Kalk = (function () {
         out = '<div class="kicker" style="margin-top:8px">Haluan awal</div><div class="big-out">' + pad3(r.C) + '</div><div class="muted small">sudut acuan ' + q[0].replace(" … ", " " + fid(ref, 1) + "° ") + "</div>" +
           '<div class="stats">' + stat("Haluan akhir", pad3(r.Cf)) + stat("Jarak", fid(r.nm, 1) + " NM") + stat("Lintang vertex", fid(r.vlat, 1) + "°") + "</div>";
         steps = dlStep +
-          li("Rumus tangen haluan (dari rumus empat bagian):", "tan C = sin Δλ / (cos φA · tan φB − sin φA · cos Δλ)") +
+          li("Rumus tangen haluan (dari rumus empat bagian):", "tan C = " + frac("sin Δλ", "cos φA · tan φB − sin φA · cos Δλ")) +
           li("Pembilang: sin Δλ = " + n5(X) + " → " + (X >= 0 ? "positif, rute ke timur" : "negatif, rute ke barat")) +
           li("Penyebut: " + n5(Math.cos(fA)) + " · " + p5(Math.tan(fB)) + " − " + p5(Math.sin(fA)) + " · " + p5(Math.cos(dl)) + " = " + n5(Y) + " → " + (Y >= 0 ? "positif, komponen utara" : "negatif, komponen selatan")) +
-          li("Sudut acuan = arctan |" + n5(X) + " / " + p5(Y) + "| = " + fid(ref, 2) + "°") +
+          li("Sudut acuan:", "arctan <span class=\"abs\">" + frac(n5(X), n5(Y)) + "</span> = " + fid(ref, 2) + "°") +
           li("Kuadran " + q[0] + ": " + q[1] + " = " + pad3(r.C)) +
           li("Haluan akhir (arah kapal saat tiba di B) = " + pad3(r.Cf) + ". Lintang vertex: cos φV = cos φA · sin C → φV = " + fid(r.vlat, 2) + "°");
       }
@@ -2743,6 +2765,52 @@ var AR = (function () {
 })();
 Views.ar = AR;
 
+
+/* ================== Pasang sebagai aplikasi (PWA) ================== */
+var Install = (function () {
+  var deferred = null;
+  var UA = navigator.userAgent || "";
+  var IOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var SAFARI = IOS && !/CriOS|FxiOS|EdgiOS/.test(UA);
+  function installed() { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }
+  function steps(list) { var ol = $("installSteps"); ol.innerHTML = list.map(function (t) { return "<li>" + t + "</li>"; }).join(""); ol.classList.remove("hidden"); }
+  function show() {
+    if (installed()) return;
+    var card = $("installCard"), btn = $("installBtn"); card.classList.remove("hidden");
+    if (IOS) {
+      btn.textContent = "Cara pasang";
+      btn.onclick = function () {
+        if (!SAFARI) steps(["Buka alamat NaviMath di <b>Safari</b> (pemasangan di iPhone hanya lewat Safari).", "Lanjutkan langkah di bawah dari Safari."]);
+        steps((SAFARI ? [] : ["Buka alamat ini di <b>Safari</b> terlebih dulu."]).concat(["Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas) di bilah bawah Safari.", "Gulir, pilih <b>Tambah ke Layar Utama</b>.", "Ketuk <b>Tambah</b>. Ikon NaviMath muncul di layar utama; buka dari ikon itu."]));
+      };
+    } else if (deferred) {
+      btn.textContent = "Pasang";
+      btn.onclick = function () {
+        deferred.prompt();
+        deferred.userChoice.then(function (r) { if (r.outcome === "accepted") { card.classList.add("hidden"); toast("NaviMath terpasang. Buka dari ikonnya."); } deferred = null; });
+      };
+    } else {
+      btn.textContent = "Cara pasang";
+      btn.onclick = function () {
+        steps(/Android/.test(UA)
+          ? ["Buka alamat NaviMath di <b>Chrome</b>.", "Ketuk menu <b>⋮</b> di kanan atas.", "Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>, lalu <b>Instal</b>."]
+          : ["Buka alamat NaviMath di <b>Chrome</b> atau <b>Microsoft Edge</b>.", "Klik ikon <b>Instal</b> (layar dengan panah) di ujung kanan bilah alamat, atau menu <b>⋮</b> → <b>Transmisikan, simpan, dan bagikan → Instal halaman sebagai aplikasi</b>.", "Klik <b>Instal</b>. NaviMath terbuka di jendela sendiri dan muncul di menu Start/Launchpad."]);
+      };
+    }
+  }
+  return {
+    init: function () {
+      window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; show(); });
+      window.addEventListener("appinstalled", function () { $("installCard").classList.add("hidden"); });
+      show();
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+      }
+    },
+    installed: installed
+  };
+})();
+
 /* ================== Beranda, Profil, start ================== */
 var Home = {
   refresh: function () {
@@ -2805,6 +2873,7 @@ function maybeRemind() {
 
 (function start() {
   paintIcons(document);
+  Install.init();
   bindProfile();
   applyTheme(currentTheme());
   $("themeBtn").addEventListener("click", function () { applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"); if ($("sTheme")) $("sTheme").value = currentTheme(); });
