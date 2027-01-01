@@ -171,7 +171,7 @@ textarea{width:100%;min-height:76px;border:1px solid var(--line);border-radius:1
 .reader figcaption{font-size:12.5px;color:var(--muted)}
 
 /* ---------- globe ---------- */
-.globe-wrap{position:relative;border-radius:var(--r);overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#12305e 0%,#061329 70%);min-height:520px;height:min(74vh,700px);touch-action:none}
+.globe-wrap{position:relative;border-radius:var(--r);overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#12305e 0%,#061329 70%);min-height:520px;height:min(74vh,700px);touch-action:pan-y}
 .globe-wrap canvas{display:block;width:100%;height:100%}
 .globe-ui{position:absolute;inset:0;pointer-events:none}
 .tag3d{position:absolute;transform:translate(-50%,calc(-100% - 14px));background:rgba(6,19,41,.82);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:4px 9px;font-size:12px;white-space:nowrap;font-family:var(--mono)}
@@ -391,6 +391,41 @@ body.ar-lock{overflow:hidden}
 .stat .k .frac{font-family:var(--math);font-size:14px;color:var(--ink)}
 .steps .m sub,.steps li sub{font-size:.7em;vertical-align:-.25em;line-height:0}
 .abs{display:inline-flex;align-items:center;border-left:1.2px solid currentColor;border-right:1.2px solid currentColor;padding:0 .1em;margin:0 .15em;vertical-align:middle}
+.touch-hint{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:112px;background:rgba(6,19,41,.75);color:#cfe0ff;border-radius:20px;padding:4px 11px;font-size:11.5px;white-space:nowrap;pointer-events:none}
+@media (pointer:coarse){.touch-hint{display:block}}
+@media (max-width:860px){.ggb-stage .box{height:55vh;min-height:320px}}
+.vids{display:grid;gap:14px;margin:10px 0 18px}
+.vid{margin:0}
+.vid-box,.vid-frame{display:block;width:100%;max-width:640px;aspect-ratio:16/9;border:0;border-radius:12px;overflow:hidden;background:#0a2246;position:relative;padding:0;cursor:pointer}
+.vid-box img{width:100%;height:100%;object-fit:cover;display:block}
+.vid-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:14px;background:rgba(200,30,30,.92);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.vid-box:hover .vid-play{background:#e3343b}
+.vid figcaption{font-size:13px;color:var(--muted);margin-top:6px;max-width:640px}
+@media print{.vids,.reader h3:has(+ .vids){display:none}}
+.root{display:inline-flex;align-items:center;white-space:nowrap}.root>span{border-top:1.2px solid currentColor;padding:.1em .15em 0;margin-left:.05em}
+
+.login{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:20px;overflow:auto;
+  background:radial-gradient(1200px 600px at 20% 0%,#1a3f74 0%,transparent 60%),linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%)}
+.login.hidden{display:none}
+.login-card{width:100%;max-width:400px;background:var(--surface);color:var(--ink);border-radius:18px;padding:26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.login-brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.login-brand .mark{width:40px;height:40px;border-radius:11px;background:var(--navy);display:grid;place-items:center}
+.login-brand .mark svg{width:26px;height:26px}
+.login-brand b{display:block;font-size:18px}.login-brand small{display:block;font-size:11px;color:var(--muted);margin-top:-2px}
+.login h1{font-size:22px;margin:0 0 4px}
+.login form{display:grid;gap:12px;margin-top:14px}
+.login .pw{display:flex;gap:6px}.login .pw .btn{flex:none}
+.login #lgMsg{margin:0;color:var(--bad);min-height:1em}
+.login #lgMsg.info{color:var(--muted)}
+html.locked body{overflow:hidden}
+.inp[aria-invalid="true"]{border-color:var(--bad)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 25%,transparent)}
+.stale{opacity:.4;filter:grayscale(.6);transition:opacity .2s}
+.msg-info{color:var(--muted)!important}
+.vnote{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.lock-note{margin-top:10px;font-size:13px;color:var(--warn)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.cmp>div{background:var(--surface-2);border-radius:10px;padding:10px 12px}
+.cmp small{display:block;color:var(--muted);font-size:12px}.cmp b{font-size:22px;font-family:var(--mono)}
 </style>
 <script>try{var t=localStorage.getItem("nm_theme");if(t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark";}catch(e){}</script>
 </head>
@@ -468,7 +503,7 @@ body.ar-lock{overflow:hidden}
         <div class="card">
           <div class="kicker">Progres kamu</div>
           <h2 id="homeHello">Halo, Taruna</h2>
-          <p class="small muted" id="homeProg">0 dari 4 materi selesai</p>
+          <p class="small muted" id="homeProg">0 dari 6 materi selesai</p>
           <div class="bar"><i id="homeBar" style="width:0"></i></div>
           <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
             <div class="stat"><div class="k">Pretest</div><div class="v" id="homePre">–</div></div>
@@ -494,7 +529,7 @@ body.ar-lock{overflow:hidden}
           <div class="topics" id="topics"></div>
           <div class="card">
             <div class="kicker">Progres belajar</div>
-            <p class="small" id="matProg">0 dari 4 materi selesai</p>
+            <p class="small" id="matProg">0 dari 6 materi selesai</p>
             <div class="bar"><i id="matBar" style="width:0"></i></div>
           </div>
         </div>
@@ -511,6 +546,7 @@ body.ar-lock{overflow:hidden}
             <div class="tag3d" id="tagB"><b>B</b> <span></span></div>
             <div class="tag3d hide" id="tagP"><b>P</b> Kutub Utara</div>
             <svg class="compass" viewBox="-40 -40 80 80" aria-hidden="true"><circle r="36" fill="rgba(6,19,41,.6)" stroke="rgba(255,255,255,.4)"/><g id="compRose"><path d="M0-30 L6 0 L0 30 L-6 0Z" fill="#fff" opacity=".9"/><path d="M0-30 L6 0 L-6 0Z" fill="#e3343b"/><path d="M-30 0 L0 5 L30 0 L0 -5Z" fill="#fff" opacity=".55"/><text y="-17" text-anchor="middle" font-size="9" fill="#fff" font-weight="700" transform="translate(0,-4)">U</text></g></svg>
+            <div class="touch-hint">Geser ke samping untuk memutar · cubit untuk memperbesar</div>
             <div class="chip-top"><button class="gbtn" id="gMode" aria-pressed="true"><span data-icon="cube"></span>Mode 3D</button></div>
             <div class="gbar">
               <button class="gbtn" id="gSpin" aria-pressed="false"><span data-icon="rotate"></span>Putar</button>
@@ -541,8 +577,9 @@ body.ar-lock{overflow:hidden}
               <div class="stat em wide"><div class="k">Jarak lingkaran besar</div><div class="v" id="vD">–</div></div>
               <div class="stat"><div class="k">Haluan awal</div><div class="v" id="vC">–</div></div>
               <div class="stat"><div class="k">Δλ (sudut P)</div><div class="v" id="vP">–</div></div>
-              <div class="stat"><div class="k">Lintang vertex</div><div class="v" id="vV">–</div></div>
+              <div class="stat"><div class="k">Verteks</div><div class="v" id="vV">–</div></div>
             </div>
+            <p class="vnote" id="vVnote"></p>
           </div>
           <div class="card">
             <h2>Keterangan</h2>
@@ -883,12 +920,13 @@ body.ar-lock{overflow:hidden}
           </div>
           <div class="card">
             <h2>Kamera tidak menyala?</h2>
-            <ul class="small" style="padding-left:18px;margin:6px 0">
-              <li>Browser hanya mengizinkan kamera bila halaman dibuka lewat <b>https://</b>. File yang dibuka langsung dari pengelola file ponsel atau dari WhatsApp biasanya diblokir.</li>
-              <li>Solusi cepat: unggah index.html ke hosting https (GitHub Pages, Netlify Drop, Google Sites, atau LMS kampus), lalu buka alamatnya di Chrome/Safari ponsel.</li>
-              <li>Bila ditanya izin kamera, pilih <b>Izinkan</b>. Jika pernah menolak: ketuk ikon gembok di bilah alamat → Izin → Kamera.</li>
-              <li>Di aplikasi Android (WebView), izin CAMERA dan <code>onPermissionRequest</code> harus diaktifkan.</li>
-            </ul>
+            <ol class="small" style="padding-left:18px;margin:6px 0">
+              <li>Buka NaviMath di <b>Chrome</b> (Android) atau <b>Safari</b> (iPhone), jangan dari dalam WhatsApp atau Instagram.</li>
+              <li>Saat muncul pertanyaan izin kamera, pilih <b>Izinkan</b>.</li>
+              <li>Pernah menolak? Ketuk ikon di kiri alamat situs, buka izin situs, ubah Kamera menjadi <b>Izinkan</b>, lalu muat ulang halaman.</li>
+              <li>Tutup aplikasi lain yang sedang memakai kamera, misalnya video call.</li>
+              <li>Kamera tetap tidak menyala? Pakai tombol foto atau video cadangan yang muncul di layar AR. Globe dan kapal tetap bisa dipakai.</li>
+            </ol>
             <p class="small muted" id="arEnv"></p>
           </div>
           <div class="card" id="arGgbCard">
@@ -900,19 +938,29 @@ body.ar-lock{overflow:hidden}
       </div>
     </section>
 
+    <section class="view" id="v-notfound" data-title="Halaman tidak ditemukan" data-sub="Alamat yang dibuka tidak ada di NaviMath">
+      <div class="card" style="max-width:560px">
+        <div class="kicker">404</div>
+        <h2>Halaman tidak ditemukan</h2>
+        <p class="muted">Alamat <code id="nfPath"></code> tidak ada di NaviMath. Mungkin tautannya salah ketik atau sudah tidak dipakai.</p>
+        <div class="row" style="margin-top:14px"><a class="btn" href="#beranda">Ke Beranda</a><a class="btn ghost" href="#materi">Buka Materi</a></div>
+      </div>
+    </section>
+
     <!-- ===================== 9 PROFIL ===================== -->
     <section class="view" id="v-profil" data-title="Profil & Pengaturan" data-sub="Data pengguna dan preferensi aplikasi">
       <div class="grid g2">
         <div class="card">
           <h2>Profil Pengguna</h2>
           <div class="prof" style="margin-top:12px"><span class="avatar" data-bind="initial">T</span><div><b style="font-size:17px" data-bind="name">Taruna Nautika</b><div class="muted small" data-bind="kelas">D-III Nautika</div><div class="muted small" data-bind="nit"></div></div></div>
-          <div class="grid" style="gap:10px;margin-top:16px">
-            <label class="field">Nama lengkap<input class="inp" id="pName" maxlength="60"></label>
-            <div class="grid g2" style="gap:10px">
-              <label class="field">Program / kelas<input class="inp" id="pKelas" maxlength="40"></label>
-              <label class="field">NIT (opsional)<input class="inp" id="pNit" maxlength="30"></label>
-            </div>
-            <button class="btn" id="pSave">Simpan profil</button>
+          <p class="small muted" style="margin:12px 0 0">Nama, NIM, dan kelas diambil dari daftar mahasiswa dosen. Bila ada yang salah, hubungi dosen.</p>
+          <div class="row" style="margin-top:12px"><button class="btn ghost" id="pLogout">Keluar</button></div>
+          <h3 style="margin:20px 0 6px;font-size:15px">Ganti password</h3>
+          <div class="grid" style="gap:10px">
+            <label class="field">Password lama<input class="inp" id="pOld" type="password" autocomplete="current-password" maxlength="60"></label>
+            <label class="field">Password baru (min. 6 karakter)<input class="inp" id="pNew" type="password" autocomplete="new-password" maxlength="60"></label>
+            <p class="small" id="pMsg" style="margin:0;color:var(--bad)"></p>
+            <button class="btn" id="pPass">Simpan password baru</button>
           </div>
         </div>
         <div class="card">
@@ -925,17 +973,35 @@ body.ar-lock{overflow:hidden}
             <select class="inp" id="sUnit" style="width:auto"><option value="nm">Mil laut (NM)</option><option value="km">Kilometer</option></select></div>
           <div class="setrow"><span data-icon="reset"></span><div class="lab">Reset progres<small>Hapus progres materi, latihan, dan evaluasi</small></div>
             <button class="btn ghost sm" id="sReset" style="color:var(--bad)">Reset</button></div>
-          <div class="setrow"><span data-icon="download"></span><div class="lab">Cadangkan data<small>Unduh progres sebagai file .json</small></div>
-            <button class="btn ghost sm" id="sBackup">Unduh</button></div>
+          <div class="setrow"><span data-icon="download"></span><div class="lab">Pindahkan progres<small>Simpan tanda materi selesai dan skor latihan ke file, lalu pulihkan di HP atau laptop lain. Nilai pretest dan posttest otomatis ikut saat kamu masuk.</small></div>
+            <div class="row" style="gap:6px;flex:none"><button class="btn ghost sm" id="sBackup">Simpan</button><button class="btn ghost sm" id="sRestore">Pulihkan</button><input type="file" id="sFile" accept=".json,application/json" class="hidden"></div></div>
         </div>
         <div class="card">
           <h2>Tentang Aplikasi</h2>
-          <p class="small">NaviMath v1.1 – media pembelajaran segitiga bola untuk navigasi, Taruna D-III Nautika. Materi dan soal evaluasi bersumber dari Buku Ajar Matematika DP III Nautika – Segitiga Bola.</p>
+          <p class="small">NaviMath v1.3 – media pembelajaran segitiga bola untuk navigasi, Taruna D-III Nautika. Materi dan soal evaluasi bersumber dari Buku Ajar Matematika DP III Nautika – Segitiga Bola.</p>
           <p class="small muted" id="aboutOrg"></p>
           <p class="small muted">Modul Simulasi GeoGebra memakai paket “Media Segitiga Bola untuk Navigasi” (tiga applet .ggb). Tekstur bumi: NASA Blue Marble (domain publik). Globe 3D: three.js.</p>
         </div>
       </div>
     </section>
+  </div>
+</div>
+<div id="login" class="login hidden" role="dialog" aria-modal="true" aria-labelledby="lgTitle">
+  <div class="login-card">
+    <div class="login-brand"><span class="mark" data-icon="logo"></span><div><b>NaviMath</b><small>Matematika untuk Navigasi</small></div></div>
+    <h1 id="lgTitle">Masuk</h1>
+    <p class="small muted" id="lgSub" style="margin:0">Masuk dengan NIM dan password kamu.</p>
+    <form id="lgForm" novalidate>
+      <label class="field">NIM<input class="inp" id="lgNim" autocomplete="username" maxlength="30" autocapitalize="off" spellcheck="false"></label>
+      <label class="field">Password<span class="pw"><input class="inp" id="lgPass" type="password" autocomplete="current-password" maxlength="60"><button type="button" class="btn ghost sm" id="lgShow">Lihat</button></span></label>
+      <div id="lgReg" class="hidden" style="display:grid;gap:12px">
+        <label class="field">Nama lengkap<input class="inp" id="lgNama" autocomplete="name" maxlength="60"></label>
+        <label class="field">Kelas<input class="inp" id="lgKelas" maxlength="40" placeholder="mis. D-III Nautika A"></label>
+      </div>
+      <p class="small" id="lgMsg" role="alert"></p>
+      <button class="btn block" id="lgGo" type="submit">Masuk</button>
+    </form>
+    <p class="small muted" style="margin:14px 0 0">Pertama kali masuk? Isi NIM lalu buat password baru, minimal 6 karakter. Lupa password? Minta dosen mengosongkan password kamu di daftar mahasiswa, lalu buat yang baru.</p>
   </div>
 </div>
 <div id="printable" class="hidden"></div>
@@ -958,16 +1024,22 @@ var CONFIG = {
   AI_URL: "",                               // tautan pendamping AI untuk modul GeoGebra (kosongkan bila belum ada)
   AR_LINKS: { 1: "", 2: "", 3: "" },        // tautan materi geogebra.org tiap applet untuk AR di aplikasi GeoGebra 3D
   PASS_SCORE: 70,                           // nilai minimum posttest untuk sertifikat
-  SHEET_URL: ""                             // URL Web App Google Apps Script untuk mengumpulkan nilai (isi di config.js)
+  SHEET_URL: "",                            // URL Web App Google Apps Script untuk mengumpulkan nilai (isi di config.js)
 };
 (function () { var c = window.NAVIMATH_CONFIG || {}; for (var k in c) if (c[k] !== undefined && c[k] !== null) CONFIG[k] = c[k]; })();
 
 var $ = function (id) { return document.getElementById(id); };
 var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+/* sesi login: data tiap mahasiswa disimpan terpisah (aman untuk HP/komputer bersama) */
+var SESSION = (function () { try { return JSON.parse(localStorage.getItem("nm_session") || "null"); } catch (e) { return null; } })();
+function userPrefix(nim) { return "nm_u" + String(nim).replace(/[^\w-]/g, "_") + "_"; }
+var UKEY = SESSION && SESSION.nim ? userPrefix(SESSION.nim) : "nm_";
+var GLOBAL_KEYS = { outbox: 1, session: 1, accts: 1 };
 var store = {
-  get: function (k, d) { try { var v = localStorage.getItem("nm_" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set: function (k, v) { try { localStorage.setItem("nm_" + k, JSON.stringify(v)); } catch (e) {} },
-  del: function (k) { try { localStorage.removeItem("nm_" + k); } catch (e) {} }
+  key: function (k) { return (GLOBAL_KEYS[k] ? "nm_" : UKEY) + k; },
+  get: function (k, d) { try { var v = localStorage.getItem(store.key(k)); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set: function (k, v) { try { localStorage.setItem(store.key(k), JSON.stringify(v)); } catch (e) {} },
+  del: function (k) { try { localStorage.removeItem(store.key(k)); } catch (e) {} }
 };
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 2600); }
@@ -1032,7 +1104,18 @@ var Nav = {
     // vertex: lintang tertinggi pada lingkaran besar; cek apakah tercapai di antara A dan B
     var maxLat = Math.max(A.lat, B.lat), minLat = Math.min(A.lat, B.lat), pts = Nav.path(A, B, 180);
     pts.forEach(function (p) { if (p.lat > maxLat) maxLat = p.lat; if (p.lat < minLat) minLat = p.lat; });
-    return { dl: dl, cosd: cosd, d: d, nm: d * NM_PER_DEG, km: d * D2R * R_KM, C: C, Cf: Cf, vlat: vlat, PA: 90 - A.lat, PB: 90 - B.lat, maxLat: maxLat, minLat: minLat };
+    var same = d < 1e-7, anti = d > 180 - 1e-6, poleA = Math.abs(A.lat) > 90 - 1e-7, poleB = Math.abs(B.lat) > 90 - 1e-7;
+    var why = same ? "sama" : anti ? "antipoda" : poleA ? "kutubA" : null;
+    if (why) { C = NaN; vlat = NaN; }
+    if (same || anti || poleB) Cf = NaN;
+    return { dl: dl, cosd: cosd, d: d, nm: d * NM_PER_DEG, km: d * D2R * R_KM, C: C, Cf: Cf, vlat: vlat, PA: 90 - A.lat, PB: 90 - B.lat, maxLat: maxLat, minLat: minLat, undef: why, anti: anti };
+  },
+  vertex: function (A, B, r) { // verteks lingkaran besar dan apakah dilalui di antara A dan B
+    var up = r.maxLat > Math.max(A.lat, B.lat) + 0.05, dn = r.minLat < Math.min(A.lat, B.lat) - 0.05;
+    if (!isFinite(r.vlat)) return { on: false, lat: NaN, text: "–", note: "" };
+    if (up) return { on: true, lat: r.vlat, text: latStr(r.vlat), note: "Verteks (titik paling utara) dilalui di antara A dan B." };
+    if (dn) return { on: true, lat: -r.vlat, text: latStr(-r.vlat), note: "Verteks (titik paling selatan) dilalui di antara A dan B." };
+    return { on: false, lat: r.vlat, text: "tidak dilalui", note: "Verteks lingkaran besarnya (" + fid(r.vlat, 1) + "° LU dan " + fid(r.vlat, 1) + "° LS) berada di luar ruas A–B, jadi tidak dilewati kapal. Lintang tertinggi di rute ini ada di pelabuhan." };
   },
   dest: function (A, Cdeg, dDeg) {
     var f1 = A.lat * D2R, C = Cdeg * D2R, d = dDeg * D2R;
@@ -1059,7 +1142,7 @@ function fid(x, n) { // format angka gaya Indonesia: 12.092,1
   var s = x.toFixed(n == null ? 1 : n).split("."), i = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   return (s[1] ? i + "," + s[1] : i).replace(/^-/, "−");
 }
-function pad3(x) { if (!isFinite(x)) return "–"; var s = x.toFixed(1); while (s.indexOf(".") < 3) s = "0" + s; return s.replace(".", ",") + "°"; }
+function pad3(x) { if (x === null || (typeof x === "number" && isNaN(x))) return "tak terdefinisi"; if (!isFinite(x)) return "–"; var s = x.toFixed(1); while (s.indexOf(".") < 3) s = "0" + s; return s.replace(".", ",") + "°"; }
 function dms(x, kind) {
   var h = kind === "lat" ? (x >= 0 ? "LU" : "LS") : (x >= 0 ? "BT" : "BB"), a = Math.abs(x);
   var d = Math.floor(a), mf = (a - d) * 60, m = Math.floor(mf), s = Math.round((mf - m) * 60);
@@ -1075,7 +1158,7 @@ function CoordInput(el, val) {
   function row(kind, label) {
     var opts = kind === "lat" ? '<option value="1">LU</option><option value="-1">LS</option>' : '<option value="1">BT</option><option value="-1">BB</option>';
     return '<div class="coord"><span>' + label + '</span><input class="inp" inputmode="numeric" aria-label="' + label + ' derajat" data-p="d">' +
-      '<input class="inp" inputmode="numeric" aria-label="' + label + ' menit" data-p="m"><input class="inp" inputmode="decimal" aria-label="' + label + ' detik" data-p="s">' +
+      '<input class="inp" inputmode="numeric" placeholder="0" aria-label="' + label + ' menit" data-p="m"><input class="inp" inputmode="decimal" placeholder="0" aria-label="' + label + ' detik" data-p="s">' +
       '<select class="inp" aria-label="' + label + ' arah" data-p="h">' + opts + "</select></div>";
   }
   el.innerHTML = '<div class="coord" style="margin:0"><span></span><span style="text-align:center">derajat</span><span style="text-align:center">menit</span><span style="text-align:center">detik</span><span></span></div>' + row("lat", "Lintang") + row("lon", "Bujur");
@@ -1093,16 +1176,31 @@ CoordInput.prototype.set = function (p) {
   }, this);
 };
 CoordInput.prototype.get = function () {
-  var out = [], err = null;
+  var out = [], err = null, bad = null;
+  $$("input", this.rows[0].parentNode).forEach(function (x) { x.removeAttribute("aria-invalid"); });
   this.rows.forEach(function (r, i) {
-    var n = function (p) { var v = String(r.querySelector('[data-p="' + p + '"]').value).trim().replace(",", "."); return v === "" ? 0 : parseFloat(v); };
-    var d = n("d"), m = n("m"), s = n("s"), h = +r.querySelector('[data-p="h"]').value;
-    if ([d, m, s].some(function (x) { return !isFinite(x) || x < 0; }) || m >= 60 || s >= 60) err = "Menit dan detik harus 0–59, tidak boleh negatif.";
-    var v = h * (d + m / 60 + s / 3600);
-    if (i === 0 && Math.abs(v) > 90) err = "Lintang maksimal 90°.";
-    if (i === 1 && Math.abs(v) > 180) err = "Bujur maksimal 180°.";
+    if (err) return;
+    var nm = i ? "Bujur" : "Lintang", dirName = i ? "BB" : "LS";
+    var el = function (p) { return r.querySelector('[data-p="' + p + '"]'); };
+    var raw = function (p) { return String(el(p).value).trim().replace(",", "."); };
+    var fail = function (p, t) { err = t; bad = el(p); };
+    var d = raw("d"), m = raw("m"), sc = raw("s"), h = +el("h").value;
+    var num = /^\d+(\.\d+)?$/, whole = /^\d+$/;
+    if (d === "") return fail("d", nm + ": kolom derajat belum diisi.");
+    if (/^[-−]/.test(d) || /^[-−]/.test(m) || /^[-−]/.test(sc)) return fail(/^[-−]/.test(d) ? "d" : /^[-−]/.test(m) ? "m" : "s", nm + ": jangan memakai tanda minus. Pilih " + dirName + " di kolom arah.");
+    if (!num.test(d)) return fail("d", nm + ": derajat harus berupa angka, misalnya 45.");
+    if (m !== "" && !whole.test(m)) return fail("m", nm + ": menit harus bilangan bulat 0–59.");
+    if (sc !== "" && !num.test(sc)) return fail("s", nm + ": detik harus berupa angka 0–59,9.");
+    var D = +d, M = m === "" ? 0 : +m, S = sc === "" ? 0 : +sc;
+    if (M >= 60) return fail("m", nm + ": menit harus 0–59.");
+    if (S >= 60) return fail("s", nm + ": detik harus kurang dari 60.");
+    if ((M > 0 || S > 0) && D % 1) return fail("d", nm + ": bila menit atau detik diisi, derajat harus bilangan bulat.");
+    var v = h * (D + M / 60 + S / 3600);
+    if (i === 0 && Math.abs(v) > 90) return fail("d", "Lintang maksimal 90°.");
+    if (i === 1 && Math.abs(v) > 180) return fail("d", "Bujur maksimal 180°.");
     out.push(v);
   });
+  if (bad) bad.setAttribute("aria-invalid", "true");
   return err ? { error: err } : { lat: out[0], lon: out[1] };
 };
 
@@ -1127,12 +1225,12 @@ var Route = {
 };
 
 /* ---------- profil & tema ---------- */
-var Profile = store.get("profile", { name: "Taruna Nautika", kelas: "D-III Nautika", nit: "" });
+var Profile = SESSION ? { name: SESSION.nama || ("NIM " + SESSION.nim), kelas: SESSION.kelas || "", nit: String(SESSION.nim) } : { name: "Taruna Nautika", kelas: "D-III Nautika", nit: "" };
 function bindProfile() {
   var ini = (Profile.name || "T").trim().split(/\s+/).map(function (w) { return w[0]; }).slice(0, 2).join("").toUpperCase();
   $$('[data-bind="name"]').forEach(function (e) { e.textContent = Profile.name || "Taruna"; });
   $$('[data-bind="kelas"]').forEach(function (e) { e.textContent = Profile.kelas || ""; });
-  $$('[data-bind="nit"]').forEach(function (e) { e.textContent = Profile.nit ? "NIT " + Profile.nit : ""; });
+  $$('[data-bind="nit"]').forEach(function (e) { e.textContent = Profile.nit ? "NIM " + Profile.nit : ""; });
   $$('[data-bind="initial"]').forEach(function (e) { e.textContent = ini; });
   if ($("homeHello")) $("homeHello").textContent = "Halo, " + (Profile.name || "Taruna").split(" ")[0];
 }
@@ -1148,8 +1246,11 @@ function currentTheme() { try { return localStorage.getItem("nm_theme") || "ligh
 var Views = {}; // id -> {enter, leave}
 var current = null;
 function go() {
-  var id = (location.hash || "#beranda").slice(1).split("/")[0];
-  if (!$("v-" + id)) id = "beranda";
+  var parts = (location.hash || "#beranda").slice(1).split("/"), id = parts[0] || "beranda";
+  if (!$("v-" + id) || id === "notfound") id = "notfound";
+  if (id === "materi" && parts[1] && !MATERI.some(function (m) { return String(m.id) === parts[1]; })) id = "notfound";
+  if (id === "geogebra" && parts[1] && !/^[123]$/.test(parts[1])) id = "notfound";
+  if (id === "notfound") $("nfPath").textContent = location.hash || "";
   if (current && current !== id && Views[current] && Views[current].leave) Views[current].leave();
   $$(".view").forEach(function (v) { v.classList.toggle("active", v.id === "v-" + id); });
   $$("#nav a").forEach(function (a) { if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -1208,48 +1309,84 @@ var FIG_RUMUS = '<figure><svg viewBox="0 0 360 250" role="img" aria-label="Konst
   '<text x="150" y="122" font-size="12" fill="#e3343b" font-style="italic">c</text><text x="204" y="122" font-size="12" fill="#18a24a" font-style="italic">b</text><text x="176" y="74" font-size="12" fill="#c46f00" font-style="italic">a</text>' +
   '</svg><figcaption>AD dan AE menyinggung bola di A (OA ⊥ AD, OA ⊥ AE). Sudut DAE = sudut bola A.</figcaption></figure>';
 
+var mfr = function (a, b) { return '<span class="frac"><span>' + a + '</span><span>' + b + '</span></span>'; };
+var FIG_NAPIER = '<figure><svg viewBox="0 0 320 250" role="img" aria-label="Lingkaran lima bagian Napier">' +
+  '<circle cx="160" cy="125" r="95" fill="#e9f1fd" stroke="#2d6be0" stroke-width="2"/>' +
+  [0, 72, 144, 216, 288].map(function (d) { var t = (d - 90 + 36) * Math.PI / 180; return '<line x1="160" y1="125" x2="' + (160 + 95 * Math.cos(t)).toFixed(1) + '" y2="' + (125 + 95 * Math.sin(t)).toFixed(1) + '" stroke="#2d6be0" stroke-width="1.5"/>'; }).join("") +
+  [["a", 0], ["b", 72], ["90° − A", 144], ["90° − c", 216], ["90° − B", 288]].map(function (p) { var t = (p[1] - 90) * Math.PI / 180; return '<text x="' + (160 + 58 * Math.cos(t)).toFixed(1) + '" y="' + (130 + 58 * Math.sin(t)).toFixed(1) + '" text-anchor="middle" font-size="15" font-style="italic" font-family="Times New Roman,serif" fill="#0d1b2e">' + p[0] + '</text>'; }).join("") +
+  '</svg><figcaption>Lima bagian Napier untuk segitiga siku-siku di C, disusun berurutan melingkar.</figcaption></figure>';
+
 var MATERI = [
-  { id: 1, color: "var(--c1)", title: "Pengertian Segitiga Bola", sub: "Bola, lintang–bujur, dan segitiga bola", html:
-    '<p class="small muted">Sumber: Buku Ajar Matematika DP III Nautika – Segitiga Bola, hlm. 83–84.</p>' +
-    '<p>Ilmu ukur segitiga bola, atau <b>trigonometri bola</b> (<i>spherical trigonometry</i>), adalah ilmu ukur sudut bidang datar yang diterapkan pada permukaan berbentuk bola, dalam hal ini bumi. Ilmu ini dipakai untuk menghitung jarak terdekat antara dua tempat di permukaan bumi.</p>' +
+  { id: 1, color: "var(--c1)", title: "Pengertian Segitiga Bola dan Koordinat Bumi", sub: "Bola, lingkaran besar, lintang–bujur, selisih bujur", html:
+    '<p>Ilmu ukur segitiga bola, atau <b>trigonometri bola</b> (<i>spherical trigonometry</i>), adalah ilmu ukur sudut bidang datar yang diterapkan pada permukaan berbentuk bola, dalam hal ini bumi. Ilmu ini dipakai untuk menghitung jarak terdekat antara dua tempat di permukaan bumi, haluan kapal, dan posisi benda langit.</p>' +
     '<h3>Bola dan koordinat bumi</h3>' +
-    '<p><b>Bola</b> (<i>sphere</i>) adalah benda tiga dimensi yang jarak setiap titik di permukaannya ke titik pusat selalu sama. Setiap titik di permukaan bumi dinyatakan dengan dua koordinat: <b>bujur</b> (<i>longitude</i>) dan <b>lintang</b> (<i>latitude</i>).</p>' +
-    '<ul><li>Semua titik dengan <b>bujur 0°</b> terletak pada <b>meridian Greenwich</b>, yaitu setengah lingkaran besar yang menghubungkan kutub utara dan kutub selatan melalui Greenwich.</li>' +
-    '<li>Semua titik dengan <b>lintang 0°</b> terletak pada <b>ekuator</b> (khatulistiwa).</li>' +
-    '<li>Bujur timur (BT) di sebelah timur Greenwich, bujur barat (BB) di sebelah baratnya.</li>' +
-    '<li>Titik di utara ekuator berlintang utara (LU), di selatan ekuator berlintang selatan (LS).</li></ul>' +
-    FIG_KOORD +
-    '<table><tr><th>Koordinat</th><th>Positif (+)</th><th>Negatif (−)</th></tr><tr><td>Lintang (φ)</td><td>Lintang Utara (LU)</td><td>Lintang Selatan (LS)</td></tr><tr><td>Bujur (λ)</td><td>Bujur Timur (BT)</td><td>Bujur Barat (BB)</td></tr></table>' +
+    '<p><b>Bola</b> (<i>sphere</i>) adalah benda tiga dimensi yang jarak setiap titik di permukaannya ke titik pusat selalu sama. Setiap titik di permukaan bumi dinyatakan dengan dua sudut: <b>lintang</b> (<i>latitude</i>) dan <b>bujur</b> (<i>longitude</i>).</p>' +
+    '<table><tr><th>Komponen</th><th>Pengertian</th><th>Rentang</th></tr><tr><td>Lintang (φ)</td><td>posisi utara atau selatan terhadap ekuator</td><td>0°–90° LU atau LS</td></tr><tr><td>Bujur (λ)</td><td>posisi timur atau barat terhadap meridian Greenwich</td><td>0°–180° BT atau BB</td></tr></table>' +
+    '<ul><li>Semua titik dengan <b>bujur 0°</b> terletak pada <b>meridian Greenwich</b>, setengah lingkaran besar yang menghubungkan kedua kutub melalui Greenwich.</li>' +
+    '<li>Semua titik dengan <b>lintang 0°</b> terletak pada <b>ekuator</b>.</li>' +
+    '<li>Kesepakatan tanda: LU dan BT positif, LS dan BB negatif.</li></ul>' + FIG_KOORD +
+    '<h3>Lingkaran besar dan lingkaran kecil</h3>' +
+    '<p>Irisan bola dengan sebuah bidang selalu berupa lingkaran.</p>' +
+    '<table><tr><th>Aspek</th><th>Lingkaran besar</th><th>Lingkaran kecil</th></tr>' +
+    '<tr><td>Bidang lingkaran</td><td>melalui pusat bola</td><td>tidak melalui pusat bola</td></tr>' +
+    '<tr><td>Jari-jari</td><td>sama dengan jari-jari bola</td><td>lebih kecil dari jari-jari bola</td></tr>' +
+    '<tr><td>Pembagian bola</td><td>dua bagian sama besar</td><td>dua bagian tidak sama besar</td></tr>' +
+    '<tr><td>Contoh di bumi</td><td>ekuator dan semua meridian</td><td>lingkaran lintang selain ekuator</td></tr></table>' +
+    '<p>Busur lingkaran besar yang lebih pendek adalah <b>jarak terdekat</b> antara dua titik di permukaan bola. <b>Kutub</b> sebuah lingkaran besar adalah kedua ujung garis tengah yang tegak lurus bidangnya; setiap titik pada lingkaran besar berjarak 90° dari kutubnya. Karena itu jarak dari Kutub Utara ke tempat berlintang <i>L</i> (utara) adalah 90° − <i>L</i>.</p>' +
     '<h3>Segitiga bola</h3>' +
-    '<p><b>Segitiga bola</b> adalah bagian dari permukaan bola yang dibatasi oleh tiga busur lingkaran besar, masing-masing lebih kecil dari 180°. Bila ada tiga titik pada permukaan bola dan setiap dua titik dihubungkan dengan lingkaran besar, daerah yang dibatasi ketiga busur itulah segitiga bola.</p>' +
-    '<p><b>Lingkaran besar</b> adalah lingkaran pada permukaan bola yang pusatnya berimpit dengan pusat bola, misalnya ekuator dan setiap meridian.</p>' +
-    FIG_TRI +
-    '<ul><li>Titik A, B, C adalah <b>titik-titik sudut</b> segitiga bola ABC. Sudut ditulis dengan <b>huruf kapital</b>.</li>' +
-    '<li>Busur-busur lingkaran besar adalah <b>sisi-sisinya</b>, ditulis dengan <b>huruf kecil</b>. Sisi a berhadapan dengan sudut A, sisi b dengan sudut B, sisi c dengan sudut C.</li></ul>' +
+    '<p><b>Segitiga bola</b> adalah bagian permukaan bola yang dibatasi oleh tiga busur lingkaran besar, masing-masing lebih kecil dari 180°. Busur lingkaran kecil tidak boleh menjadi sisinya: bentuk yang dibatasi dua meridian dan lingkaran lintang 30° LU bukan segitiga bola.</p>' + FIG_TRI +
+    '<ul><li>Titik A, B, C adalah titik sudut; sudut ditulis dengan <b>huruf kapital</b>.</li><li>Sisi ditulis dengan <b>huruf kecil</b>: sisi <i>a</i> berhadapan dengan sudut <i>A</i>, dan seterusnya.</li>' +
+    '<li>Sisi segitiga bola juga berupa sudut: sisi <i>a</i> adalah sudut BOC yang dilihat dari pusat bola. Itulah sebabnya rumus memuat sin <i>a</i> dan cos <i>a</i>.</li></ul>' +
+    '<h3>Dari sudut pusat menjadi jarak</h3>' +
+    '<p>Panjang busur pada bola berjari-jari <i>R</i> dengan sudut pusat θ:</p>' +
+    '<div class="formula"><i>s</i> = <i>R</i> θ (θ dalam radian) &nbsp;&nbsp;atau&nbsp;&nbsp; <i>s</i> = ' + mfr('θ', '360°') + ' × 2π<i>R</i></div>' +
+    '<p>Dalam pelayaran, 1 menit busur lingkaran besar = 1 mil laut (NM) = 1.852 m, sehingga:</p>' +
+    '<div class="formula"><i>D</i> (NM) = 60 × <i>D</i> (derajat)</div>' +
+    '<h3>Selisih bujur (DLo)</h3>' +
+    '<table><tr><th>Keadaan</th><th>Cara menghitung DLo</th></tr><tr><td>Kedua bujur senama (T–T atau B–B)</td><td>kurangkan</td></tr><tr><td>Kedua bujur berlainan nama (T–B)</td><td>jumlahkan</td></tr><tr><td>Hasilnya lebih dari 180°</td><td>360° − hasil</td></tr></table>' +
+    '<p>Contoh: 123°04′ BB ke 139°53′ BT. Jumlahnya 262°57′ &gt; 180°, maka DLo = 360° − 262°57′ = <b>97°03′</b>. Jalan yang lebih pendek melintasi bujur 180°, jadi kapal berlayar ke barat.</p>' +
+    '<h3>Posisi pengamat dan astronomi</h3>' +
+    '<p>Bintang <b>Polaris</b> berada sangat dekat dengan Kutub Langit Utara. Bagi pengamat di belahan bumi utara, tinggi Polaris di atas horizon kira-kira sama dengan lintang pengamat: <i>h</i> ≈ φ. <b>Meridian langit</b> adalah lingkaran besar pada bola langit yang melalui kutub langit utara, zenit pengamat, dan kutub langit selatan.</p>' +
+    '<h3>Bentuk bumi</h3>' +
+    '<p>Bumi sebenarnya <b>elipsoid pepat</b>: sedikit menggembung di ekuator dan pepat di kutub. <b>Lintang geodetik</b> φ diukur dari garis normal elipsoid, sedangkan <b>lintang geosentrik</b> φ′ diukur dari garis yang menuju pusat bumi:</p>' +
+    '<div class="formula">tan φ′ = ' + mfr('<i>b</i>²', '<i>a</i>²') + ' tan φ</div>' +
+    '<p><i>a</i> adalah setengah sumbu panjang (ekuator) dan <i>b</i> setengah sumbu pendek (kutub). Untuk hampir semua keperluan navigasi, model bola sudah cukup teliti.</p>' +
     '<div class="box"><b>Coba sendiri.</b> Di Simulasi GeoGebra, tab Eksplorasi, seret titik A, B, C dan amati sisi serta sudutnya.</div>',
     link: ["#geogebra/1", "Buka Simulasi GeoGebra"] },
 
-  { id: 2, color: "var(--c2)", title: "Unsur-unsur Segitiga Bola", sub: "Lima sifat sisi dan sudut segitiga bola", html:
-    '<p class="small muted">Sumber: Buku Ajar Matematika DP III Nautika – Segitiga Bola, hlm. 84–85.</p>' +
-    '<p>Sisi dan sudut segitiga bola tidak boleh bernilai sembarang. Kelima sifat berikut selalu berlaku:</p>' +
-    '<ol class="steps"><li><b>Setiap sisi segitiga bola lebih kecil dari 180°.</b></li>' +
-    '<li><b>Jumlah dua sisi lebih besar dari sisi yang lain.</b></li>' +
+  { id: 2, color: "var(--c2)", title: "Unsur dan Sifat Segitiga Bola", sub: "Sifat sisi dan sudut, segitiga kutub, luas dan ekses", html:
+    '<p>Sisi dan sudut segitiga bola tidak boleh bernilai sembarang. Sifat-sifat berikut selalu berlaku:</p>' +
+    '<ol class="steps"><li><b>Setiap sisi lebih kecil dari 180°</b>, dan setiap sudut juga lebih kecil dari 180°.</li>' +
+    '<li><b>Jumlah dua sisi lebih besar dari sisi yang lain:</b> <i>a</i> + <i>b</i> &gt; <i>c</i>, <i>a</i> + <i>c</i> &gt; <i>b</i>, <i>b</i> + <i>c</i> &gt; <i>a</i>.</li>' +
     '<li><b>Sebuah sisi lebih besar daripada selisih dua sisi yang lain.</b></li>' +
     '<li><b>Jumlah ketiga sisi lebih kecil dari 360°.</b></li>' +
-    '<li><b>Jumlah ketiga sudut lebih besar dari 180° tetapi lebih kecil dari 540°.</b></li></ol>' +
+    '<li><b>Jumlah ketiga sudut lebih besar dari 180° tetapi lebih kecil dari 540°.</b></li>' +
+    '<li><b>Sama kaki:</b> sisi yang sama panjang menghadap sudut yang sama besar.</li>' +
+    '<li><b>Urutan:</b> sisi yang lebih besar menghadap sudut yang lebih besar.</li></ol>' +
     '<div class="formula"><i>a</i>, <i>b</i>, <i>c</i> &lt; 180°</div><div class="formula"><i>a</i> + <i>b</i> + <i>c</i> &lt; 360°</div><div class="formula">180° &lt; <i>A</i> + <i>B</i> + <i>C</i> &lt; 540°</div>' +
+    '<p>Sifat urutan terlihat sepele, tetapi sering menjadi penentu ketika kalkulator memberi dua kemungkinan sudut.</p>' +
     '<h3>Contoh penerapan sifat</h3>' +
-    '<p>Apakah sisi 100°, 50°, dan 40° dapat membentuk segitiga bola? Periksa sifat 2: 50° + 40° = 90°, lebih kecil dari 100°. Sifat 2 dilanggar, jadi <b>tidak dapat</b>.</p>' +
-    '<p>Apakah sisi 60°, 70°, dan 80° dapat? Setiap sisi &lt; 180°; jumlah dua sisi mana pun lebih besar dari sisi ketiga; setiap sisi lebih besar dari selisih dua sisi lain; jumlahnya 210° &lt; 360°. Semua sifat terpenuhi, jadi <b>dapat</b>.</p>' +
-    '<p>Sifat 5 membedakan segitiga bola dari segitiga datar. Pada bidang datar jumlah sudut tepat 180°, sedangkan pada bola selalu lebih dari 180°.</p>' +
-    '<div class="box"><b>Coba sendiri.</b> Di Simulasi GeoGebra, tab Eksplorasi, perhatikan angka "Jumlah sudut": seberapa pun bentuk segitiganya, nilainya selalu di antara 180° dan 540°.</div>',
+    '<p>Apakah sisi 100°, 50°, dan 40° dapat membentuk segitiga bola? 50° + 40° = 90°, lebih kecil dari 100°. Sifat 2 dilanggar, jadi <b>tidak dapat</b>.</p>' +
+    '<p>Apakah sisi 60°, 70°, dan 80° dapat? Setiap sisi &lt; 180°, jumlah dua sisi mana pun lebih besar dari sisi ketiga, dan jumlahnya 210° &lt; 360°. Jadi <b>dapat</b>.</p>' +
+    '<p>Jumlah sudut yang melebihi 180° paling mudah dilihat pada segitiga yang menutupi seperdelapan bola: kutub dan dua titik ekuator yang berselisih bujur 90°. Ketiga sudutnya 90°, jumlahnya 270°.</p>' +
+    '<h3>Segitiga kutub (segitiga polar)</h3>' +
+    '<p>Ambil kutub dari setiap sisi segitiga ABC, pada pihak yang sama dengan titik sudut di hadapannya. Ketiga kutub itu membentuk segitiga kutub A′B′C′, dengan hubungan saling berpelurus:</p>' +
+    '<div class="formula"><i>a</i>′ = 180° − <i>A</i>, &nbsp; <i>b</i>′ = 180° − <i>B</i>, &nbsp; <i>c</i>′ = 180° − <i>C</i></div>' +
+    '<div class="formula"><i>A</i>′ = 180° − <i>a</i>, &nbsp; <i>B</i>′ = 180° − <i>b</i>, &nbsp; <i>C</i>′ = 180° − <i>c</i></div>' +
+    '<p>Setiap rumus yang benar untuk ABC juga benar untuk A′B′C′. Cukup membuktikan satu rumus, lalu menukar sisi dengan sudut untuk mendapat rumus pasangannya.</p>' +
+    '<h3>Luas segitiga bola dan ekses bola</h3>' +
+    '<p><b>Ekses bola</b> <i>E</i> adalah kelebihan jumlah sudut dari 180°:</p>' +
+    '<div class="formula"><i>E</i> = <i>A</i> + <i>B</i> + <i>C</i> − 180°</div>' +
+    '<div class="formula">Luas = <i>E</i> (radian) · <i>R</i>² = ' + mfr('<i>E</i>°', '180°') + ' π<i>R</i>²</div>' +
+    '<p>Asal rumusnya: dua setengah lingkaran besar yang bertemu dengan sudut <i>A</i> membatasi sebuah <i>lune</i> (juring bola) seluas 2<i>AR</i>². Tiga lune bersudut <i>A</i>, <i>B</i>, <i>C</i> menutup setengah bola, tetapi segitiganya terhitung tiga kali: 2(<i>A</i> + <i>B</i> + <i>C</i>)<i>R</i>² = 2π<i>R</i>² + 2·Luas, sehingga Luas = (<i>A</i> + <i>B</i> + <i>C</i> − π)<i>R</i>².</p>' +
+    '<p><b>Contoh.</b> Sudut sebuah segitiga bola 110°, 100°, dan 95°, jari-jari bola 6 inci. <i>E</i> = 305° − 180° = 125°, sehingga Luas = ' + mfr('125°', '180°') + ' × π × 6² = 25π ≈ <b>78,54 inci²</b>.</p>' +
+    '<div class="box"><b>Coba sendiri.</b> Di Simulasi GeoGebra, tab Eksplorasi, perhatikan "Jumlah sudut" dan "Ekses": makin besar segitiganya, makin besar eksesnya.</div>',
     link: ["#geogebra/1", "Amati di GeoGebra"] },
 
-  { id: 3, color: "var(--c3)", title: "Rumus Dasar Segitiga Bola", sub: "Penurunan aturan kosinus segitiga bola", html:
-    '<p class="small muted">Sumber: Buku Ajar Matematika DP III Nautika – Segitiga Bola, hlm. 85–86.</p>' +
-    '<p>Rumus dasar segitiga bola diturunkan dari dua segitiga bidang datar yang dibangun di luar bola.</p>' +
-    FIG_RUMUS +
-    '<p>Berdasarkan gambar: OA ⊥ AD dan OA ⊥ AE. Sudut DAE adalah sudut bola, A = ∠DAE. Sisi-sisinya: a = ∠BOC = ∠DOE, b = ∠AOC = ∠AOE, c = ∠AOB = ∠AOD.</p>' +
+  { id: 3, color: "var(--c3)", title: "Rumus Dasar Segitiga Bola", sub: "Aturan kosinus, sinus, empat bagian, haversine, Napier", html:
+    '<p>Hampir semua rumus segitiga bola lahir dari satu rumus, yaitu <b>aturan kosinus sisi</b>. Ikuti penurunannya sekali, maka rumus lain tidak perlu dihafal satu per satu.</p>' +
+    '<h3>1. Penurunan aturan kosinus sisi</h3>' + FIG_RUMUS +
+    '<p>OA ⊥ AD dan OA ⊥ AE. Sudut DAE adalah sudut bola <i>A</i>. Sisi-sisinya: <i>a</i> = ∠BOC = ∠DOE, <i>b</i> = ∠AOC = ∠AOE, <i>c</i> = ∠AOB = ∠AOD.</p>' +
     '<ol class="steps">' +
     '<li>Segitiga bidang OAD (siku-siku di A):<span class="m">AD = OA tan <i>c</i>, &nbsp; OD = OA sec <i>c</i> ............ (1)</span></li>' +
     '<li>Segitiga bidang OAE (siku-siku di A):<span class="m">AE = OA tan <i>b</i>, &nbsp; OE = OA sec <i>b</i> ............ (2)</span></li>' +
@@ -1257,60 +1394,216 @@ var MATERI = [
     '<li>Substitusi (1) dan (2) ke (3):<span class="m">DE² = OA² (tan² <i>b</i> + tan² <i>c</i> − 2·tan <i>b</i>·tan <i>c</i>·cos <i>A</i>) ............ (4)</span></li>' +
     '<li>Segitiga bidang ODE:<span class="m">DE² = OD² + OE² − 2·OD·OE·cos ∠DOE ............ (5)</span></li>' +
     '<li>Substitusi (1) dan (2) ke (5):<span class="m">DE² = OA² (sec² <i>b</i> + sec² <i>c</i> − 2·sec <i>b</i>·sec <i>c</i>·cos <i>a</i>) ............ (6)</span></li>' +
-    '<li>Dari (4) dan (6), dengan sec² − tan² = 1:<span class="m">tan <i>b</i>·tan <i>c</i>·cos <i>A</i> = −1 + sec <i>b</i>·sec <i>c</i>·cos <i>a</i></span><span class="m">1 + tan <i>b</i>·tan <i>c</i>·cos <i>A</i> = sec <i>b</i>·sec <i>c</i>·cos <i>a</i></span></li>' +
-    '<li>Kalikan kedua ruas dengan cos b·cos c:<span class="m">cos <i>a</i> = cos <i>b</i>·cos <i>c</i> + sin <i>b</i>·sin <i>c</i>·cos <i>A</i></span></li></ol>' +
-    '<h3>Aturan kosinus segitiga bola</h3>' +
-    '<p>Jika diketahui dua sisi dan sudut apitnya:</p>' +
+    '<li>Dari (4) dan (6), dengan sec² − tan² = 1:<span class="m">1 + tan <i>b</i>·tan <i>c</i>·cos <i>A</i> = sec <i>b</i>·sec <i>c</i>·cos <i>a</i></span></li>' +
+    '<li>Kalikan kedua ruas dengan cos <i>b</i>·cos <i>c</i>:<span class="m">cos <i>a</i> = cos <i>b</i> cos <i>c</i> + sin <i>b</i> sin <i>c</i> cos <i>A</i></span></li></ol>' +
+    '<p>Bukti lain memakai koordinat: letakkan A di sumbu <i>z</i>, maka B = (sin <i>c</i>, 0, cos <i>c</i>) dan C = (sin <i>b</i> cos <i>A</i>, sin <i>b</i> sin <i>A</i>, cos <i>b</i>). Hasil kali titik OB · OC = cos <i>a</i> langsung memberi rumus yang sama.</p>' +
+    '<h3>2. Aturan kosinus sisi</h3>' +
+    '<p>Dipakai bila diketahui dua sisi dan sudut apitnya, atau ketiga sisinya.</p>' +
     '<div class="formula">cos <i>a</i> = cos <i>b</i> cos <i>c</i> + sin <i>b</i> sin <i>c</i> cos <i>A</i></div><div class="formula">cos <i>b</i> = cos <i>a</i> cos <i>c</i> + sin <i>a</i> sin <i>c</i> cos <i>B</i></div><div class="formula">cos <i>c</i> = cos <i>a</i> cos <i>b</i> + sin <i>a</i> sin <i>b</i> cos <i>C</i></div>' +
-    '<p>Untuk <b>mencari sudut</b> bila ketiga sisi sudah diketahui, rumus yang sama diubah urutannya:</p>' +
-    '<div class="formula">cos <i>A</i> = <span class="frac"><span>cos <i>a</i> − cos <i>b</i> cos <i>c</i></span><span>sin <i>b</i> sin <i>c</i></span></span></div>' +
-    '<p>Perhatikan urutan pengurangannya: <b>cos a dikurangi cos b cos c</b>. Bila terbalik, tanda cos A ikut terbalik dan sudut yang didapat menjadi 180° − A.</p>' +
-    '<p class="small muted">Catatan: pada buku ajar, langkah (i) tertulis "segitiga bidang DAD"; yang dimaksud adalah segitiga OAD.</p>' +
-    '<div class="box"><b>Coba sendiri.</b> Tab Penemuan Aturan di Simulasi GeoGebra memandu kamu menemukan aturan kosinus ini secara eksperimen.</div>',
+    '<p>Untuk mencari sudut bila ketiga sisi diketahui:</p>' +
+    '<div class="formula">cos <i>A</i> = ' + mfr('cos <i>a</i> − cos <i>b</i> cos <i>c</i>', 'sin <i>b</i> sin <i>c</i>') + '</div>' +
+    '<p>Perhatikan urutannya: <b>cos <i>a</i> dikurangi cos <i>b</i> cos <i>c</i></b>. Bila terbalik, tanda cos <i>A</i> ikut terbalik dan sudut yang didapat menjadi 180° − <i>A</i>.</p>' +
+    '<h3>3. Aturan sinus</h3>' +
+    '<div class="formula">' + mfr('sin <i>A</i>', 'sin <i>a</i>') + ' = ' + mfr('sin <i>B</i>', 'sin <i>b</i>') + ' = ' + mfr('sin <i>C</i>', 'sin <i>c</i>') + '</div>' +
+    '<p>Dipakai bila ada pasangan sisi dan sudut yang berhadapan. <b>Perhatian:</b> karena sin <i>x</i> = sin (180° − <i>x</i>), kalkulator hanya memberi sudut lancip, padahal jawaban bisa tumpul. Periksa dengan sifat urutan sisi–sudut.</p>' +
+    '<h3>4. Aturan kosinus sudut</h3>' +
+    '<div class="formula">cos <i>A</i> = −cos <i>B</i> cos <i>C</i> + sin <i>B</i> sin <i>C</i> cos <i>a</i></div>' +
+    '<p>Dipakai bila diketahui dua sudut dan sisi di antaranya, atau ketiga sudutnya. Rumus ini adalah aturan kosinus sisi yang diterapkan pada segitiga kutub. Tanda minus di depan cos <i>B</i> cos <i>C</i> adalah pembeda utamanya.</p>' +
+    '<h3>5. Rumus empat bagian (kotangen)</h3>' +
+    '<div class="formula">cot <i>a</i> sin <i>b</i> = cot <i>A</i> sin <i>C</i> + cos <i>b</i> cos <i>C</i></div>' +
+    '<p>Dipakai bila empat unsur terletak berurutan: sisi <i>a</i>, sudut <i>C</i>, sisi <i>b</i>, sudut <i>A</i>. Rumus haluan kapal berasal dari sini.</p>' +
+    '<h3>6. Rumus haversine</h3>' +
+    '<div class="formula">hav θ = ' + mfr('1 − cos θ', '2') + ' = sin² ' + mfr('θ', '2') + '</div><div class="formula">hav <i>a</i> = hav (<i>b</i> − <i>c</i>) + sin <i>b</i> sin <i>c</i> hav <i>A</i></div>' +
+    '<p>Dipakai untuk jarak pendek atau hitungan dengan tabel. Saat jarak sangat kecil, cos <i>a</i> mendekati 1 dan pembulatan merusak hasil; haversine tidak mengalami masalah itu dan nilainya tidak pernah negatif.</p>' +
+    '<h3>7. Rumus setengah sudut</h3>' +
+    '<div class="formula">tan ' + mfr('<i>A</i>', '2') + ' = <span class="root">√<span>' + mfr('sin (<i>s</i> − <i>b</i>) sin (<i>s</i> − <i>c</i>)', 'sin <i>s</i> sin (<i>s</i> − <i>a</i>)') + '</span></span></div><div class="formula"><i>s</i> = ' + mfr('<i>a</i> + <i>b</i> + <i>c</i>', '2') + '</div>' +
+    '<p>Dipakai bila ketiga sisi diketahui.</p>' +
+    '<h3>8. Analogi Napier</h3>' +
+    '<div class="formula">tan ½(<i>A</i> + <i>B</i>) = ' + mfr('cos ½(<i>a</i> − <i>b</i>)', 'cos ½(<i>a</i> + <i>b</i>)') + ' cot ' + mfr('<i>C</i>', '2') + '</div><div class="formula">tan ½(<i>A</i> − <i>B</i>) = ' + mfr('sin ½(<i>a</i> − <i>b</i>)', 'sin ½(<i>a</i> + <i>b</i>)') + ' cot ' + mfr('<i>C</i>', '2') + '</div>' +
+    '<div class="formula">tan ½(<i>a</i> + <i>b</i>) = ' + mfr('cos ½(<i>A</i> − <i>B</i>)', 'cos ½(<i>A</i> + <i>B</i>)') + ' tan ' + mfr('<i>c</i>', '2') + '</div><div class="formula">tan ½(<i>a</i> − <i>b</i>) = ' + mfr('sin ½(<i>A</i> − <i>B</i>)', 'sin ½(<i>A</i> + <i>B</i>)') + ' tan ' + mfr('<i>c</i>', '2') + '</div>' +
+    '<p>Dipakai bila aturan sinus sudah memberi sepasang sudut atau sisi, tetapi unsur ketiga belum diketahui.</p>' +
+    '<h3>9. Memilih rumus</h3>' +
+    '<table><tr><th>Yang diketahui</th><th>Rumus pertama</th><th>Langkah lanjut</th></tr>' +
+    '<tr><td>dua sisi dan sudut apit</td><td>kosinus sisi atau haversine</td><td>empat bagian untuk sudut</td></tr>' +
+    '<tr><td>tiga sisi</td><td>setengah sudut atau kosinus sisi</td><td>ulangi untuk sudut lain</td></tr>' +
+    '<tr><td>dua sudut dan sisi apit</td><td>kosinus sudut</td><td>analogi Napier</td></tr>' +
+    '<tr><td>tiga sudut</td><td>kosinus sudut</td><td>ulangi untuk sisi lain</td></tr>' +
+    '<tr><td>dua sisi dan satu sudut di hadapannya</td><td>sinus (cek dua kemungkinan)</td><td>analogi Napier</td></tr>' +
+    '<tr><td>ada sudut 90°</td><td>aturan Napier (Materi 4)</td><td>–</td></tr></table>' +
+    '<div class="box"><b>Coba sendiri.</b> Tab Penemuan Aturan di Simulasi GeoGebra memandu kamu menemukan aturan sinus dan aturan kosinus secara eksperimen.</div>',
     link: ["#geogebra/2", "Temukan aturannya di GeoGebra"] },
 
-  { id: 4, color: "var(--c4)", title: "Contoh Soal dan Soal Latihan", sub: "Dua contoh terbahas dan lima soal latihan", html:
-    '<p class="small muted">Sumber: Buku Ajar Matematika DP III Nautika – Segitiga Bola, hlm. 86–88. Semua angka dihitung ulang.</p>' +
+  { id: 4, color: "var(--c5)", title: "Segitiga Bola Siku-siku dan Aturan Napier", sub: "Lima bagian Napier, aturan kuadran, konversi DMS", html:
+    '<p><b>Segitiga bola siku-siku</b> adalah segitiga bola yang salah satu sudutnya 90°. Misalkan <i>C</i> = 90°. Karena cos 90° = 0 dan sin 90° = 1, rumus-rumus umum menjadi jauh lebih sederhana:</p>' +
+    '<div class="formula">cos <i>c</i> = cos <i>a</i> cos <i>b</i> &nbsp;&nbsp;(Pythagoras bola)</div>' +
+    '<div class="formula">' + mfr('sin <i>A</i>', 'sin <i>a</i>') + ' = ' + mfr('sin <i>B</i>', 'sin <i>b</i>') + ' = ' + mfr('1', 'sin <i>c</i>') + ' &nbsp;&nbsp;&nbsp; cos <i>A</i> = cos <i>a</i> sin <i>B</i></div>' +
+    '<h3>Lingkaran lima bagian</h3>' +
+    '<p>Sudut siku-siku tidak dipakai lagi. Lima unsur sisanya disusun melingkar sesuai urutannya pada segitiga: sisi <i>a</i> dan <i>b</i> ditulis apa adanya, sedangkan <i>A</i>, <i>c</i>, dan <i>B</i> diganti komplemennya.</p>' + FIG_NAPIER +
+    '<p>Pilih satu bagian sebagai <b>bagian tengah</b>. Dua bagian di sebelahnya disebut <b>bagian berdekatan</b>, dua sisanya <b>bagian berhadapan</b>. Aturan Napier:</p>' +
+    '<div class="formula">sin (tengah) = tan (berdekatan₁) × tan (berdekatan₂)</div>' +
+    '<div class="formula">sin (tengah) = cos (berhadapan₁) × cos (berhadapan₂)</div>' +
+    '<p>Untuk bagian komplemen ingat: sin (90° − <i>x</i>) = cos <i>x</i>, cos (90° − <i>x</i>) = sin <i>x</i>, tan (90° − <i>x</i>) = cot <i>x</i>.</p>' +
+    '<p><b>Contoh membaca lingkaran.</b> Ambil 90° − <i>c</i> sebagai tengah. Bagian berdekatan: 90° − <i>A</i> dan 90° − <i>B</i>; bagian berhadapan: <i>a</i> dan <i>b</i>. Maka cos <i>c</i> = cot <i>A</i> cot <i>B</i> dan cos <i>c</i> = cos <i>a</i> cos <i>b</i>.</p>' +
+    '<h3>Sepuluh rumus yang dihasilkan</h3>' +
+    '<table><tr><th>Bagian tengah</th><th>Dari bagian berdekatan</th><th>Dari bagian berhadapan</th></tr>' +
+    '<tr><td><i>a</i></td><td>sin <i>a</i> = tan <i>b</i> cot <i>B</i></td><td>sin <i>a</i> = sin <i>A</i> sin <i>c</i></td></tr>' +
+    '<tr><td><i>b</i></td><td>sin <i>b</i> = tan <i>a</i> cot <i>A</i></td><td>sin <i>b</i> = sin <i>B</i> sin <i>c</i></td></tr>' +
+    '<tr><td>90° − <i>c</i></td><td>cos <i>c</i> = cot <i>A</i> cot <i>B</i></td><td>cos <i>c</i> = cos <i>a</i> cos <i>b</i></td></tr>' +
+    '<tr><td>90° − <i>A</i></td><td>cos <i>A</i> = tan <i>b</i> cot <i>c</i></td><td>cos <i>A</i> = cos <i>a</i> sin <i>B</i></td></tr>' +
+    '<tr><td>90° − <i>B</i></td><td>cos <i>B</i> = tan <i>a</i> cot <i>c</i></td><td>cos <i>B</i> = cos <i>b</i> sin <i>A</i></td></tr></table>' +
+    '<p>Dari sin <i>b</i> = tan <i>a</i> cot <i>A</i> diperoleh <b>hubungan tangen</b> yang sering dipakai:</p>' +
+    '<div class="formula">tan <i>a</i> = sin <i>b</i> tan <i>A</i></div>' +
+    '<p>Contoh: <i>b</i> = 40° dan <i>A</i> = 50°, maka tan <i>a</i> = sin 40° × tan 50° = 0,64279 × 1,19175 = 0,76604, sehingga <i>a</i> ≈ <b>37,45°</b>.</p>' +
+    '<h3>Aturan kuadran</h3>' +
+    '<ol class="steps"><li>Sudut miring dan sisi di hadapannya berada di kuadran yang sama. Jika <i>a</i> &lt; 90°, maka <i>A</i> &lt; 90°.</li>' +
+    '<li>Jika <i>a</i> dan <i>b</i> sekuadran, maka <i>c</i> &lt; 90°; jika berlainan kuadran, <i>c</i> &gt; 90°. Ini langsung terlihat dari cos <i>c</i> = cos <i>a</i> cos <i>b</i>.</li></ol>' +
+    '<p><b>Segitiga kuadran</b> adalah segitiga yang salah satu sisinya 90°. Segitiga kutubnya siku-siku, jadi selesaikan segitiga kutub dengan aturan Napier, lalu kembalikan dengan hubungan berpelurus.</p>' +
+    '<h3>Konversi derajat, menit, detik</h3>' +
+    '<p>1° = 60′ dan 1′ = 60″, sehingga 1° = 3.600″.</p>' +
+    '<div class="formula"><i>D</i> = <i>d</i> + ' + mfr('<i>m</i>', '60') + ' + ' + mfr('<i>s</i>', '3600') + '</div>' +
+    '<p>Contoh: 35°24′36″ = 35 + ' + mfr('24', '60') + ' + ' + mfr('36', '3600') + ' = <b>35,41°</b>.</p>' +
+    '<h3>Strategi menyelesaikan soal (termasuk olimpiade astronomi)</h3>' +
+    '<ol class="steps"><li>Baca soal, buat sketsa segitiga bola.</li><li>Tandai titik, sisi, sudut, dan sudut siku-siku.</li><li>Catat unsur yang diketahui dan yang ditanyakan.</li><li>Ubah semua sudut DMS ke derajat desimal bila perlu.</li><li>Pilih aturan kosinus, sinus, atau Napier sesuai unsur yang tersedia.</li><li>Pastikan kalkulator pada mode DEG.</li><li>Periksa kewajaran hasil dengan aturan kuadran.</li></ol>' +
+    '<div class="box"><b>Coba sendiri.</b> Di GeoGebra 3D, letakkan tiga titik pada bola, hubungkan dengan busur lingkaran besar, lalu atur salah satu sudut menjadi 90°.</div>',
+    link: ["#geogebra/1", "Buka Simulasi GeoGebra"] },
+
+  { id: 5, color: "#0e7490", title: "Penerapan dalam Pelayaran", sub: "Jarak, haluan, verteks, benda langit, jarak dua kota", html:
+    '<p>Hubungkan tempat tolak A, tempat tiba B, dan kutub P. Dua sisinya adalah meridian dan sisi ketiganya lintasan kapal. Inilah <b>segitiga pelayaran</b>.</p>' + FIG_PAB +
+    '<table><tr><th>Unsur segitiga</th><th>Nilai</th></tr><tr><td>sisi PA</td><td>90° − <i>L</i>₁</td></tr><tr><td>sisi PB</td><td>90° − <i>L</i>₂</td></tr><tr><td>sisi AB</td><td><i>D</i> (jarak)</td></tr><tr><td>sudut P</td><td>DLo (selisih bujur)</td></tr><tr><td>sudut A</td><td><i>C</i>, sudut haluan awal</td></tr></table>' +
+    '<p><b>Perjanjian tanda.</b> P adalah kutub yang senama dengan <i>L</i>₁, sehingga <i>L</i>₁ selalu positif. Jika <i>L</i>₂ berlainan nama (kapal melintasi ekuator), <i>L</i>₂ diberi tanda negatif.</p>' +
+    '<h3>Jarak</h3>' +
+    '<div class="formula">cos <i>D</i> = sin <i>L</i>₁ sin <i>L</i>₂ + cos <i>L</i>₁ cos <i>L</i>₂ cos DLo</div>' +
+    '<div class="formula">hav <i>D</i> = hav (<i>L</i>₁ − <i>L</i>₂) + cos <i>L</i>₁ cos <i>L</i>₂ hav DLo</div>' +
+    '<p>Jarak dalam mil laut = <i>D</i> (derajat) × 60.</p>' +
+    '<h3>Haluan awal</h3>' +
+    '<div class="formula">tan <i>C</i> = ' + mfr('sin DLo', 'cos <i>L</i>₁ tan <i>L</i>₂ − sin <i>L</i>₁ cos DLo') + '</div>' +
+    '<p>Jika tan <i>C</i> negatif, <i>C</i> adalah sudut tumpul: tambahkan 180° pada hasil kalkulator. Beri nama <i>C</i> dengan awalan nama <i>L</i>₁ (N atau S) dan akhiran arah kapal (E atau W), misalnya S 72,99° W, lalu ubah ke haluan sejati <i>C</i><sub>n</sub> (000°–360°):</p>' +
+    '<table><tr><th>Nama sudut haluan</th><th>Haluan sejati</th></tr><tr><td>N <i>C</i> E</td><td><i>C</i><sub>n</sub> = <i>C</i></td></tr><tr><td>S <i>C</i> E</td><td><i>C</i><sub>n</sub> = 180° − <i>C</i></td></tr><tr><td>S <i>C</i> W</td><td><i>C</i><sub>n</sub> = 180° + <i>C</i></td></tr><tr><td>N <i>C</i> W</td><td><i>C</i><sub>n</sub> = 360° − <i>C</i></td></tr></table>' +
+    '<h3>Haluan akhir</h3>' +
+    '<div class="formula">cos <i>B</i> = ' + mfr('sin <i>L</i>₁ − cos <i>D</i> sin <i>L</i>₂', 'sin <i>D</i> cos <i>L</i>₂') + '</div>' +
+    '<p>Sudut <i>B</i> mengukur arah dari B kembali ke A. Kapal bergerak ke arah sebaliknya, jadi haluan akhir besarnya sama dengan <i>B</i>, tetapi diawali nama kutub yang berlawanan dengan P dan diakhiri arah kapal.</p>' +
+    '<h3>Verteks</h3>' +
+    '<p>Verteks V adalah titik lintasan yang lintangnya paling tinggi. Di sana kapal tepat menuju timur atau barat, sehingga segitiga PAV siku-siku di V dan aturan Napier berlaku:</p>' +
+    '<table><tr><th>Yang dicari</th><th>Rumus</th></tr><tr><td>lintang verteks</td><td>cos <i>L</i><sub>v</sub> = cos <i>L</i>₁ sin <i>C</i></td></tr><tr><td>selisih bujur ke verteks</td><td>sin DLo<sub>v</sub> = cos <i>C</i> / sin <i>L</i><sub>v</sub></td></tr><tr><td>jarak ke verteks</td><td>sin <i>D</i><sub>v</sub> = cos <i>L</i>₁ sin DLo<sub>v</sub></td></tr></table>' +
+    '<p>Jika <i>C</i> &lt; 90°, verteks ada di depan kapal; jika <i>C</i> &gt; 90°, verteks ada di belakang.</p>' +
+    '<h3>Titik-titik di sepanjang lintasan</h3>' +
+    '<div class="formula">tan <i>L</i><sub>x</sub> = cos DLo<sub>vx</sub> tan <i>L</i><sub>v</sub></div>' +
+    '<p>DLo<sub>vx</sub> adalah selisih bujur titik X dari verteks. Jika DLo<sub>vx</sub> = 90°, maka tan <i>L</i><sub>x</sub> = 0: lintasan memotong ekuator tepat 90° bujur dari verteks.</p>' +
+    '<h3>Segitiga navigasi (benda langit)</h3>' +
+    '<p>Ganti tempat tiba dengan benda langit. Titik sudutnya kutub P, zenit Z, dan benda langit M. Dengan <i>L</i> lintang pengamat, <i>d</i> deklinasi, dan <i>t</i> sudut meridian:</p>' +
+    '<div class="formula">sin <i>H</i><sub>c</sub> = sin <i>L</i> sin <i>d</i> + cos <i>L</i> cos <i>d</i> cos <i>t</i></div>' +
+    '<div class="formula">cos <i>Z</i> = ' + mfr('sin <i>d</i> − sin <i>L</i> sin <i>H</i><sub>c</sub>', 'cos <i>L</i> cos <i>H</i><sub>c</sub>') + '</div>' +
+    '<p>Deklinasi bertanda negatif jika berlainan nama dengan <i>L</i>. Jika LHA &lt; 180°, <i>t</i> = LHA ke barat; jika LHA &gt; 180°, <i>t</i> = 360° − LHA ke timur.</p>' +
+    '<h3>Jarak dua kota dalam kilometer</h3>' +
+    '<div class="formula">cos <i>c</i> = sin φ₁ sin φ₂ + cos φ₁ cos φ₂ cos (λ₁ − λ₂) &nbsp;&nbsp; <i>s</i> = ' + mfr('<i>c</i>', '360°') + ' × 2π<i>R</i></div>' +
+    '<p><b>Contoh: Medan–Jayapura.</b> Medan 3,6° LU, 98,7° BT; Jayapura 2,5° LS, 140,7° BT; <i>R</i> = 6.400 km. Maka φ₁ = 3,6°, φ₂ = −2,5°, Δλ = 42°.</p>' +
+    '<ol class="steps"><li><span class="m">cos <i>c</i> = sin 3,6° sin (−2,5°) + cos 3,6° cos 2,5° cos 42° = −0,00274 + 0,74063 = 0,73789</span></li>' +
+    '<li><span class="m"><i>c</i> = cos⁻¹ 0,73789 ≈ 42,42°</span></li>' +
+    '<li><span class="m"><i>s</i> = ' + mfr('42,42°', '360°') + ' × 2π × 6.400 ≈ 4.738 km</span></li></ol>' +
+    '<div class="box"><b>Coba sendiri.</b> Pilih pelabuhan di Visualisasi 3D atau Mode AR, lalu bandingkan jarak, haluan awal, haluan akhir, dan lintang verteks dengan hitunganmu.</div>',
+    link: ["#visual", "Buka Visualisasi 3D"] },
+
+  { id: 6, color: "var(--c4)", title: "Contoh Soal dan Soal Latihan", sub: "Contoh terbahas tingkat mudah–HOTS dan latihan", html:
     '<h3>Contoh 1 – Menentukan unsur segitiga bola</h3>' +
-    '<p>Pada segitiga bola ABC diketahui sisi a = 57°22′11″, sisi b = 72°12′19″, dan sudut C = 94°01′49″. Tentukan unsur-unsur yang lain.</p>' +
-    '<p><b>a. Sisi c</b></p><ol class="steps">' +
+    '<p>Pada segitiga bola ABC diketahui <i>a</i> = 57°22′11″, <i>b</i> = 72°12′19″, dan <i>C</i> = 94°01′49″. Tentukan unsur-unsur yang lain.</p>' +
+    '<p><b>a. Sisi <i>c</i></b></p><ol class="steps">' +
     '<li><span class="m">cos <i>c</i> = cos <i>a</i> cos <i>b</i> + sin <i>a</i> sin <i>b</i> cos <i>C</i></span></li>' +
-    '<li><span class="m">= 0,53922 × 0,30561 + 0,84217 × 0,95216 × (−0,07028)</span></li>' +
-    '<li><span class="m">= 0,16479 − 0,05636 = 0,10843</span></li>' +
-    '<li>Sisi <b>c = 83°46′31″</b></li></ol>' +
-    '<p><b>b. Sudut A</b></p><ol class="steps">' +
-    '<li><span class="m">cos <i>a</i> = cos <i>b</i> cos <i>c</i> + sin <i>b</i> sin <i>c</i> cos <i>A</i></span></li>' +
-    '<li><span class="m">0,53922 = 0,30561 × 0,10843 + 0,95216 × 0,99410 × cos <i>A</i></span></li>' +
-    '<li><span class="m">0,53922 = 0,03314 + 0,94655 cos <i>A</i></span></li>' +
-    '<li><span class="m">cos <i>A</i> = <span class="frac"><span>0,53922 − 0,03314</span><span>0,94655</span></span> = 0,53466</span></li>' +
-    '<li>Sudut <b>A = 57°40′45″</b></li></ol>' +
-    '<p><b>c. Sudut B</b></p><ol class="steps">' +
-    '<li><span class="m">cos <i>b</i> = cos <i>a</i> cos <i>c</i> + sin <i>a</i> sin <i>c</i> cos <i>B</i></span></li>' +
-    '<li><span class="m">0,30561 = 0,53922 × 0,10843 + 0,84217 × 0,99410 × cos <i>B</i></span></li>' +
-    '<li><span class="m">0,30561 = 0,05847 + 0,83720 cos <i>B</i></span></li>' +
-    '<li><span class="m">cos <i>B</i> = <span class="frac"><span>0,30561 − 0,05847</span><span>0,83720</span></span> = 0,29520</span></li>' +
-    '<li>Sudut <b>B = 72°49′50″</b></li></ol>' +
-    '<div class="box"><b>Catatan koreksi terhadap buku ajar.</b> Di buku tertulis cos A = (0,03314 − 0,53922)/0,94655 = −0,53466 sehingga A = 122°19′15″, dan cos B = (0,05847 − 0,30561)/0,83720 = −0,29519 sehingga B = 107°10′8″. Urutan pengurangannya terbalik. Dari 0,53922 = 0,03314 + 0,94655 cos A, ruas kanan dipindah menjadi cos A = (0,53922 − 0,03314)/0,94655, hasilnya <b>positif</b>. Jawaban yang benar: <b>A = 57°40′45″</b> dan <b>B = 72°49′50″</b>. Pemeriksaan: A + B + C = 224°32′24″, memenuhi 180° &lt; A + B + C &lt; 540°.</div>' +
+    '<li><span class="m">= 0,53922 × 0,30561 + 0,84217 × 0,95216 × (−0,07028) = 0,16479 − 0,05636 = 0,10843</span></li>' +
+    '<li>Sisi <b><i>c</i> = 83°46′31″</b></li></ol>' +
+    '<p><b>b. Sudut <i>A</i></b></p><ol class="steps">' +
+    '<li><span class="m">0,53922 = 0,30561 × 0,10843 + 0,95216 × 0,99410 × cos <i>A</i> = 0,03314 + 0,94655 cos <i>A</i></span></li>' +
+    '<li><span class="m">cos <i>A</i> = ' + mfr('0,53922 − 0,03314', '0,94655') + ' = 0,53466</span></li>' +
+    '<li>Sudut <b><i>A</i> = 57°40′45″</b></li></ol>' +
+    '<p><b>c. Sudut <i>B</i></b></p><ol class="steps">' +
+    '<li><span class="m">0,30561 = 0,53922 × 0,10843 + 0,84217 × 0,99410 × cos <i>B</i> = 0,05847 + 0,83720 cos <i>B</i></span></li>' +
+    '<li><span class="m">cos <i>B</i> = ' + mfr('0,30561 − 0,05847', '0,83720') + ' = 0,29520</span></li>' +
+    '<li>Sudut <b><i>B</i> = 72°49′50″</b>. Pemeriksaan: <i>A</i> + <i>B</i> + <i>C</i> = 224°32′24″, memenuhi 180° &lt; <i>A</i> + <i>B</i> + <i>C</i> &lt; 540°.</li></ol>' +
     '<h3>Contoh 2 – Jarak terdekat dua kota</h3>' +
-    '<p>Kota A terletak pada 50° LU, 105° BT dan kota B pada 30° LS, 30° BT. Berapakah jarak terdekat kedua kota?</p>' +
-    '<p>Bentuk segitiga bola dengan titik ketiga C di kutub utara.</p><ol class="steps">' +
-    '<li>Sudut C = selisih bujur = 105° − 30° = <b>75°</b></li>' +
-    '<li>Sisi b (C ke A) = 90° − 50° = <b>40°</b>; sisi a (C ke B) = 90° + 30° = <b>120°</b> (B di lintang selatan)</li>' +
-    '<li><span class="m">cos <i>c</i> = cos <i>b</i> cos <i>a</i> + sin <i>b</i> sin <i>a</i> cos <i>C</i> = cos 40° cos 120° + sin 40° sin 120° cos 75°</span></li>' +
-    '<li><span class="m">= 0,76604 × (−0,5) + 0,64279 × 0,86603 × 0,25882 = −0,38302 + 0,14408 = −0,23895</span></li>' +
-    '<li><span class="m"><i>c</i> = cos⁻¹(−0,23895) = 103,824° = 103°49′27″</span></li>' +
-    '<li>Ingat 1° = 60 mil laut: jarak = 103,824 × 60 = <b>6.229,5 mil laut</b></li></ol>' +
-    '<p class="small muted">Buku ajar memakai pembulatan dua angka (0,77; 0,64; 0,87; 0,26) sehingga mendapat 103,89° dan 6.233,40 mil. Dengan nilai lima desimal hasilnya 6.229,5 mil; selisih 4 mil itu murni akibat pembulatan.</p>' +
+    '<p>Kota A terletak pada 50° LU, 105° BT dan kota B pada 30° LS, 30° BT. Berapakah jarak terdekat kedua kota?</p><ol class="steps">' +
+    '<li>Titik ketiga C di kutub utara. Sudut <i>C</i> = 105° − 30° = <b>75°</b>; sisi <i>b</i> = 90° − 50° = <b>40°</b>; sisi <i>a</i> = 90° + 30° = <b>120°</b>.</li>' +
+    '<li><span class="m">cos <i>c</i> = cos 40° cos 120° + sin 40° sin 120° cos 75° = −0,38302 + 0,14408 = −0,23895</span></li>' +
+    '<li><span class="m"><i>c</i> = cos⁻¹ (−0,23895) = 103,824° = 103°49′27″</span></li>' +
+    '<li>Jarak = 103,824 × 60 = <b>6.229,5 mil laut</b></li></ol>' +
+    '<h3>Contoh 3 – Segitiga siku-siku, dua sisi diketahui (mudah)</h3>' +
+    '<p>Segitiga bola ABC siku-siku di <i>C</i>, <i>a</i> = 27°28′36″ dan <i>b</i> = 51°12′8″. Tentukan <i>c</i>, <i>A</i>, dan <i>B</i>.</p><ol class="steps">' +
+    '<li>Tengah 90° − <i>c</i>:<span class="m">cos <i>c</i> = cos <i>a</i> cos <i>b</i> = 0,887199 × 0,626574 = 0,555895 → <i>c</i> = 56°13′39″</span></li>' +
+    '<li>Tengah <i>b</i>:<span class="m">tan <i>A</i> = ' + mfr('tan <i>a</i>', 'sin <i>b</i>') + ' = ' + mfr('0,520050', '0,779362') + ' = 0,667276 → <i>A</i> = 33°42′51″</span></li>' +
+    '<li>Tengah <i>a</i>:<span class="m">tan <i>B</i> = ' + mfr('tan <i>b</i>', 'sin <i>a</i>') + ' = ' + mfr('1,243848', '0,461387') + ' = 2,695887 → <i>B</i> = 69°38′54″</span></li>' +
+    '<li>Pemeriksaan: cot <i>A</i> cot <i>B</i> = 0,555895 = cos <i>c</i>.</li></ol>' +
+    '<h3>Contoh 4 – Sisi ketiga (mudah)</h3>' +
+    '<p><i>a</i> = 97°30′, <i>b</i> = 55°12′, <i>C</i> = 39°58′. Tentukan <i>c</i>.</p><ol class="steps">' +
+    '<li><span class="m">cos <i>c</i> = (−0,130526)(0,570714) + (0,991445)(0,821149)(0,766418) = −0,074493 + 0,623960 = 0,549467</span></li>' +
+    '<li><b><i>c</i> = 56°40′10″</b>. Tanda negatif cos <i>a</i> muncul karena <i>a</i> &gt; 90°; jangan dihilangkan.</li></ol>' +
+    '<h3>Contoh 5 – Jarak, haluan awal, dan haluan akhir (sedang)</h3>' +
+    '<p>Kapal berlayar dari 22° LS, 116° BT ke 20° LS, 031° BT menurut lingkaran besar.</p><ol class="steps">' +
+    '<li>Kedua lintang selatan, kutubnya Kutub Selatan: <i>L</i>₁ = 22°, <i>L</i>₂ = 20°, DLo = 116° − 31° = 85° ke barat.</li>' +
+    '<li><span class="m">cos <i>D</i> = (0,374607)(0,342020) + (0,927184)(0,939693)(0,087156) = 0,204059 → <i>D</i> = 78,2256° = 4.693,5 NM</span></li>' +
+    '<li><span class="m">tan <i>C</i> = ' + mfr('0,996195', '0,337467 − 0,032649') + ' = 3,26816 → <i>C</i> = S 72,99° W → <i>C</i><sub>n</sub> = 253,0°</span></li>' +
+    '<li><span class="m">cos <i>B</i> = ' + mfr('0,374607 − (0,204059)(0,342020)', '(0,978959)(0,939693)') + ' = 0,331349 → <i>B</i> = N 70,65° W → 289,4°</span></li></ol>' +
+    '<p><b>Jawaban:</b> 4.693,5 NM, haluan awal 253°, haluan akhir 289,4°.</p>' +
+    '<h3>Contoh 6 – Lintasan yang melintasi ekuator (sedang)</h3>' +
+    '<p>Dari 28° LU, 122° BB ke 24° LS, 151° BT.</p><ol class="steps">' +
+    '<li><i>L</i>₁ = 28°, <i>L</i>₂ = −24°. Bujur berlainan nama: 122° + 151° = 273° &gt; 180°, maka DLo = 87° ke barat.</li>' +
+    '<li><span class="m">cos <i>D</i> = −0,190951 + 0,042215 = −0,148736 → <i>D</i> = 98,5537° = 5.913,2 NM</span></li>' +
+    '<li><span class="m">tan <i>C</i> = ' + mfr('0,998630', '−0,417684') + ' = −2,39087 → −67,30° + 180° = 112,70° = N 112,70° W → 247,3°</span></li></ol>' +
+    '<h3>Contoh 7 – San Francisco ke Teluk Tokyo, dua cara (sedang)</h3>' +
+    '<p>Dari 37°42′ LU, 123°04′ BB ke 34°50′ LU, 139°53′ BT; DLo = 97°03′ ke barat.</p><ol class="steps">' +
+    '<li>Kosinus:<span class="m">cos <i>D</i> = 0,349299 − 0,079710 = 0,269588 → <i>D</i> = 74,3602° = 4.461,6 NM</span></li>' +
+    '<li>Haversine:<span class="m">hav <i>D</i> = 0,000626 + (0,649450)(0,561368) = 0,365206 → <i>D</i>/2 = 37,1801° → <i>D</i> = 74,3602°</span></li>' +
+    '<li><span class="m">tan <i>C</i> = ' + mfr('0,992439', '0,625654') + ' = 1,586244 → N 57,77° W → 302,2°</span></li></ol>' +
+    '<h3>Contoh 8 – Tiga sisi diketahui (sedang)</h3>' +
+    '<p><i>a</i> = 124°12′31″, <i>b</i> = 54°18′16″, <i>c</i> = 97°12′25″. Dengan <i>s</i> = 137°51′36″:</p><ol class="steps">' +
+    '<li><span class="m">tan ' + mfr('<i>A</i>', '2') + ' = <span class="root">√<span>' + mfr('(0,993681)(0,651477)', '(0,670944)(0,236014)') + '</span></span> = 2,021907 → <i>A</i> = 127°22′3″</span></li>' +
+    '<li>Dengan cara yang sama: <b><i>B</i> = 51°18′13″</b>, <b><i>C</i> = 72°26′40″</b>. Urutan benar: <i>a</i> &gt; <i>c</i> &gt; <i>b</i> dan <i>A</i> &gt; <i>C</i> &gt; <i>B</i>.</li></ol>' +
+    '<h3>Contoh 9 – Tinggi dan azimut bintang Spica (sedang)</h3>' +
+    '<p>Lintang 39° LU, deklinasi 11°08,4′ LS, LHA 329°. Maka <i>d</i> = −11°08,4′ dan <i>t</i> = 31° ke timur.</p><ol class="steps">' +
+    '<li><span class="m">sin <i>H</i><sub>c</sub> = −0,121589 + 0,653593 = 0,532004 → <i>H</i><sub>c</sub> = 32°08,5′</span></li>' +
+    '<li><span class="m">cos <i>Z</i> = ' + mfr('−0,528008', '0,658042') + ' = −0,802392 → <i>Z</i> = N 143,4° E, azimut 143,4°</span></li></ol>' +
+    '<h3>Contoh 10 – Verteks dan titik potong ekuator (HOTS)</h3>' +
+    '<p>Kapal bertolak dari 28° LU, 125° BB dengan haluan awal N 69° W. Di mana titik paling utaranya, dan di mana lintasan memotong ekuator?</p><ol class="steps">' +
+    '<li><span class="m">cos <i>L</i><sub>v</sub> = cos 28° sin 69° = 0,824303 → <i>L</i><sub>v</sub> = 34°28,9′ LU</span></li>' +
+    '<li><span class="m">sin DLo<sub>v</sub> = ' + mfr('0,358368', '0,566149') + ' = 0,632992 → DLo<sub>v</sub> = 39°16,3′ → bujur verteks 164°16,3′ BB</span></li>' +
+    '<li><span class="m">sin <i>D</i><sub>v</sub> = cos 28° × 0,632992 = 0,558899 → <i>D</i><sub>v</sub> = 2.038,8 NM</span></li>' +
+    '<li>Ekuator dipotong 90° bujur setelah verteks: 164°16,3′ + 90° = 254°16,3′ BB = <b>105°43,7′ BT</b>.</li>' +
+    '<li>Analisis: setiap lingkaran besar selain ekuator memotong ekuator di dua titik berseberangan. Haluan N 69° W hanya arah sesaat; setelah melewati V, lintang kapal mulai turun.</li></ol>' +
+    '<h3>Contoh 11 – Dua haluan, satu lintang verteks (HOTS)</h3>' +
+    '<p>Dari tempat yang sama, kapal kedua mengambil haluan N 111° W. Karena sin 111° = sin 69°, lintang verteksnya sama: 34°28,9′ LU. Tetapi cos 111° negatif, sehingga DLo<sub>v</sub> = −39°16,3′: verteks berada di belakang kapal (85°43,7′ BB) dan lintang kapal hanya akan turun, berturut-turut 26°11,3′, 24°08,3′, dan 21°51,3′ LU setelah bujur berubah 5°, 10°, dan 15°.</p>' +
+    '<h3>Contoh 12 – Dua kemungkinan, satu yang sah (HOTS)</h3>' +
+    '<p><i>a</i> = 57°36′, <i>b</i> = 31°14′, <i>A</i> = 104°25′30″.</p><ol class="steps">' +
+    '<li><span class="m">sin <i>B</i> = ' + mfr('sin <i>A</i> sin <i>b</i>', 'sin <i>a</i>') + ' = 0,594766 → <i>B</i> = 36°29′46″ atau 143°30′14″</span></li>' +
+    '<li>Karena <i>a</i> &gt; <i>b</i>, harus <i>A</i> &gt; <i>B</i>. Calon kedua (143°30′14″ &gt; <i>A</i>) ditolak.</li>' +
+    '<li>Analogi Napier: <b><i>c</i> = 43°7′16″</b> dan <b><i>C</i> = 51°37′57″</b>.</li></ol>' +
+    '<h3>Contoh 13 – Membuktikan ekses tanpa kalkulator (HOTS)</h3>' +
+    '<p>Jika <i>a</i> = <i>b</i> = 60° dan <i>c</i> = 90°, buktikan <i>E</i> = arccos (7/9).</p><ol class="steps">' +
+    '<li><span class="m">cos <i>C</i> = ' + mfr('0 − ¼', '¾') + ' = −' + mfr('1', '3') + ' &nbsp;&nbsp; cos <i>A</i> = ' + mfr('½ − ½ · 0', '(√3/2) · 1') + ' = ' + mfr('1', '√3') + '</span></li>' +
+    '<li><span class="m">cos 2<i>A</i> = 2 cos² <i>A</i> − 1 = −' + mfr('1', '3') + ' = cos <i>C</i> → 2<i>A</i> = <i>C</i></span></li>' +
+    '<li><span class="m"><i>E</i> = 2<i>A</i> + <i>C</i> − 180° = 2<i>C</i> − 180° → cos <i>E</i> = −cos 2<i>C</i> = 1 − 2 cos² <i>C</i> = ' + mfr('7', '9') + '</span></li></ol>' +
+    '<h3>Contoh 14 – Seberapa jauh ke utara kapal harus naik? (HOTS)</h3>' +
+    '<p>Pada rute Contoh 7, <i>C</i> = 57,7718°: cos <i>L</i><sub>v</sub> = 0,791224 × 0,845931 = 0,669321, sehingga <i>L</i><sub>v</sub> = <b>47°59,1′ LU</b> di bujur 168°56,3′ BB. Karena DLo<sub>v</sub> = 45°52,3′ lebih kecil dari DLo seluruh pelayaran (97°03′), verteks dilewati. Kapal naik sekitar 10°17′ lebih ke utara dari tempat tolak, sehingga cuaca di lintang tinggi perlu diperiksa; bila terlalu berisiko, navigator memakai <i>composite sailing</i>.</p>' +
     '<h3>Soal latihan</h3>' +
-    '<p>Kerjakan dulu, lalu buka kunci jawabannya untuk memeriksa.</p>' +
+    '<p>Gambar segitiganya lebih dulu, tandai unsur yang diketahui, baru pilih rumus. Buka kunci jawaban setelah selesai.</p>' +
     '<ol class="steps">' +
-    '<li>Pada segitiga bola ABC diketahui a = 20°12′5″, b = 32°25′16″, C = 90°45′15″. Hitunglah sudut A, sudut B, dan sisi c.<details><summary>Kunci jawaban</summary>c = 37°50′11″ (cos c = 0,78977); A = 34°15′25″; B = 60°55′18″.</details></li>' +
-    '<li>Pada segitiga bola ABC diketahui A = 60°12′45″, B = 120°24′15″, dan c = 135°30′5″. Carilah sisi dan sudut yang lain.<details><summary>Kunci jawaban</summary>Dipakai aturan kosinus untuk sudut, cos C = −cos A cos B + sin A sin B cos c (pengayaan, belum dibahas di buku). C = 106°24′29″; a = 39°21′15″; b = 140°56′15″. Pemeriksaan dengan aturan sinus: sin a/sin A = sin b/sin B = sin c/sin C = 0,7307.</details></li>' +
-    '<li>Hitunglah jarak terdekat kota A (5°19′12″ LS, 106°50′0″ BB) dan kota B (35°42′2″ LS, 139°42′54″ BB).<details><summary>Kunci jawaban</summary>Sisi dari kutub utara: 95°19′12″ dan 125°42′2″; selisih bujur 32°52′54″. Busur AB = 42°50′57″, jarak = 2.571,0 mil laut.</details></li>' +
-    '<li>Tempat P terletak pada lintang 0° dan bujur 105°15′0″ BT. Tempat Q pada 30°45′15″ LU dan 143°30′11″ BT. (a) Gambarlah letaknya pada bola bumi; (b) hitung busur PQ; (c) berapa jarak terdekat P ke Q?<details><summary>Kunci jawaban</summary>(a) Gunakan Visualisasi 3D. (b) Selisih bujur 38°15′11″; busur PQ = 47°33′27″. (c) Jarak = 2.853,5 mil laut.</details></li>' +
-    '<li>Pelabuhan A dan B terletak pada lintang yang sama, 30° LU. A pada bujur 150°15′ BT dan B pada 175°45′ BT. Kapal menempuh A–B dengan kecepatan 30 knot. Berapa lama perjalanannya?<details><summary>Kunci jawaban</summary>Lewat lingkaran besar: busur AB = 22°02′15″ = 1.322,2 mil laut; waktu = 1.322,2 / 30 = 44,07 jam ≈ 44 jam 4 menit. (Bila menyusuri lingkaran lintang 30° LU: 25,5° × 60 × cos 30° = 1.325,0 mil, ≈ 44 jam 10 menit.)</details></li>' +
+    '<li>Pada segitiga bola ABC diketahui <i>a</i> = 20°12′5″, <i>b</i> = 32°25′16″, <i>C</i> = 90°45′15″. Hitunglah <i>A</i>, <i>B</i>, dan <i>c</i>.<details><summary>Kunci jawaban</summary><i>c</i> = 37°50′11″; <i>A</i> = 34°15′25″; <i>B</i> = 60°55′18″.</details></li>' +
+    '<li>Pada segitiga bola ABC diketahui <i>A</i> = 60°12′45″, <i>B</i> = 120°24′15″, <i>c</i> = 135°30′5″. Carilah sisi dan sudut yang lain.<details><summary>Kunci jawaban</summary>Aturan kosinus sudut: <i>C</i> = 106°24′29″; <i>a</i> = 39°21′15″; <i>b</i> = 140°56′15″. Pemeriksaan aturan sinus: semua rasio = 0,7307.</details></li>' +
+    '<li>Hitunglah jarak terdekat kota A (5°19′12″ LS, 106°50′0″ BB) dan kota B (35°42′2″ LS, 139°42′54″ BB).<details><summary>Kunci jawaban</summary>Sisi dari kutub utara 95°19′12″ dan 125°42′2″, selisih bujur 32°52′54″. Busur AB = 42°50′57″ = 2.571,0 mil laut.</details></li>' +
+    '<li>Tempat P (0°, 105°15′0″ BT) dan Q (30°45′15″ LU, 143°30′11″ BT). Hitung busur PQ dan jarak terdekatnya.<details><summary>Kunci jawaban</summary>Selisih bujur 38°15′11″; busur PQ = 47°33′27″; jarak 2.853,5 mil laut.</details></li>' +
+    '<li>Pelabuhan A (30° LU, 150°15′ BT) dan B (30° LU, 175°45′ BT). Kapal 30 knot. Berapa lama perjalanannya?<details><summary>Kunci jawaban</summary>Lingkaran besar: busur 22°02′15″ = 1.322,2 mil laut; waktu ≈ 44,07 jam ≈ 44 jam 4 menit. Menyusuri lintang 30° LU: 1.325,0 mil, ≈ 44 jam 10 menit.</details></li>' +
+    '<li>Sudut segitiga bola <i>A</i> = 102°14′12″, <i>B</i> = 54°32′24″, <i>C</i> = 89°5′46″. Tentukan ekses bola dan luasnya dalam <i>r</i>².<details><summary>Kunci jawaban</summary><i>E</i> = 65°52′22″; luas = 1,1497 <i>r</i>² (ubah <i>E</i> ke radian).</details></li>' +
+    '<li><i>a</i> = 73°58′54″, <i>b</i> = 38°45′, <i>C</i> = 46°33′41″. Tentukan <i>c</i>.<details><summary>Kunci jawaban</summary><i>c</i> = 51°2′1″ (aturan kosinus sisi).</details></li>' +
+    '<li><i>A</i> = 35°46′14″, <i>B</i> = 115°9′7″, <i>c</i> = 51°2′30″. Tentukan <i>C</i>.<details><summary>Kunci jawaban</summary><i>C</i> = 47°20′56″ (aturan kosinus sudut).</details></li>' +
+    '<li><i>b</i> = 60°, <i>c</i> = 50°, <i>A</i> = 70°. Tentukan sisi <i>a</i>.<details><summary>Kunci jawaban</summary>cos <i>a</i> = cos 60° cos 50° + sin 60° sin 50° cos 70° = 0,54830 → <i>a</i> ≈ 56,75°.</details></li>' +
+    '<li><i>B</i> = 70°, <i>C</i> = 80°, <i>a</i> = 60°. Tentukan sudut <i>A</i>.<details><summary>Kunci jawaban</summary>cos <i>A</i> = −cos 70° cos 80° + sin 70° sin 80° cos 60° = 0,40330 → <i>A</i> ≈ 66,21°.</details></li>' +
+    '<li>Sebuah segitiga bola bersudut 80°, 100°, dan 120°. Tentukan ekses bola dalam derajat dan radian.<details><summary>Kunci jawaban</summary><i>E</i> = 120° = 2π/3 radian.</details></li>' +
+    '<li>Ubah 42°35′48″ menjadi derajat desimal.<details><summary>Kunci jawaban</summary>42 + 35/60 + 48/3600 = 42,5967°.</details></li>' +
+    '<li>Segitiga bola siku-siku di <i>C</i> dengan <i>b</i> = 40° dan <i>A</i> = 50°. Tentukan sisi <i>a</i>.<details><summary>Kunci jawaban</summary>tan <i>a</i> = sin 40° × tan 50° = 0,76604 → <i>a</i> ≈ 37,45°.</details></li>' +
+    '<li>Tentukan jarak dan haluan awal dari 32° LS, 116° BT ke 30° LS, 31° BT.<details><summary>Kunci jawaban</summary>4.247,6 NM; S 66,0° W = 246,0° (DLo = 85°).</details></li>' +
+    '<li>Tentukan jarak dan haluan awal dari 38° LU, 122° BB ke 24° LS, 151° BT.<details><summary>Kunci jawaban</summary>6.137,0 NM; N 111,0° W = 249,0° (DLo = 87°, <i>L</i>₂ negatif).</details></li>' +
+    '<li>Lintang 39° LU, deklinasi bintang Kochab 74°10,6′ LU, LHA 307°. Tentukan <i>H</i><sub>c</sub> dan azimutnya.<details><summary>Kunci jawaban</summary><i>t</i> = 53° ke timur; <i>H</i><sub>c</sub> = 47°08,3′; azimut 18,7°.</details></li>' +
+    '<li>Kapal bertolak dari 38° LU, 125° BB dengan haluan awal N 69° W. Tentukan verteks dan titik potong ekuator, lalu bandingkan dengan Contoh 10.<details><summary>Kunci jawaban</summary>V di 42°38,2′ LU, 156°56,6′ BB; ekuator di 113°03,4′ BT. Dari lintang tolak yang lebih tinggi, verteks lebih tinggi (42°38,2′ dibanding 34°28,9′) dan lebih dekat dalam bujur (31°56,6′ dibanding 39°16,3′).</details></li>' +
+    '<li>Jika <i>a</i> = <i>b</i> dan <i>C</i> = 90°, buktikan tan <i>E</i> = ' + mfr('sin² <i>a</i>', '2 cos <i>a</i>') + '.<details><summary>Kunci jawaban</summary><i>A</i> = <i>B</i> dan tan <i>A</i> = tan <i>a</i> / sin <i>a</i> = 1/cos <i>a</i>. <i>E</i> = 2<i>A</i> − 90°, sehingga tan <i>E</i> = −cot 2<i>A</i> = (tan² <i>A</i> − 1)/(2 tan <i>A</i>) = sin² <i>a</i> / (2 cos <i>a</i>).</details></li>' +
+    '<li>Hitung haluan akhir untuk Contoh 6.<details><summary>Kunci jawaban</summary>cos <i>B</i> = 0,452714 → S 63,1° W = 243,1°.</details></li>' +
     '</ol>' +
-    '<div class="box"><b>Periksa dengan aplikasi.</b> Soal 3, 4, dan 5 bisa dicek di Kalkulator Navigasi (tab Jarak): isi koordinatnya, hasil dan langkahnya akan muncul.</div>',
+    '<div class="box"><b>Periksa dengan aplikasi.</b> Soal jarak dan haluan bisa dicek di Kalkulator Navigasi: isi koordinatnya, hasil dan langkahnya akan muncul.</div>',
     link: ["#kalkulator", "Buka Kalkulator Navigasi"] }
 ];
 
@@ -1403,7 +1696,7 @@ function earthPixels(cb) {
 
 function createGlobe2D(container, opt) {
   opt = opt || {};
-  var cv = document.createElement("canvas"); cv.style.width = "100%"; cv.style.height = "100%"; cv.style.display = "block"; cv.style.touchAction = "none"; cv.style.cursor = "grab";
+  var cv = document.createElement("canvas"); cv.style.width = "100%"; cv.style.height = "100%"; cv.style.display = "block"; cv.style.touchAction = opt.touch || "pan-y"; cv.style.cursor = "grab";
   container.insertBefore(cv, container.firstChild);
   var ctx = cv.getContext("2d"), DPR = Math.min(window.devicePixelRatio || 1, 2), W = 10, H = 10;
   var off = document.createElement("canvas"), octx = off.getContext("2d"), buf = null, bufN = 0;
@@ -1724,7 +2017,7 @@ function createGlobe(container, opt) {
 
   // ---- interaksi: seret, cubit, roda ----
   var el = renderer.domElement, ptrs = {}, last = null, pinch0 = 0, dist0 = dist, dragging = false;
-  el.style.touchAction = "none"; el.style.cursor = "grab";
+  el.style.touchAction = opt.touch || "pan-y"; el.style.cursor = "grab";
   el.addEventListener("pointerdown", function (e) { el.setPointerCapture(e.pointerId); ptrs[e.pointerId] = { x: e.clientX, y: e.clientY }; target = null; dragging = true; el.style.cursor = "grabbing"; var k = Object.keys(ptrs); if (k.length === 2) { pinch0 = pd(); dist0 = dist; } last = { x: e.clientX, y: e.clientY }; });
   el.addEventListener("pointermove", function (e) {
     if (!ptrs[e.pointerId]) return; ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
@@ -1842,7 +2135,7 @@ var Visual = (function () {
     [["A", inA], ["B", inB]].forEach(function (x) {
       var sel = $("vPort" + x[0]);
       sel.addEventListener("change", function () { if (sel.value === "") return; var p = PORTS[+sel.value]; x[1].set({ lat: p[1], lon: p[2] }); apply(); });
-      x[1].onchange = function () { sel.value = ""; };
+      x[1].onchange = function () { sel.value = ""; stale(true); };
     });
     g = createGlobe($("globeWrap"), { tags: { A: $("tagA"), B: $("tagB"), P: $("tagP") }, compass: $("compRose") });
     $("vGo").addEventListener("click", apply);
@@ -1866,15 +2159,19 @@ var Visual = (function () {
     $("vD").textContent = unit === "km" ? fid(r.km, 0) + " km · " + fid(r.nm, 1) + " NM" : fid(r.nm, 1) + " NM · " + fid(r.km, 0) + " km";
     $("vC").textContent = pad3(r.C);
     $("vP").textContent = fid(Math.abs(r.dl), 2) + "° " + (r.dl >= 0 ? "T" : "B");
-    var up = r.maxLat > Math.max(Route.A.lat, Route.B.lat) + 0.05, dn = r.minLat < Math.min(Route.A.lat, Route.B.lat) - 0.05;
-    $("vV").textContent = up ? latStr(r.maxLat) : dn ? latStr(r.minLat) : fid(r.vlat, 1) + "° (di luar A–B)";
+    var vx = Nav.vertex(Route.A, Route.B, r);
+    $("vV").textContent = vx.text; $("vVnote").textContent = vx.note;
+    if (r.undef === "kutubA") $("vVnote").textContent = "Titik A berada di kutub: dari kutub semua arah menuju " + (Route.A.lat > 0 ? "selatan" : "utara") + ", jadi haluan sejati tidak terdefinisi.";
+    stale(false);
   }
+  function stale(on) { ["vD", "vC", "vP", "vV"].forEach(function (k) { $(k).parentNode.classList.toggle("stale", on); }); $("vVnote").classList.toggle("stale", on); if (on) { $("vMsg").className = "small msg-info"; $("vMsg").textContent = "Koordinat berubah. Tekan Tampilkan Rute untuk memperbarui hasil."; } }
+  function bad(t) { ["vD", "vC", "vP", "vV"].forEach(function (k) { $(k).textContent = "–"; $(k).parentNode.classList.remove("stale"); }); $("vVnote").textContent = ""; $("vMsg").className = "small"; $("vMsg").textContent = t + " Hasil sebelumnya disembunyikan."; }
   function apply() {
     var A = inA.get(), B = inB.get();
-    if (A.error || B.error) { $("vMsg").textContent = A.error || B.error; return; }
-    if (Math.abs(A.lat - B.lat) < 1e-6 && Math.abs(Nav.dLon(A.lon, B.lon)) < 1e-6) { $("vMsg").textContent = "Titik A dan B tidak boleh sama."; return; }
-    var r = Nav.solve(A, B); if (r.d > 179.99) { $("vMsg").textContent = "A dan B berseberangan tepat (antipoda): lintasan terpendeknya tidak tunggal."; return; }
-    $("vMsg").textContent = "";
+    if (A.error || B.error) return bad(A.error || B.error);
+    if (Math.abs(A.lat - B.lat) < 1e-6 && Math.abs(Nav.dLon(A.lon, B.lon)) < 1e-6) return bad("Titik A dan B tidak boleh sama.");
+    var r = Nav.solve(A, B); if (r.anti) return bad("A dan B berseberangan tepat (antipoda): ada tak hingga lintasan terpendek, jadi rute dan haluannya tidak tunggal.");
+    $("vMsg").className = "small"; $("vMsg").textContent = "";
     var nA = $("vPortA").value !== "" ? PORTS[+$("vPortA").value][0] : "", nB = $("vPortB").value !== "" ? PORTS[+$("vPortB").value][0] : "";
     Route.set(A, B, nA, nB);
     g.focus();
@@ -2152,7 +2449,9 @@ var Kalk = (function () {
     inA = new CoordInput($("kA"), { lat: 0, lon: 0 }); inB = new CoordInput($("kB"), { lat: -20, lon: 110 });
     $$("#kTabs button").forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.k); }); });
     $("kGo").addEventListener("click", calc);
-    $("kToGlobe").addEventListener("click", function (e) { if (last) Route.set(last.A, last.B); });
+    $("kToGlobe").addEventListener("click", function (e) { if (last) Route.set(last.A, last.B); else { e.preventDefault(); toast("Hitung rute yang valid dulu."); } });
+    inA.onchange = inB.onchange = markStale;
+    ["kCourse", "kDist"].forEach(function (k) { $(k).addEventListener("input", markStale); });
     setMode("jarak");
   }
   function setMode(m) {
@@ -2166,14 +2465,23 @@ var Kalk = (function () {
   function sub(x) { return String(x).replace(/([φλ])([ABV])(?![A-Za-z])/g, "$1<sub>$2</sub>"); }
   function li(t, m) { return "<li>" + sub(t) + (m ? '<span class="m">' + sub(m) + "</span>" : "") + "</li>"; }
   function stat(k, v, cls) { return '<div class="stat ' + (cls || "") + '"><div class="k">' + k + '</div><div class="v">' + v + "</div></div>"; }
+  function markStale() {
+    if (!$("kOut").innerHTML) return;
+    $("kOut").classList.add("stale"); $("kSteps").classList.add("stale");
+    $("kMsg").className = "small msg-info"; $("kMsg").textContent = "Data berubah. Tekan Hitung untuk memperbarui hasil.";
+  }
+  function fail(t) { last = null; $("kOut").innerHTML = ""; $("kSteps").innerHTML = ""; $("kOut").classList.remove("stale"); $("kSteps").classList.remove("stale"); $("kMsg").className = "small"; $("kMsg").textContent = t; }
   function calc() {
-    $("kMsg").textContent = "";
-    var A = inA.get(); if (A.error) { $("kMsg").textContent = A.error; return; }
+    $("kMsg").textContent = ""; $("kMsg").className = "small"; $("kOut").classList.remove("stale"); $("kSteps").classList.remove("stale");
+    var A = inA.get(); if (A.error) return fail(A.error);
     var unit = store.get("unit", "nm"), out = "", steps = "", B;
     if (mode === "koord") {
       var C = parseFloat(String($("kCourse").value).replace(",", ".")), s = parseFloat(String($("kDist").value).replace(",", "."));
-      if (!isFinite(C) || C < 0 || C >= 360) { $("kMsg").textContent = "Haluan harus 0–359,9°."; return; }
-      if (!isFinite(s) || s <= 0 || s >= 10800) { $("kMsg").textContent = "Jarak harus lebih dari 0 dan kurang dari 10.800 NM (setengah keliling bumi)."; return; }
+      if (String($("kCourse").value).trim() === "") return fail("Haluan belum diisi.");
+      if (!/^\d+([.,]\d+)?$/.test(String($("kCourse").value).trim()) || !isFinite(C) || C < 0 || C >= 360) return fail("Haluan harus berupa angka 0–359,9°.");
+      if (String($("kDist").value).trim() === "") return fail("Jarak tempuh belum diisi.");
+      if (!/^\d+([.,]\d+)?$/.test(String($("kDist").value).trim()) || !isFinite(s) || s <= 0 || s >= 10800) return fail("Jarak harus berupa angka lebih dari 0 dan kurang dari 10.800 NM (setengah keliling bumi).");
+      if (Math.abs(A.lat) > 90 - 1e-7) return fail("Dari kutub semua arah menuju " + (A.lat > 0 ? "selatan" : "utara") + ", jadi haluan sejati tidak terdefinisi. Pilih posisi A selain kutub.");
       var d = s / NM_PER_DEG, f1 = A.lat * D2R, Cr = C * D2R, dr = d * D2R;
       var sinf2 = Math.sin(f1) * Math.cos(dr) + Math.cos(f1) * Math.sin(dr) * Math.cos(Cr);
       var res = Nav.dest(A, C, d); B = { lat: res.lat, lon: res.lon };
@@ -2186,14 +2494,14 @@ var Kalk = (function () {
         li("Selisih bujur (rumus empat bagian):", "tan Δλ = " + frac("sin C · sin d · cos φA", "cos d − sin φA · sin φB") + " = " + frac(n5(X), n5(Y))) +
         li("Δλ = " + fid(res.dl, 4) + "° (" + (res.dl >= 0 ? "ke timur" : "ke barat") + ")", "λB = λA + Δλ = " + fid(A.lon, 4) + "° + (" + fid(res.dl, 4) + "°) = " + fid(B.lon, 4) + "° → " + dms(B.lon, "lon"));
     } else {
-      B = inB.get(); if (B.error) { $("kMsg").textContent = B.error; return; }
-      if (Math.abs(A.lat - B.lat) < 1e-9 && Math.abs(Nav.dLon(A.lon, B.lon)) < 1e-9) { $("kMsg").textContent = "Titik A dan B tidak boleh sama."; return; }
+      B = inB.get(); if (B.error) return fail(B.error);
+      if (Math.abs(A.lat - B.lat) < 1e-9 && Math.abs(Nav.dLon(A.lon, B.lon)) < 1e-9) return fail("Titik A dan B tidak boleh sama: jarak nol dan haluan tidak terdefinisi.");
       var r = Nav.solve(A, B), fA = A.lat * D2R, fB = B.lat * D2R, dl = r.dl * D2R, raw = B.lon - A.lon;
       var dlStep = li("Selisih bujur: Δλ = λB − λA", fid(B.lon, 4) + "° − (" + fid(A.lon, 4) + "°) = " + fid(raw, 4) + "°" + (Math.abs(raw) > 180 ? " → lebih dari 180°, dikoreksi menjadi " + fid(r.dl, 4) + "°" : "") + " (" + (r.dl >= 0 ? "ke timur" : "ke barat") + ")");
       if (mode === "jarak") {
         var main = unit === "km" ? [fid(r.km, 0) + " km", "≈ " + fid(r.nm, 1) + " mil laut"] : [fid(r.nm, 1) + " NM", "≈ " + fid(r.km, 0) + " km"];
         out = '<div class="kicker" style="margin-top:8px">Jarak lingkaran besar</div><div class="big-out">' + main[0] + '</div><div class="muted small">' + main[1] + "</div>" +
-          '<div class="stats">' + stat("Sudut pusat d", fid(r.d, 3) + "°") + stat("Haluan awal", pad3(r.C)) + stat("Δλ", fid(Math.abs(r.dl), 2) + "°") + "</div>";
+          '<div class="stats">' + stat("Sudut pusat d", fid(r.d, 3) + "°") + stat("Haluan awal", pad3(r.C)) + stat("Δλ", fid(Math.abs(r.dl), 2) + "°") + "</div>" + (r.undef ? '<p class="vnote">' + (r.undef === "antipoda" ? "A dan B antipoda: jaraknya 10.800 NM, tetapi lintasan dan haluannya tidak tunggal." : "A berada di kutub: haluan sejati awal tidak terdefinisi.") + "</p>" : "");
         steps = dlStep +
           li("Rumus kosinus bola pada segitiga PAB:", "cos d = sin φA · sin φB + cos φA · cos φB · cos Δλ") +
           li("Substitusi:", "cos d = " + n5(Math.sin(fA)) + " · " + p5(Math.sin(fB)) + " + " + n5(Math.cos(fA)) + " · " + p5(Math.cos(fB)) + " · " + p5(Math.cos(dl)) + " = " + n5(r.cosd)) +
@@ -2201,21 +2509,25 @@ var Kalk = (function () {
           li("Jarak dalam mil laut (1° = 60 NM):", "s = " + fid(r.d, 3) + " × 60 = " + fid(r.nm, 1) + " NM") +
           li("Jarak dalam kilometer (R = 6.371 km):", "s = R · d(rad) = 6.371 × " + n5(r.d * D2R) + " = " + fid(r.km, 1) + " km");
       } else {
+        if (r.undef === "antipoda") return fail("A dan B berseberangan tepat (antipoda). Semua lingkaran besar yang melalui A juga melalui B, sehingga haluan awal dan akhir tidak terdefinisi. Jaraknya tetap 10.800 NM.");
+        if (r.undef === "kutubA") return fail("Titik A berada di kutub. Dari kutub semua arah menuju " + (A.lat > 0 ? "selatan" : "utara") + ", jadi haluan sejati awal tidak terdefinisi.");
+        var vx = Nav.vertex(A, B, r);
         var X = Math.sin(dl), Y = Math.cos(fA) * Math.tan(fB) - Math.sin(fA) * Math.cos(dl), ref = Math.atan(Math.abs(X / Y)) * R2D;
         if (!isFinite(ref)) ref = 90;
         var q = X >= 0 ? (Y >= 0 ? ["U … T", "C = " + fid(ref, 2) + "°"] : ["S … T", "C = 180° − " + fid(ref, 2) + "°"]) : (Y >= 0 ? ["U … B", "C = 360° − " + fid(ref, 2) + "°"] : ["S … B", "C = 180° + " + fid(ref, 2) + "°"]);
         out = '<div class="kicker" style="margin-top:8px">Haluan awal</div><div class="big-out">' + pad3(r.C) + '</div><div class="muted small">sudut acuan ' + q[0].replace(" … ", " " + fid(ref, 1) + "° ") + "</div>" +
-          '<div class="stats">' + stat("Haluan akhir", pad3(r.Cf)) + stat("Jarak", fid(r.nm, 1) + " NM") + stat("Lintang vertex", fid(r.vlat, 1) + "°") + "</div>";
+          '<div class="stats">' + stat("Haluan akhir", pad3(r.Cf)) + stat("Jarak", fid(r.nm, 1) + " NM") + stat("Verteks", vx.text) + "</div>";
         steps = dlStep +
           li("Rumus tangen haluan (dari rumus empat bagian):", "tan C = " + frac("sin Δλ", "cos φA · tan φB − sin φA · cos Δλ")) +
           li("Pembilang: sin Δλ = " + n5(X) + " → " + (X >= 0 ? "positif, rute ke timur" : "negatif, rute ke barat")) +
           li("Penyebut: " + n5(Math.cos(fA)) + " · " + p5(Math.tan(fB)) + " − " + p5(Math.sin(fA)) + " · " + p5(Math.cos(dl)) + " = " + n5(Y) + " → " + (Y >= 0 ? "positif, komponen utara" : "negatif, komponen selatan")) +
           li("Sudut acuan:", "arctan <span class=\"abs\">" + frac(n5(X), n5(Y)) + "</span> = " + fid(ref, 2) + "°") +
           li("Kuadran " + q[0] + ": " + q[1] + " = " + pad3(r.C)) +
-          li("Haluan akhir (arah kapal saat tiba di B) = " + pad3(r.Cf) + ". Lintang vertex: cos φV = cos φA · sin C → φV = " + fid(r.vlat, 2) + "°");
+          li("Haluan akhir (arah kapal saat tiba di B) = " + pad3(r.Cf) + (isNaN(r.Cf) ? " (B berada di kutub)" : "") + ".") +
+          li("Verteks: cos φV = cos φA · sin C → φV = ±" + fid(r.vlat, 2) + "°", vx.on ? "Dilalui di antara A dan B: " + vx.text : "Tidak dilalui: kedua verteks berada di luar ruas A–B.");
       }
     }
-    last = { A: A, B: B };
+    last = (mode !== "koord" && Nav.solve(A, B).anti) ? null : { A: A, B: B };
     $("kOut").innerHTML = out; $("kSteps").innerHTML = steps;
   }
   return { enter: function () { if (!ready) init(); } };
@@ -2242,16 +2554,28 @@ var LATIHAN = [
     ex: "Segitiga ADE adalah segitiga bidang datar biasa, sehingga dipakai aturan kosinus bidang datar. Aturan kosinus segitiga bola baru diperoleh di akhir penurunan." },
   { l: 2, m: 3, img: "tri", q: "Persamaan 1 + tan b·tan c·cos A = sec b·sec c·cos a dikalikan cos b·cos c. Hasilnya…", o: ["cos a = cos b cos c + sin b sin c cos A", "cos a = sin b sin c + cos b cos c cos A", "cos A = cos b cos c + sin b sin c cos a", "sin a = sin b sin c cos A"], a: 0,
     ex: "1·cos b cos c = cos b cos c; tan b·tan c·cos A·cos b cos c = sin b sin c cos A; sec b sec c cos a·cos b cos c = cos a. Jadi cos a = cos b cos c + sin b sin c cos A." },
-  { l: 2, m: 4, img: "tri", q: "Contoh 1: a = 57°22′11″, b = 72°12′19″, C = 94°01′49″, diperoleh cos c = 0,10843. Besar sisi c adalah…", o: ["6°13′29″", "83°46′31″", "96°13′29″", "94°01′49″"], a: 1,
+  { l: 2, m: 6, img: "tri", q: "Contoh 1: a = 57°22′11″, b = 72°12′19″, C = 94°01′49″, diperoleh cos c = 0,10843. Besar sisi c adalah…", o: ["6°13′29″", "83°46′31″", "96°13′29″", "94°01′49″"], a: 1,
     ex: "c = cos⁻¹(0,10843) = 83,775° = 83°46′31″. Karena cos c positif, c lancip." },
-  { l: 3, m: 4, img: "tri", q: "Masih Contoh 1: 0,53922 = 0,03314 + 0,94655·cos A. Besar sudut A adalah…", o: ["57°40′45″", "122°19′15″", "32°19′15″", "94°01′49″"], a: 0,
-    ex: "cos A = (0,53922 − 0,03314)/0,94655 = +0,53466, sehingga A = 57°40′45″. Jawaban 122°19′15″ muncul bila urutan pengurangan dibalik (0,03314 − 0,53922); kekeliruan ini tercetak di buku ajar." },
-  { l: 3, m: 4, img: "route", q: "Soal latihan 3: jarak terdekat kota A (5°19′12″ LS, 106°50′0″ BB) dan kota B (35°42′2″ LS, 139°42′54″ BB) adalah…", o: ["42,8 mil laut", "1.972,9 mil laut", "2.571,0 mil laut", "4.764,6 mil laut"], a: 2,
+  { l: 3, m: 6, img: "tri", q: "Masih Contoh 1: 0,53922 = 0,03314 + 0,94655·cos A. Besar sudut A adalah…", o: ["57°40′45″", "122°19′15″", "32°19′15″", "94°01′49″"], a: 0,
+    ex: "cos A = (0,53922 − 0,03314)/0,94655 = +0,53466, sehingga A = 57°40′45″. Jawaban 122°19′15″ muncul bila urutan pengurangan dibalik (0,03314 − 0,53922)." },
+  { l: 3, m: 6, img: "route", q: "Soal latihan 3: jarak terdekat kota A (5°19′12″ LS, 106°50′0″ BB) dan kota B (35°42′2″ LS, 139°42′54″ BB) adalah…", o: ["42,8 mil laut", "1.972,9 mil laut", "2.571,0 mil laut", "4.764,6 mil laut"], a: 2,
     ex: "Sisi dari kutub: 95°19′12″ dan 125°42′2″; sudut di kutub = selisih bujur 32°52′54″. cos AB = cos 95,32° cos 125,70° + sin 95,32° sin 125,70° cos 32,88°, sehingga AB = 42,849° × 60 = 2.571,0 mil laut. 42,8 masih dalam derajat; 1.972,9 adalah selisih bujur × 60; 4.764,6 adalah kilometer." },
-  { l: 3, m: 4, img: "tri", q: "Soal latihan 1: a = 20°12′5″, b = 32°25′16″, C = 90°45′15″, dan sisi c = 37°50′11″. Besar sudut A adalah…", o: ["20°12′5″", "34°15′25″", "55°44′35″", "60°55′18″"], a: 1,
+  { l: 3, m: 6, img: "tri", q: "Soal latihan 1: a = 20°12′5″, b = 32°25′16″, C = 90°45′15″, dan sisi c = 37°50′11″. Besar sudut A adalah…", o: ["20°12′5″", "34°15′25″", "55°44′35″", "60°55′18″"], a: 1,
     ex: "cos A = (cos a − cos b cos c)/(sin b sin c) = (0,93849 − 0,84413 × 0,78977)/(0,53614 × 0,61341), sehingga A = 34°15′25″. Nilai 60°55′18″ adalah sudut B." },
-  { l: 3, m: 4, img: "route", q: "Soal latihan 5: pelabuhan A (30° LU, 150°15′ BT) dan B (30° LU, 175°45′ BT). Kapal berkecepatan 30 knot melalui lintasan terpendek. Lama perjalanannya kira-kira…", o: ["25,5 jam", "44 jam", "51 jam", "4,4 jam"], a: 1,
-    ex: "Sisi dari kutub sama-sama 60°, sudut di kutub 25°30′. cos AB = cos²60° + sin²60° cos 25,5° → AB = 22,037° = 1.322,2 mil laut. Waktu = 1.322,2 / 30 ≈ 44,07 jam. Pilihan 51 jam muncul bila selisih bujur langsung dikali 60 (25,5 × 60 / 30)." }
+  { l: 3, m: 6, img: "route", q: "Soal latihan 5: pelabuhan A (30° LU, 150°15′ BT) dan B (30° LU, 175°45′ BT). Kapal berkecepatan 30 knot melalui lintasan terpendek. Lama perjalanannya kira-kira…", o: ["25,5 jam", "44 jam", "51 jam", "4,4 jam"], a: 1,
+    ex: "Sisi dari kutub sama-sama 60°, sudut di kutub 25°30′. cos AB = cos²60° + sin²60° cos 25,5° → AB = 22,037° = 1.322,2 mil laut. Waktu = 1.322,2 / 30 ≈ 44,07 jam. Pilihan 51 jam muncul bila selisih bujur langsung dikali 60 (25,5 × 60 / 30)." },
+  { l: 1, m: 1, img: "route", q: "Selisih bujur (DLo) antara 123°04′ BB dan 139°53′ BT adalah…", o: ["16°49′", "262°57′", "97°03′", "82°57′"], a: 2,
+    ex: "Bujur berlainan nama dijumlahkan: 262°57′. Hasilnya lebih dari 180°, maka DLo = 360° − 262°57′ = 97°03′." },
+  { l: 2, m: 2, img: "tri", q: "Sudut sebuah segitiga bola 110°, 100°, dan 95° pada bola berjari-jari 6 inci. Luasnya adalah…", o: ["25π inci²", "36π inci²", "12,5π inci²", "125π inci²"], a: 0,
+    ex: "E = 305° − 180° = 125°. Luas = (125/180)·π·6² = 25π ≈ 78,54 inci²." },
+  { l: 1, m: 4, img: "tri", q: "Pada aturan Napier, sinus bagian tengah sama dengan…", o: ["hasil kali tangen dua bagian berhadapan", "hasil kali kosinus dua bagian berdekatan", "hasil kali tangen dua bagian berdekatan", "jumlah kosinus dua bagian berhadapan"], a: 2,
+    ex: "sin (tengah) = tan (berdekatan₁)·tan (berdekatan₂) = cos (berhadapan₁)·cos (berhadapan₂)." },
+  { l: 2, m: 4, img: "tri", q: "Segitiga bola siku-siku di C dengan b = 40° dan A = 50°. Sisi a adalah…", o: ["37,45°", "52,55°", "40,00°", "32,73°"], a: 0,
+    ex: "tan a = sin b · tan A = 0,64279 × 1,19175 = 0,76604, sehingga a ≈ 37,45°." },
+  { l: 2, m: 5, img: "route", q: "Kapal bertolak dari 28° LU dengan haluan awal N 69° W. Lintang verteksnya adalah…", o: ["28°00′ LU", "34°28,9′ LU", "55°31,1′ LU", "69°00′ LU"], a: 1,
+    ex: "cos Lv = cos L₁ · sin C = cos 28° × sin 69° = 0,824303, sehingga Lv = 34°28,9′ LU." },
+  { l: 3, m: 5, img: "route", q: "Medan (3,6° LU, 98,7° BT) dan Jayapura (2,5° LS, 140,7° BT), R = 6.400 km. Jarak lingkaran besarnya kira-kira…", o: ["4.692 km", "4.738 km", "2.369 km", "5.120 km"], a: 1,
+    ex: "cos c = sin 3,6° sin (−2,5°) + cos 3,6° cos 2,5° cos 42° = 0,73789, c ≈ 42,42°. s = (42,42/360)·2π·6.400 ≈ 4.738 km." }
 ];
 var PRETEST = [
   { m: 1, q: "Trigonometri bola adalah ilmu ukur sudut bidang datar yang diaplikasikan pada…", o: ["permukaan bidang datar", "permukaan berbentuk bola, yaitu bumi", "permukaan kerucut", "ruang di dalam bola"], a: 1 },
@@ -2263,19 +2587,19 @@ var PRETEST = [
   { m: 2, q: "Manakah yang mungkin menjadi jumlah ketiga sudut sebuah segitiga bola?", o: ["175°", "180°", "245°", "560°"], a: 2 },
   { m: 3, q: "Aturan kosinus segitiga bola untuk sisi a adalah…", o: ["cos a = cos b cos c + sin b sin c cos A", "cos a = sin b sin c + cos b cos c cos A", "cos a = cos b cos c − sin b sin c cos A", "sin a = sin b sin c + cos b cos c cos A"], a: 0 },
   { m: 3, q: "Untuk mencari sisi c jika diketahui sisi a, sisi b, dan sudut C, dipakai rumus…", o: ["cos c = cos a cos b + sin a sin b cos C", "cos C = cos a cos b + sin a sin b cos c", "cos c = cos A cos B + sin A sin B cos C", "sin c = sin a sin b cos C"], a: 0 },
-  { m: 4, q: "Dalam perhitungan jarak, 1° busur lingkaran besar bumi sama dengan…", o: ["1 mil laut", "60 mil laut", "100 mil laut", "1.852 mil laut"], a: 1 }
+  { m: 6, q: "Dalam perhitungan jarak, 1° busur lingkaran besar bumi sama dengan…", o: ["1 mil laut", "60 mil laut", "100 mil laut", "1.852 mil laut"], a: 1 }
 ];
 var POSTTEST = [
   { m: 2, q: "Manakah tiga sisi berikut yang dapat membentuk segitiga bola?", o: ["100°, 50°, 40°", "150°, 120°, 100°", "60°, 70°, 80°", "200°, 30°, 40°"], a: 2 },
   { m: 1, q: "Kota A terletak pada 50° LU, 105° BT. Dengan kesepakatan tanda, koordinatnya ditulis…", o: ["(+50°, +105°)", "(−50°, +105°)", "(+50°, −105°)", "(−50°, −105°)"], a: 0 },
   { m: 3, q: "Pada penurunan rumus dasar, segitiga OAD siku-siku di A sehingga AD = OA tan c. Panjang OD adalah…", o: ["OA cos c", "OA sin c", "OA sec c", "OA cot c"], a: 2 },
   { m: 3, q: "Identitas yang dipakai untuk menyederhanakan persamaan (4) dan (6) pada penurunan rumus dasar adalah…", o: ["sin² x + cos² x = 1", "sec² x − tan² x = 1", "tan x = sin x / cos x", "cos 2x = 1 − 2 sin² x"], a: 1 },
-  { m: 4, q: "Kota A (50° LU, 105° BT) dan kota B (30° LS, 30° BT), dengan titik ketiga di kutub utara. Besar sudut di kutub adalah…", o: ["135°", "75°", "20°", "80°"], a: 1 },
-  { m: 4, q: "Pada soal yang sama, sisi dari kutub utara ke kota B (30° LS) adalah…", o: ["60°", "30°", "120°", "150°"], a: 2 },
-  { m: 4, q: "Masih soal yang sama, diperoleh cos c = −0,23895. Jarak terdekat kota A dan B adalah…", o: ["103,8 mil laut", "1.229,5 mil laut", "6.229,5 mil laut", "11.544,7 mil laut"], a: 2 },
-  { m: 4, q: "Pada segitiga bola ABC diketahui a = 20°12′5″, b = 32°25′16″, dan C = 90°45′15″. Sisi c adalah…", o: ["12°13′11″", "37°36′29″", "37°50′11″", "52°37′21″"], a: 2 },
-  { m: 4, q: "Tempat P (0°, 105°15′0″ BT) dan Q (30°45′15″ LU, 143°30′11″ BT). Jarak terdekat P ke Q adalah…", o: ["47,6 mil laut", "1.845,3 mil laut", "2.853,5 mil laut", "5.288,2 mil laut"], a: 2 },
-  { m: 4, q: "Pada Contoh 1 buku ajar, cos A dihitung sebagai (0,03314 − 0,53922)/0,94655. Akibat urutan pengurangan yang terbalik ini, sudut yang diperoleh…", o: ["tetap benar", "sama dengan 180° dikurangi sudut yang benar", "dua kali sudut yang benar", "sama dengan 90° dikurangi sudut yang benar"], a: 1 }
+  { m: 6, q: "Kota A (50° LU, 105° BT) dan kota B (30° LS, 30° BT), dengan titik ketiga di kutub utara. Besar sudut di kutub adalah…", o: ["135°", "75°", "20°", "80°"], a: 1 },
+  { m: 6, q: "Pada soal yang sama, sisi dari kutub utara ke kota B (30° LS) adalah…", o: ["60°", "30°", "120°", "150°"], a: 2 },
+  { m: 6, q: "Masih soal yang sama, diperoleh cos c = −0,23895. Jarak terdekat kota A dan B adalah…", o: ["103,8 mil laut", "1.229,5 mil laut", "6.229,5 mil laut", "11.544,7 mil laut"], a: 2 },
+  { m: 6, q: "Pada segitiga bola ABC diketahui a = 20°12′5″, b = 32°25′16″, dan C = 90°45′15″. Sisi c adalah…", o: ["12°13′11″", "37°36′29″", "37°50′11″", "52°37′21″"], a: 2 },
+  { m: 6, q: "Tempat P (0°, 105°15′0″ BT) dan Q (30°45′15″ LU, 143°30′11″ BT). Jarak terdekat P ke Q adalah…", o: ["47,6 mil laut", "1.845,3 mil laut", "2.853,5 mil laut", "5.288,2 mil laut"], a: 2 },
+  { m: 4, q: "Pada segitiga bola siku-siku di C, hubungan sisi miring c dengan kedua sisi siku a dan b adalah…", o: ["cos c = cos a + cos b", "cos c = cos a · cos b", "sin c = sin a · sin b", "cos c = cot a · cot b"], a: 1 }
 ];
 
 function qImg(kind) {
@@ -2364,50 +2688,258 @@ var Kirim = (function () {
   setTimeout(flush, 2500);
   return { push: push, flush: flush, status: status };
 })();
-function needIdentity() { return !Profile.name || Profile.name === "Taruna Nautika" || !String(Profile.name).trim(); }
-function identityForm(title, onOk) {
-  var wrap = $("evalBody");
-  wrap.innerHTML = '<div class="card" style="max-width:520px"><div class="kicker">Identitas peserta</div><h2>' + esc(title) + '</h2><p class="small muted">Isi sekali saja. Nama dan NIT dipakai pada rekap nilai dosen dan sertifikat.</p>' +
-    '<div class="grid" style="gap:10px;margin-top:10px"><label class="field">Nama lengkap<input class="inp" id="idName" maxlength="60" autocomplete="name"></label>' +
-    '<div class="grid g2" style="gap:10px"><label class="field">NIT<input class="inp" id="idNit" maxlength="30" inputmode="numeric"></label><label class="field">Kelas<input class="inp" id="idKelas" maxlength="40"></label></div>' +
-    '<p class="small" id="idMsg" style="color:var(--bad);margin:0"></p><div class="row"><button class="btn" id="idOk">Simpan dan mulai</button><button class="btn ghost" id="idBack">Batal</button></div></div></div>';
-  $("idName").value = needIdentity() ? "" : Profile.name; $("idNit").value = Profile.nit || ""; $("idKelas").value = Profile.kelas || "";
-  $("idOk").addEventListener("click", function () {
-    var n = $("idName").value.trim(), nit = $("idNit").value.trim(), k = $("idKelas").value.trim();
-    if (n.length < 3) { $("idMsg").textContent = "Nama lengkap wajib diisi."; return; }
-    if (!nit) { $("idMsg").textContent = "NIT wajib diisi agar nilai tidak tertukar."; return; }
-    Profile = { name: n, kelas: k || Profile.kelas, nit: nit }; store.set("profile", Profile); bindProfile(); onOk();
-  });
-  return $("idBack");
+/* ================== Login mahasiswa (NIM + password) ==================
+   Diperiksa oleh Apps Script dosen (sheet "Mahasiswa"). Bila internet putus,
+   perangkat yang pernah dipakai masuk bisa masuk lagi dengan password yang sama. */
+var Auth = (function () {
+  var reg = false, busy = false, serverOK = null;
+  function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
+  function fnv(t) { var h = 2166136261 >>> 0; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return "f" + h.toString(16); }
+  function hash(nim, pass) {
+    var t = "navimath|" + nim + "|" + pass;
+    try { if (window.crypto && crypto.subtle && window.TextEncoder) return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(hex, function () { return fnv(t); }); } catch (e) {}
+    return Promise.resolve(fnv(t));
+  }
+  function withTimeout(p, ms) { return Promise.race([p, new Promise(function (_, no) { setTimeout(function () { no(new Error("timeout")); }, ms); })]); }
+  function post(body) {
+    return withTimeout(fetch(CONFIG.SHEET_URL, { method: "POST", body: JSON.stringify(body) }), 25000)
+      .then(function (r) { return r.text(); })
+      .then(function (t) { var j = null; try { j = JSON.parse(t); } catch (e) {} if (!j) throw new Error("balasan"); return j; });
+  }
+  function postRetry(body, n) { // server sibuk (50 HP bersamaan): coba lagi otomatis dengan jeda acak
+    return post(body).then(function (j) { if (!j.ok && !j.kode && n > 1) throw new Error("sibuk"); return j; })
+      .catch(function (e) { if (n <= 1) throw e; return new Promise(function (ok) { setTimeout(ok, 800 + Math.random() * 2200); }).then(function () { return postRetry(body, n - 1); }); });
+  }
+  function checkServer() {
+    if (serverOK) return Promise.resolve(true);
+    var u = CONFIG.SHEET_URL + (CONFIG.SHEET_URL.indexOf("?") < 0 ? "?" : "&") + "action=versi";
+    return withTimeout(fetch(u), 20000).then(function (r) { return r.text(); }).then(function (t) {
+      var j = null; try { j = JSON.parse(t); } catch (e) {}
+      if (!j) throw new Error("balasan");
+      serverOK = !!(j.versi && j.versi >= 2); return serverOK;
+    });
+  }
+  function msg(t, info) { var m = $("lgMsg"); m.textContent = t || ""; m.className = "small" + (info ? " info" : ""); }
+  function showReg(on) {
+    reg = on; $("lgReg").classList.toggle("hidden", !on);
+    $("lgTitle").textContent = on ? "Daftar akun" : "Masuk"; $("lgGo").textContent = on ? "Daftar dan masuk" : "Masuk";
+    $("lgPass").setAttribute("autocomplete", on ? "new-password" : "current-password");
+    if (on) setTimeout(function () { $("lgNama").focus(); }, 30);
+  }
+  function migrate(nim) { // progres belajar dari sebelum ada login ikut ke akun pertama di perangkat ini
+    try {
+      var to = userPrefix(nim); if (localStorage.getItem(to + "materiDone") != null) return;
+      ["materiDone", "materiLast", "latBest", "unit", "routeA", "routeB", "routeNA", "routeNB", "arC"].forEach(function (k) {
+        var v = localStorage.getItem("nm_" + k); if (v != null) localStorage.setItem(to + k, v);
+      });
+    } catch (e) {}
+  }
+  function restoreScores(nim, hasil) {
+    if (!hasil) return;
+    var to = userPrefix(nim);
+    [["pre", hasil.pre], ["post", hasil.post]].forEach(function (x) {
+      var h = x[1]; if (!h) return;
+      try {
+        var cur = JSON.parse(localStorage.getItem(to + "eval_" + x[0]) || "null"), t = new Date(h.waktu).getTime() || Date.now();
+        if (cur && cur.date >= t - 60000) return;
+        localStorage.setItem(to + "eval_" + x[0], JSON.stringify({ score: Number(h.nilai) || 0, right: Number(h.benar) || 0, total: Number(h.total) || 0, perM: {}, date: t, server: true }));
+      } catch (e) {}
+    });
+  }
+  function done(nim, pass, info, offline) {
+    return hash(nim, pass).then(function (h) {
+      var acc = store.get("accts", {}); acc[nim] = { h: h, nama: info.nama || "", kelas: info.kelas || "" }; store.set("accts", acc);
+      migrate(nim); restoreScores(nim, info.hasil);
+      localStorage.setItem("nm_session", JSON.stringify({ nim: nim, nama: info.nama || "", kelas: info.kelas || "", masuk: Date.now(), offline: !!offline }));
+      if (info.baru) try { sessionStorage.setItem("nm_welcome", "1"); } catch (e) {}
+      location.reload();
+    });
+  }
+  function offlineTry(nim, pass, why) {
+    var acc = store.get("accts", {})[nim];
+    if (!acc) { msg(why); return Promise.resolve(); }
+    return hash(nim, pass).then(function (h) {
+      if (h !== acc.h) { msg("Password salah."); return; }
+      msg("Server tidak terjangkau. Masuk memakai data di perangkat ini…", true);
+      return done(nim, pass, acc, true);
+    });
+  }
+  function submit(e) {
+    if (e) e.preventDefault();
+    if (busy) return;
+    var nim = $("lgNim").value.trim(), pass = $("lgPass").value, nama = $("lgNama").value.trim(), kelas = $("lgKelas").value.trim();
+    $$("#lgForm .inp").forEach(function (x) { x.removeAttribute("aria-invalid"); });
+    var bad = function (id, t) { $(id).setAttribute("aria-invalid", "true"); $(id).focus(); msg(t); };
+    if (!nim) return bad("lgNim", "NIM wajib diisi.");
+    if (!/^[A-Za-z0-9.\-\/]{3,30}$/.test(nim)) return bad("lgNim", "NIM hanya boleh berisi angka, huruf, titik, atau tanda hubung.");
+    if (!pass) return bad("lgPass", "Password wajib diisi.");
+    if (reg && nama.length < 3) return bad("lgNama", "Nama lengkap wajib diisi.");
+    if (reg && pass.length < 6) return bad("lgPass", "Password baru minimal 6 karakter.");
+    busy = true; $("lgGo").disabled = true; msg("Memeriksa…", true);
+    var end = function () { busy = false; $("lgGo").disabled = false; };
+    var run;
+    if (!CONFIG.SHEET_URL) { // mode tanpa server (uji coba): akun disimpan di perangkat ini saja
+      var acc = store.get("accts", {})[nim];
+      run = acc ? hash(nim, pass).then(function (h) { if (h !== acc.h) { msg("Password salah."); return; } return done(nim, pass, acc); })
+        : (!reg ? Promise.resolve(showReg(true)).then(function () { msg("NIM belum terdaftar di perangkat ini. Lengkapi nama dan kelas.", true); })
+          : (pass.length < 6 ? Promise.resolve(bad("lgPass", "Password baru minimal 6 karakter.")) : done(nim, pass, { nama: nama, kelas: kelas, baru: true })));
+      return run.then(end, function () { msg("Terjadi kesalahan. Coba lagi."); end(); });
+    }
+    run = checkServer().then(function (ok) {
+      if (!ok) { msg("Server dosen belum mendukung login. Minta dosen memperbarui kode Apps Script NaviMath."); return; }
+      return postRetry({ action: reg ? "daftar" : "login", nim: nim, pass: pass, nama: nama, kelas: kelas }, 4).then(function (j) {
+        if (j.ok) return done(nim, pass, j);
+        var k = j.kode;
+        if (k === "daftar") { showReg(true); msg("NIM belum terdaftar. Lengkapi nama dan kelas, lalu buat password.", true); return; }
+        if (k === "salah") return bad("lgPass", "Password salah.");
+        if (k === "pendek") return bad("lgPass", "Ini login pertamamu. Buat password baru minimal 6 karakter.");
+        if (k === "tidak_terdaftar") return bad("lgNim", "NIM belum terdaftar. Hubungi dosen.");
+        if (k === "terkunci") { msg("Terlalu banyak percobaan. Tunggu 10 menit lalu coba lagi."); return; }
+        msg(k ? "Gagal masuk (" + k + "). Coba lagi." : "Server sedang sibuk. Tunggu sebentar lalu tekan Masuk lagi.");
+      });
+    }).catch(function () { return offlineTry(nim, pass, "Tidak bisa terhubung ke server. Periksa internet lalu coba lagi."); });
+    run.then(end, end);
+  }
+  function show() {
+    document.documentElement.classList.add("locked");
+    $("login").classList.remove("hidden"); paintIcons($("login"));
+    $("lgForm").addEventListener("submit", submit);
+    $("lgShow").addEventListener("click", function () { var p = $("lgPass"), on = p.type === "password"; p.type = on ? "text" : "password"; this.textContent = on ? "Sembunyikan" : "Lihat"; });
+    $("lgNim").addEventListener("input", function () { if (reg) { showReg(false); msg(""); } });
+    setTimeout(function () { $("lgNim").focus(); }, 50);
+  }
+  function logout() { try { localStorage.removeItem("nm_session"); } catch (e) {} location.hash = ""; location.reload(); }
+  function change(oldP, newP, out) {
+    out.style.color = "var(--bad)";
+    if (!oldP || !newP) { out.textContent = "Isi password lama dan password baru."; return; }
+    if (newP.length < 6) { out.textContent = "Password baru minimal 6 karakter."; return; }
+    var nim = Profile.nit, local = function () {
+      return hash(nim, oldP).then(function (h) {
+        var acc = store.get("accts", {}); if (!acc[nim] || acc[nim].h !== h) { out.textContent = "Password lama salah."; return false; }
+        return hash(nim, newP).then(function (h2) { acc[nim].h = h2; store.set("accts", acc); return true; });
+      });
+    };
+    out.style.color = "var(--muted)"; out.textContent = "Menyimpan…";
+    var p = !CONFIG.SHEET_URL ? local() : post({ action: "ganti", nim: nim, pass: oldP, baru: newP }).then(function (j) {
+      if (!j.ok) { out.style.color = "var(--bad)"; out.textContent = j.kode === "salah" ? "Password lama salah." : "Gagal menyimpan (" + (j.kode || j.error || "?") + ")."; return false; }
+      return hash(nim, newP).then(function (h2) { var acc = store.get("accts", {}); acc[nim] = acc[nim] || {}; acc[nim].h = h2; store.set("accts", acc); return true; });
+    }, function () { out.style.color = "var(--bad)"; out.textContent = "Tidak bisa terhubung ke server. Coba lagi saat online."; return false; });
+    p.then(function (ok) { if (ok) { out.style.color = "var(--ok)"; out.textContent = "Password baru tersimpan."; $("pOld").value = ""; $("pNew").value = ""; } });
+  }
+  return { show: show, logout: logout, change: change };
+})();
+
+/* ---------- acak soal per mahasiswa ---------- */
+function hstr(t) { var h = 2166136261 >>> 0; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; }
+function rng32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(arr, r) { for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
+function rint(r, a, b) { return a + Math.floor(r() * (b - a + 1)); }
+function degMin(mins) { var d = Math.floor(mins / 60), m = mins % 60; return d + "°" + ("0" + m).slice(-2) + "′"; }
+function pickWrong(ans, cands, fmt, minGap, r) { // tiga pengecoh yang berbeda dari jawaban dan satu sama lain
+  var out = [], used = [ans];
+  cands.forEach(function (c) { if (out.length < 3 && isFinite(c) && c > 0 && used.every(function (u) { return Math.abs(u - c) >= minGap; })) { out.push(c); used.push(c); } });
+  var k = 1; while (out.length < 3) { var c = ans * (1 + (k % 2 ? 0.17 : -0.13) * Math.ceil(k / 2)); if (c > 0 && used.every(function (u) { return Math.abs(u - c) >= minGap; })) { out.push(c); used.push(c); } k++; }
+  return [fmt(ans)].concat(out.map(fmt));
+}
+var GEN = {
+  pre: [
+    function (r) { // selisih bujur
+      var typ = rint(r, 0, 2), a, b, ha, hb, ans;
+      if (typ === 0) { ha = hb = r() < 0.5 ? "BT" : "BB"; a = rint(r, 40 * 60, 170 * 60); do { b = rint(r, 10 * 60, 170 * 60); } while (Math.abs(a - b) < 8 * 60); ans = Math.abs(a - b); }
+      else if (typ === 1) { ha = r() < 0.5 ? "BT" : "BB"; hb = ha === "BT" ? "BB" : "BT"; a = rint(r, 15 * 60, 95 * 60); b = rint(r, 10 * 60, 170 * 60 - a); ans = a + b; }
+      else { ha = r() < 0.5 ? "BT" : "BB"; hb = ha === "BT" ? "BB" : "BT"; a = rint(r, 100 * 60, 175 * 60); b = rint(r, Math.max(15 * 60, 192 * 60 - a), 175 * 60); ans = 360 * 60 - a - b; }
+      var o = pickWrong(ans, [Math.abs(a - b), a + b, 360 * 60 - a - b, 180 * 60 - Math.abs(a - b), a + b - 180 * 60], degMin, 60, r);
+      return { m: 1, q: "Kapal bertolak dari bujur " + degMin(a) + " " + ha + " menuju bujur " + degMin(b) + " " + hb + ". Selisih bujur (DLo) yang ditempuh melalui jalan terpendek adalah…", o: o, a: 0 };
+    },
+    function (r) { // ekses dan luas
+      var A = rint(r, 70, 130), B = rint(r, 60, 120), C = rint(r, 50, 115), R = rint(r, 3, 9);
+      if (A + B + C < 200) A += 25;
+      var S = A + B + C, E = S - 180, L = function (e, rr) { return e / 180 * Math.PI * rr * rr; };
+      var f = function (x) { return "≈ " + fid(x, 2) + " cm²"; };
+      var o = pickWrong(L(E, R), [L(S, R), E * R * R, E / 180 * Math.PI * R, E / 360 * Math.PI * R * R], f, 0.05, r);
+      return { m: 2, q: "Sudut-sudut sebuah segitiga bola adalah " + A + "°, " + B + "°, dan " + C + "° pada bola berjari-jari " + R + " cm. Luas segitiga bola itu adalah…", o: o, a: 0 };
+    }
+  ],
+  post: [
+    function (r) { // jarak lingkaran besar
+      var f1 = rint(r, 5, 45), f2 = rint(r, 3, 35), dl = rint(r, 20, 80);
+      var dist = function (p, q, l) { return Math.acos(clamp1(Math.sin(p * D2R) * Math.sin(q * D2R) + Math.cos(p * D2R) * Math.cos(q * D2R) * Math.cos(l * D2R))) * R2D; };
+      var ans = dist(f1, -f2, dl) * 60, f = function (x) { return fid(x, 1) + " mil laut"; };
+      var o = pickWrong(ans, [dist(f1, f2, dl) * 60, dist(f1, -f2, dl) * 111.12, Math.hypot(f1 + f2, dl) * 60, dist(f1, -f2, dl) * 100], f, ans * 0.03, r);
+      return { m: 5, q: "Kapal berlayar dari lintang " + f1 + "° LU ke lintang " + f2 + "° LS dengan selisih bujur " + dl + "°. Jarak lingkaran besarnya adalah…", o: o, a: 0 };
+    },
+    function (r) { // aturan Napier
+      var b = rint(r, 20, 70), A = rint(r, 25, 75), at = function (x) { return Math.atan(x) * R2D; }, as = function (x) { return Math.asin(clamp1(x)) * R2D; };
+      var sb = Math.sin(b * D2R), tA = Math.tan(A * D2R);
+      var ans = at(sb * tA), f = function (x) { return fid(x, 2) + "°"; };
+      var o = pickWrong(ans, [as(sb * Math.sin(A * D2R)), at(Math.tan(b * D2R) * Math.sin(A * D2R)), at(Math.cos(b * D2R) * tA), at(tA / sb)], f, 0.4, r);
+      return { m: 4, q: "Segitiga bola ABC siku-siku di C dengan sisi b = " + b + "° dan sudut A = " + A + "°. Besar sisi a adalah…", o: o, a: 0 };
+    }
+  ]
+};
+function buildTest(t, seed) {
+  var r = rng32(seed), bank = t === "pre" ? PRETEST : POSTTEST;
+  var items = bank.map(function (q, k) { return { q: q.q, o: q.o.slice(), a: q.a, m: q.m, src: "S" + (k + 1) }; })
+    .concat(GEN[t].map(function (g, k) { var x = g(r); x.src = "G" + (k + 1); return x; }));
+  shuffle(items, r);
+  items.forEach(function (q) { var idx = shuffle(q.o.map(function (_, k) { return k; }), r), o = q.o; q.o = idx.map(function (k) { return o[k]; }); q.a = idx.indexOf(q.a); });
+  return items;
 }
 
 /* ---------- Evaluasi ---------- */
 var Evaluasi = (function () {
   var tab = "pre", run = null, timerId = 0, DUR = 30 * 60;
-  var BANK = { pre: PRETEST, post: POSTTEST }, NAME = { pre: "Pretest", post: "Posttest" };
-  var MNAME = { 1: "Pengertian Segitiga Bola", 2: "Unsur-unsur Segitiga Bola", 3: "Rumus Dasar", 4: "Contoh & Soal Latihan" };
+  var NAME = { pre: "Pretest", post: "Posttest" }, NSOAL = { pre: PRETEST.length + GEN.pre.length, post: POSTTEST.length + GEN.post.length };
+  function keep() { if (run) store.set("run", run); }
+  function resume() {
+    if (run) return;
+    var sv = store.get("run", null); if (!sv || !sv.items || !sv.items.length) return;
+    run = sv; tab = run.t;
+    if (Date.now() >= run.end) { toast("Waktu " + NAME[run.t] + " sudah habis. Jawaban yang tersimpan dikumpulkan."); finish(); return; }
+    clearInterval(timerId); timerId = setInterval(tick, 1000);
+    toast("Melanjutkan " + NAME[run.t] + " dari soal " + (run.i + 1));
+  }
+  function postLock() {
+    var pre = store.get("eval_pre", null), left = Materi.total - Materi.count();
+    if (!pre) return "Kerjakan pretest terlebih dahulu.";
+    if (left > 0) return "Selesaikan semua materi dulu: masih " + left + " dari " + Materi.total + " materi belum ditandai selesai.";
+    return "";
+  }
+  var MNAME = { 1: "Pengertian & Koordinat Bumi", 2: "Unsur & Sifat", 3: "Rumus Dasar", 4: "Siku-siku & Napier", 5: "Penerapan Pelayaran", 6: "Contoh & Soal Latihan" };
+  function mList(pre, post) { var r = [1, 2, 3, 4, 5, 6].filter(function (m) { return (pre && pre.perM[m]) || (post && post.perM[m]); }); return r.length ? r : [1, 2, 3, 6]; }
   function setTab(t) { tab = t; $$("#eTabs button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.e === t); }); render(); }
   function render() {
     var body = $("evalBody");
     if (run) return renderRun();
     if (tab === "hasil") return renderHasil();
-    var res = store.get("eval_" + tab, null), bank = BANK[tab];
+    var res = store.get("eval_" + tab, null), lock = tab === "post" ? postLock() : "";
     body.innerHTML = '<div class="grid g2"><div class="card"><div class="kicker">' + NAME[tab] + "</div><h2>" + (tab === "pre" ? "Tes awal untuk mengukur pemahaman awal." : "Tes akhir setelah mempelajari semua materi.") + "</h2>" +
-      '<dl class="kv" style="margin-top:14px"><dt>Jumlah soal</dt><dd>' + bank.length + " soal pilihan ganda</dd><dt>Waktu</dt><dd>30 menit</dd><dt>Cakupan</dt><dd>Materi 1–4</dd>" +
+      '<dl class="kv" style="margin-top:14px"><dt>Jumlah soal</dt><dd>' + NSOAL[tab] + " soal pilihan ganda, urutan dan angka berbeda untuk tiap mahasiswa</dd><dt>Waktu</dt><dd>30 menit</dd><dt>Cakupan</dt><dd>Materi 1–6</dd>" +
       (tab === "post" ? "<dt>Sertifikat</dt><dd>nilai ≥ " + CONFIG.PASS_SCORE + "</dd>" : "") + "</dl>" +
-      '<button class="btn block" style="margin-top:16px" id="eStart">' + icon("clock") + (res ? "Ulangi " : "Mulai ") + NAME[tab] + "</button></div>" +
-      '<div class="card"><h2>Rekap Hasil</h2>' + (res ? resultBlock(res, tab) : '<p class="muted">Belum dikerjakan.</p>') + '<p class="small" data-send-state></p></div></div>';
-    $("eStart").addEventListener("click", function () { start(tab); });
+      '<button class="btn block" style="margin-top:16px" id="eStart"' + (lock ? " disabled" : "") + ">" + icon("clock") + (res ? "Ulangi " : "Mulai ") + NAME[tab] + "</button>" +
+      (lock ? '<p class="lock-note">' + lock + (lock.indexOf("materi") > 0 ? ' <a href="#materi">Buka Materi</a>' : "") + "</p>" : "") + "</div>" +
+      '<div class="card"><h2>Rekap Hasil</h2>' + (tab === "post" ? cmpBlock() : "") + (res ? resultBlock(res, tab) : '<p class="muted">' + NAME[tab] + " belum dikerjakan.</p>") + '<p class="small" data-send-state></p></div></div>';
+    if (!lock) $("eStart").addEventListener("click", function () { start(tab); });
     bindCert(); Kirim.status();
+  }
+  function cmpBlock() {
+    var pre = store.get("eval_pre", null), post = store.get("eval_post", null), v = function (r) { return r ? Math.round(r.score) : "–"; };
+    var g = pre && post ? Math.round(post.score - pre.score) : null;
+    return '<div class="cmp"><div><small>Nilai pretest</small><b>' + v(pre) + '</b></div><div><small>Nilai posttest</small><b>' + v(post) + "</b></div></div>" +
+      (g != null ? '<p class="small" style="margin:8px 0 0">Peningkatan: <b style="color:' + (g >= 0 ? "var(--ok)" : "var(--bad)") + '">' + (g >= 0 ? "+" : "") + g + " poin</b></p>" : "") +
+      (post ? '<div class="kicker" style="margin-top:14px">Rincian posttest</div>' : "");
   }
   function resultBlock(res, t) {
     var pct = Math.round(res.score);
     return '<div style="display:flex;gap:18px;align-items:center;margin-top:10px"><div class="ring" style="--p:' + pct + '"><b>' + pct + '</b></div><dl class="kv"><dt>Nilai</dt><dd>' + pct + "</dd><dt>Benar</dt><dd>" + res.right + "</dd><dt>Salah</dt><dd>" + (res.total - res.right) + "</dd><dt>Tanggal</dt><dd>" + new Date(res.date).toLocaleDateString("id-ID") + "</dd></dl></div>" +
-      (t === "post" && pct >= CONFIG.PASS_SCORE ? '<button class="btn soft" style="margin-top:14px" data-cert>' + icon("award") + "Unduh sertifikat</button>" : "");
+      (res.server ? '<p class="small muted" style="margin:8px 0 0">Diambil dari rekap dosen saat kamu masuk.</p>' : "") + (t === "post" && pct >= CONFIG.PASS_SCORE ? '<button class="btn soft" style="margin-top:14px" data-cert>' + icon("award") + "Unduh sertifikat</button>" : "");
   }
   function start(t) {
-    if (needIdentity() || (CONFIG.SHEET_URL && !Profile.nit)) { identityForm("Sebelum " + NAME[t], function () { start(t); }).addEventListener("click", render); return; }
-    run = { t: t, i: 0, ans: {}, end: Date.now() + DUR * 1000, startAt: Date.now() };
+    if (t === "post" && postLock()) { toast(postLock()); return; }
+    var n = store.get("tries_" + t, 0) + 1; store.set("tries_" + t, n);
+    var seed = hstr(String(Profile.nit) + "|" + t + "|" + n);
+    run = { t: t, i: 0, ans: {}, end: Date.now() + DUR * 1000, startAt: Date.now(), seed: seed, items: buildTest(t, seed), ke: n };
+    keep();
     clearInterval(timerId); timerId = setInterval(tick, 1000); render();
   }
   function tick() {
@@ -2417,7 +2949,7 @@ var Evaluasi = (function () {
     if (left <= 0) { toast("Waktu habis. Jawaban dikumpulkan."); finish(); }
   }
   function renderRun() {
-    var bank = BANK[run.t], q = bank[run.i], answered = Object.keys(run.ans).length;
+    var bank = run.items, q = bank[run.i], answered = Object.keys(run.ans).length;
     $("evalBody").innerHTML = '<div class="card"><div class="qhead"><span class="count">' + (run.i + 1) + " / " + bank.length + '</span><div class="bar"><i style="width:' + (answered / bank.length * 100) + '%"></i></div><span class="timer" id="eTimer">30:00</span></div>' +
       '<div class="kicker">' + NAME[run.t] + " · " + MNAME[q.m] + '</div><p class="qtext">' + esc(q.q) + '</p><div class="opts">' +
       q.o.map(function (o, k) { return '<button class="opt" data-k="' + k + '" aria-pressed="' + (run.ans[run.i] === k) + '"><span class="l">' + "ABCD"[k] + "</span>" + esc(o) + "</button>"; }).join("") + "</div>" +
@@ -2425,31 +2957,31 @@ var Evaluasi = (function () {
       '<span class="small muted">' + answered + " dari " + bank.length + " terjawab</span>" +
       (run.i < bank.length - 1 ? '<button class="btn" id="eNext">Berikutnya</button>' : '<button class="btn" id="eDone">Kumpulkan</button>') + "</div></div>";
     tick();
-    $$("#evalBody .opt").forEach(function (b) { b.addEventListener("click", function () { run.ans[run.i] = +b.dataset.k; renderRun(); }); });
-    $("ePrev").addEventListener("click", function () { run.i--; renderRun(); });
-    if ($("eNext")) $("eNext").addEventListener("click", function () { run.i++; renderRun(); });
+    $$("#evalBody .opt").forEach(function (b) { b.addEventListener("click", function () { run.ans[run.i] = +b.dataset.k; keep(); renderRun(); }); });
+    $("ePrev").addEventListener("click", function () { run.i--; keep(); renderRun(); });
+    if ($("eNext")) $("eNext").addEventListener("click", function () { run.i++; keep(); renderRun(); });
     if ($("eDone")) $("eDone").addEventListener("click", function () {
-      var miss = BANK[run.t].length - Object.keys(run.ans).length;
+      var miss = run.items.length - Object.keys(run.ans).length;
       if (miss && !this.dataset.sure) { this.dataset.sure = 1; this.textContent = "Yakin? " + miss + " soal kosong"; return; }
       finish();
     });
   }
   function finish() {
     clearInterval(timerId);
-    var bank = BANK[run.t], right = 0, perM = {};
+    var bank = run.items, right = 0, perM = {};
     bank.forEach(function (q, k) { var ok = run.ans[k] === q.a; if (ok) right++; perM[q.m] = perM[q.m] || [0, 0]; perM[q.m][1]++; if (ok) perM[q.m][0]++; });
     var res = { score: right / bank.length * 100, right: right, total: bank.length, perM: perM, ans: run.ans, date: Date.now() };
-    store.set("eval_" + run.t, res);
-    Kirim.push({ tes: NAME[run.t], nama: Profile.name, nit: Profile.nit || "", kelas: Profile.kelas || "", nilai: Math.round(res.score), benar: right, total: bank.length,
+    store.set("eval_" + run.t, res); store.del("run");
+    Kirim.push({ tes: NAME[run.t] + (run.ke > 1 ? " (ke-" + run.ke + ")" : ""), nama: Profile.name, nim: Profile.nit || "", nit: Profile.nit || "", kelas: Profile.kelas || "", nilai: Math.round(res.score), benar: right, total: bank.length,
       durasi: Math.round((Date.now() - run.startAt) / 6000) / 10,
       perMateri: Object.keys(perM).map(function (m) { return MNAME[m] + " " + perM[m][0] + "/" + perM[m][1]; }).join("; "),
-      jawaban: bank.map(function (q, k) { var x = run.ans[k]; return (k + 1) + ":" + (x == null ? "-" : "ABCD"[x]) + (x === q.a ? "✓" : "✗"); }).join(" ") });
+      jawaban: bank.map(function (q, k) { var x = run.ans[k]; return (k + 1) + "." + q.src + (x == null ? "-" : x === q.a ? "✓" : "✗"); }).join(" ") });
     var t = run.t; run = null; Home.refresh();
     tab = "hasil"; setTab("hasil"); toast(NAME[t] + " selesai: nilai " + Math.round(res.score));
   }
   function renderHasil() {
     var pre = store.get("eval_pre", null), post = store.get("eval_post", null);
-    var rows = [1, 2, 3, 4].map(function (m) {
+    var rows = mList(pre, post).map(function (m) {
       var f = function (r) { if (!r || !r.perM[m]) return "–"; return r.perM[m][0] + "/" + r.perM[m][1]; };
       return "<tr><td>" + MNAME[m] + "</td><td>" + f(pre) + "</td><td>" + f(post) + "</td></tr>";
     }).join("");
@@ -2465,7 +2997,7 @@ var Evaluasi = (function () {
     $("eExport").addEventListener("click", function () {
       var lines = ["Rekap Evaluasi NaviMath", "Nama: " + Profile.name + (Profile.nit ? " (NIT " + Profile.nit + ")" : ""), "Kelas: " + Profile.kelas, ""];
       [["Pretest", pre], ["Posttest", post]].forEach(function (x) { lines.push(x[0] + ": " + (x[1] ? Math.round(x[1].score) + " (" + x[1].right + "/" + x[1].total + ", " + new Date(x[1].date).toLocaleString("id-ID") + ")" : "belum")); });
-      lines.push(""); [1, 2, 3, 4].forEach(function (m) { lines.push(MNAME[m] + ": pre " + (pre && pre.perM[m] ? pre.perM[m].join("/") : "-") + ", post " + (post && post.perM[m] ? post.perM[m].join("/") : "-")); });
+      lines.push(""); mList(pre, post).forEach(function (m) { lines.push(MNAME[m] + ": pre " + (pre && pre.perM[m] ? pre.perM[m].join("/") : "-") + ", post " + (post && post.perM[m] ? post.perM[m].join("/") : "-")); });
       downloadText(lines.join("\n"), "rekap-evaluasi-navimath.txt");
     });
   }
@@ -2478,7 +3010,8 @@ var Evaluasi = (function () {
     }); });
   }
   return {
-    enter: function () { if (!this._w) { this._w = 1; $$("#eTabs button").forEach(function (b) { b.addEventListener("click", function () { if (run) { toast("Selesaikan atau kumpulkan tes dulu."); return; } setTab(b.dataset.e); }); }); } render(); },
+    resume: resume, running: function () { return run || store.get("run", null); },
+    enter: function () { resume(); if (!this._w) { this._w = 1; $$("#eTabs button").forEach(function (b) { b.addEventListener("click", function () { if (run) { toast("Selesaikan atau kumpulkan tes dulu."); return; } setTab(b.dataset.e); }); }); } render(); },
     leave: function () {}
   };
 })();
@@ -2494,7 +3027,7 @@ var AR = (function () {
   function quad(C) { return C <= 90 ? "U " + fid(C, 1) + "° T" : C <= 180 ? "S " + fid(180 - C, 1) + "° T" : C <= 270 ? "S " + fid(C - 180, 1) + "° B" : "U " + fid(360 - C, 1) + "° B"; }
 
   function init() {
-    g = createGlobe($("arGlobe"), { tags: { A: $("arTagA"), B: $("arTagB"), C: $("arTagC"), S: $("arTagS") }, dist: isPhone() ? 4.9 : 4.4, shipScale: 1.6, tri: false });
+    g = createGlobe($("arGlobe"), { tags: { A: $("arTagA"), B: $("arTagB"), C: $("arTagC"), S: $("arTagS") }, dist: isPhone() ? 4.9 : 4.4, shipScale: 1.6, tri: false, touch: "none" });
     g.showGrid(false);
     // pelabuhan: A dan B wajib, C opsional (rute A → B → C)
     var opts = PORTS.map(function (p, i) { return '<option value="' + i + '">' + p[0] + "</option>"; }).join("");
@@ -2554,10 +3087,10 @@ var AR = (function () {
       $("arPhoto").classList.add("hidden"); stage().classList.remove("mirror");
       show("Video rekamanmu diputar berulang sebagai latar. Globe dan kapal tampil di atasnya.");
     });
-    $("arEnv").textContent = "Halaman ini dibuka lewat " + location.protocol.replace(":", "") + "://" + (window.isSecureContext ? " (aman, kamera diizinkan browser)" : " (tidak aman, kamera akan diblokir browser)") + ".";
+    $("arEnv").textContent = window.isSecureContext ? "" : "Kamera tidak bisa dipakai dari alamat ini. Buka tautan NaviMath yang dibagikan dosen (diawali https://).";
     var links = $("arGgbLinks"), any = false;
     ["Eksplorasi", "Penemuan Aturan", "Navigasi"].forEach(function (n, i) { var u = CONFIG.AR_LINKS[i + 1]; if (u) { any = true; links.insertAdjacentHTML("beforeend", '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + esc(u) + '">' + icon("ar") + n + "</a>"); } });
-    if (!any) links.innerHTML = '<span class="small muted">Tautan belum diatur. Unggah file SB-1/2/3 .ggb ke geogebra.org, lalu isi CONFIG.AR_LINKS.</span>';
+    $("arGgbCard").classList.toggle("hidden", !any);
     Route.on(sync); sync(); g.focus();
   }
 
@@ -2607,7 +3140,7 @@ var AR = (function () {
     if (!ptC) {
       legs = [r.nm]; total = r.nm; var d = dist(r.nm, r.km);
       var up = r.maxLat > Math.max(Route.A.lat, Route.B.lat) + 0.05, dn = r.minLat < Math.min(Route.A.lat, Route.B.lat) - 0.05, ext = Math.abs(Route.A.lat) > Math.abs(Route.B.lat) ? Route.A.lat : Route.B.lat;
-      html = chip("Jarak A → B", d[0], d[1]) + chip("Haluan awal", pad3(r.C), quad(r.C)) + chip("Haluan akhir", pad3(r.Cf), "saat tiba") +
+      html = chip("Jarak A → B", d[0], d[1]) + chip("Haluan awal", pad3(r.C), isFinite(r.C) ? quad(r.C) : "") + chip("Haluan akhir", pad3(r.Cf), "saat tiba") +
         chip("Δλ (sudut P)", fid(Math.abs(r.dl), 2) + "°", r.dl >= 0 ? "ke timur" : "ke barat") +
         chip("Lintang ekstrem", latStr(up ? r.maxLat : dn ? r.minLat : ext), up || dn ? "vertex di rute" : "di pelabuhan");
     } else {
@@ -2654,9 +3187,9 @@ var AR = (function () {
     else prompt("Salin tautan ini:", u);
   }
   function camBlocker() {
-    if (!window.isSecureContext) return "Halaman dibuka lewat <b>" + esc(location.protocol.replace(":", "")) + "://</b>. Browser hanya mengizinkan kamera di halaman <b>https://</b>. Unggah index.html ke hosting https (GitHub Pages, Netlify, Google Sites, LMS) lalu buka alamatnya di Chrome/Safari.";
+    if (!window.isSecureContext) return "Kamera diblokir karena NaviMath tidak dibuka dari alamat resminya. Buka tautan yang dibagikan dosen (diawali <b>https://</b>) di Chrome atau Safari.";
     if ((!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) && (inAppName() || IOS)) return IOS && !inAppName() ? "Browser ini <b>tidak menyediakan akses kamera</b>. Di iPhone, buka NaviMath di <b>Safari</b> (iOS 14.3 atau lebih baru), atau perbarui iOS." : openOutside();
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return "Browser atau aplikasi ini <b>tidak menyediakan akses kamera</b>. Buka di Chrome (Android) atau Safari (iPhone). Bila memakai aplikasi Android/WebView, aktifkan izin CAMERA dan onPermissionRequest.";
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return "Browser atau aplikasi ini <b>tidak menyediakan akses kamera</b>. Buka NaviMath di Chrome (Android) atau Safari (iPhone).";
     return null;
   }
   function tryGet(list, i) {
@@ -2821,7 +3354,9 @@ var Home = {
     $("homePre").textContent = pre ? Math.round(pre.score) : "–"; $("homePost").textContent = post ? Math.round(post.score) : "–";
     $("homeLat").textContent = lat != null ? lat + "%" : "–";
     var d = Materi.done(), next = MATERI.filter(function (m) { return !d[m.id]; })[0];
-    if (!pre) { $("homeNext").href = "#evaluasi"; $("homeNext").textContent = "Mulai dengan pretest"; }
+    var rn = Evaluasi.running();
+    if (rn) { $("homeNext").href = "#evaluasi"; $("homeNext").textContent = "Lanjutkan " + (rn.t === "pre" ? "pretest" : "posttest") + " (soal " + (rn.i + 1) + ")"; }
+    else if (!pre) { $("homeNext").href = "#evaluasi"; $("homeNext").textContent = "Mulai dengan pretest"; }
     else if (next) { $("homeNext").href = "#materi/" + next.id; $("homeNext").textContent = "Lanjut: " + next.title; }
     else if (!post) { $("homeNext").href = "#evaluasi"; $("homeNext").textContent = "Kerjakan posttest"; }
     else { $("homeNext").href = "#latihan"; $("homeNext").textContent = "Latihan lagi"; }
@@ -2831,13 +3366,13 @@ Views.beranda = { enter: function () { Home.refresh(); } };
 
 Views.profil = {
   enter: function () {
-    $("pName").value = Profile.name || ""; $("pKelas").value = Profile.kelas || ""; $("pNit").value = Profile.nit || "";
     $("sTheme").value = currentTheme(); $("sUnit").value = store.get("unit", "nm"); $("sNotif").checked = !!store.get("notif", false);
     if (this._w) return; this._w = 1;
-    $("pSave").addEventListener("click", function () {
-      Profile = { name: $("pName").value.trim() || "Taruna Nautika", kelas: $("pKelas").value.trim(), nit: $("pNit").value.trim() };
-      store.set("profile", Profile); bindProfile(); toast("Profil tersimpan");
+    $("pLogout").addEventListener("click", function () {
+      if (store.get("run", null) && !this.dataset.sure) { this.dataset.sure = 1; this.textContent = "Tes belum selesai. Tetap keluar?"; return; }
+      Auth.logout();
     });
+    $("pPass").addEventListener("click", function () { Auth.change($("pOld").value, $("pNew").value, $("pMsg")); });
     $("sTheme").addEventListener("change", function () { applyTheme(this.value); });
     $("sUnit").addEventListener("change", function () { store.set("unit", this.value); Route.set(Route.A, Route.B, Route.nameA, Route.nameB); toast("Satuan utama: " + this.options[this.selectedIndex].text); });
     $("sNotif").addEventListener("change", function () {
@@ -2851,13 +3386,27 @@ Views.profil = {
     });
     $("sReset").addEventListener("click", function () {
       if (!this.dataset.sure) { this.dataset.sure = 1; this.textContent = "Yakin? Klik lagi"; var b = this; setTimeout(function () { delete b.dataset.sure; b.textContent = "Reset"; }, 4000); return; }
-      Materi.reset(); ["eval_pre", "eval_post", "latBest", "materiLast"].forEach(store.del);
+      Materi.reset(); ["eval_pre", "eval_post", "latBest", "materiLast", "run"].forEach(store.del);
       try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf("sb_") === 0) localStorage.removeItem(k); }); } catch (e) {}
       delete this.dataset.sure; this.textContent = "Reset"; Home.refresh(); toast("Progres belajar dihapus");
     });
+    var KEEP = ["materiDone", "materiLast", "latBest", "eval_pre", "eval_post", "unit", "routeA", "routeB", "routeNA", "routeNB", "arC", "notif", "tries_pre", "tries_post"];
     $("sBackup").addEventListener("click", function () {
-      var data = {}; try { Object.keys(localStorage).forEach(function (k) { if (/^(nm_|sb_)/.test(k)) data[k] = localStorage.getItem(k); }); } catch (e) {}
-      downloadText(JSON.stringify(data, null, 2), "navimath-progres.json", "application/json");
+      var data = {}; KEEP.forEach(function (k) { var v = store.get(k, undefined); if (v !== undefined) data[k] = v; });
+      downloadText(JSON.stringify({ app: "NaviMath", versi: 2, nim: Profile.nit, tanggal: new Date().toISOString(), data: data }, null, 2), "navimath-progres-" + Profile.nit + ".json", "application/json");
+    });
+    $("sRestore").addEventListener("click", function () { $("sFile").click(); });
+    $("sFile").addEventListener("change", function () {
+      var f = this.files && this.files[0]; this.value = ""; if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        var j = null; try { j = JSON.parse(rd.result); } catch (e) {}
+        if (!j || j.app !== "NaviMath" || !j.data) { toast("File ini bukan file progres NaviMath."); return; }
+        if (String(j.nim) !== String(Profile.nit)) { toast("File ini milik NIM " + j.nim + ", bukan akunmu."); return; }
+        KEEP.forEach(function (k) { if (j.data[k] !== undefined) store.set(k, j.data[k]); });
+        toast("Progres dipulihkan"); setTimeout(function () { location.reload(); }, 800);
+      };
+      rd.readAsText(f);
     });
   }
 };
@@ -2878,7 +3427,10 @@ function maybeRemind() {
   applyTheme(currentTheme());
   $("themeBtn").addEventListener("click", function () { applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"); if ($("sTheme")) $("sTheme").value = currentTheme(); });
   if (CONFIG.ORG) $("aboutOrg").textContent = "© " + new Date().getFullYear() + " " + CONFIG.ORG;
+  if (!SESSION) { Auth.show(); return; }
   go();
+  try { if (sessionStorage.getItem("nm_welcome")) { sessionStorage.removeItem("nm_welcome"); toast("Selamat datang, " + (Profile.name || "").split(" ")[0] + ". Akunmu sudah aktif."); } } catch (e) {}
+  if (Evaluasi.running() && current !== "evaluasi") setTimeout(function () { toast("Tes kamu belum selesai. Buka Evaluasi untuk melanjutkan."); }, 900);
   maybeRemind();
 })();
 </script>
